@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Curso de Telemática Bolívar · Espacio de Prácticas CITEL - Cruz Roja Colombiana</title>
+<title>Curso de Registro de Operaciones · Espacio de Prácticas CITEL - Cruz Roja Colombiana</title>
 <style>
 :root{--p:#C8102E;--pd:#A00D25;--pl:#FBE9EC;--bg:#F4F6F9;--c:#FFF;--t:#1F2937;--m:#6B7280;--b:#E5E7EB;--g:#10B981;--w:#F59E0B;--d:#EF4444;--i:#3B82F6;--pu:#8B5CF6}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -45,8 +45,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .btn-g:hover{background:#059669}
 .btn-s{background:#fff;border-color:var(--b);color:var(--t)}
 .btn-s:hover{background:var(--bg)}
-.btn-w{background:#fff;color:var(--p)}
-.btn-w:hover{background:var(--pl)}
 .tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .tri .tc{background:#F9FAFB;border:1px solid var(--b);border-radius:12px;padding:14px}
 .tri .tc .ti{font-size:26px;margin-bottom:6px}
@@ -139,18 +137,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 #certificado .ctx{font-size:13.5px;color:#374151;max-width:600px;margin:0 auto 14px;line-height:1.7}
 #certificado .cfoot{font-size:11.5px;color:var(--m);line-height:1.7}
 #certificado .cfoot b{color:var(--p)}
-@media print{
-  body{background:#fff}
-  body>*:not(#certificado){display:none !important}
-  #certificado{display:block !important;margin:0;width:100%;border-width:5px;padding:5% 6%}
-}
-@media (max-width:720px){
-  .topbar{padding:8px 12px}
-  .tt h1{font-size:13px}
-  .chip{font-size:11px;padding:5px 10px}
-  .hero h2{font-size:19px}
-  #audio-panel{left:12px;right:12px;width:auto}
-}
+@media print{body{background:#fff}body>*:not(#certificado){display:none !important}#certificado{display:block !important;margin:0;width:100%;border-width:5px;padding:5% 6%}}
+@media (max-width:720px){.topbar{padding:8px 12px}.tt h1{font-size:13px}.chip{font-size:11px;padding:5px 10px}.hero h2{font-size:19px}#audio-panel{left:12px;right:12px;width:auto}}
 </style>
 </head>
 <body>
@@ -158,7 +146,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 <header class="hdr">
 <div class="topbar">
   <img class="logo-cr" src="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20200'%3E%3Ccircle%20cx='100'%20cy='100'%20r='96'%20fill='%23ffffff'%20stroke='%23000000'%20stroke-width='4'%3E%3C/circle%3E%3Ccircle%20cx='100'%20cy='42'%20r='21'%20fill='none'%20stroke='%23000000'%20stroke-width='1.5'/%3E%3Crect%20x='94'%20y='28'%20width='12'%20height='28'%20fill='%23CE1126'/%3E%3Crect%20x='86'%20y='36'%20width='28'%20height='12'%20fill='%23CE1126'/%3E%3Cg%20transform='rotate(-30%2062%20100)'%3E%3Crect%20x='33'%20y='71'%20width='58'%20height='58'%20fill='%23FCD116'%20stroke='%23000000'%20stroke-width='2'/%3E%3Crect%20x='50'%20y='88'%20width='24'%20height='24'%20fill='%23CE1126'/%3E%3C/g%3E%3Cg%20transform='rotate(30%20138%20100)'%3E%3Crect%20x='109'%20y='71'%20width='58'%20height='58'%20fill='%23CE1126'%20stroke='%23000000'%20stroke-width='2'/%3E%3Crect%20x='126'%20y='88'%20width='24'%20height='24'%20fill='%23FCD116'/%3E%3C/g%3E%3Cline%20x1='80'%20y1='84'%20x2='120'%20y2='150'%20stroke='%23000000'%20stroke-width='2.5'/%3E%3Cline%20x1='120'%20y1='84'%20x2='80'%20y2='150'%20stroke='%23000000'%20stroke-width='2.5'/%3E%3Ctext%20x='100'%20y='166'%20font-family='Arial'%20font-weight='900'%20font-size='19'%20text-anchor='middle'%20fill='%23000000'%3ETELEM%C3%81TICA%3C/text%3E%3Ctext%20x='100'%20y='186'%20font-family='Arial'%20font-weight='900'%20font-size='15'%20text-anchor='middle'%20fill='%23CE1126'%3EBOL%C3%8DVAR%3C/text%3E%3C/svg%3E" alt="Cruz Roja">
-  <div class="tt"><h1>Espacio de Prácticas · Telemática Bolívar</h1><p>Cruz Roja Colombiana · Seccional Bolívar · CITEL</p></div>
+  <div class="tt"><h1>Espacio de Prácticas · Registro de Operaciones</h1><p>Cruz Roja Colombiana · Seccional Bolívar · CITEL</p></div>
   <div class="chips">
     <span class="chip" id="chip-nivel">🎓 Cadete Telemático</span>
     <span class="chip" id="chip-xp">⭐ <b>0</b> XP</span>
@@ -182,7 +170,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 
 <section class="view act" id="v-inicio">
   <div class="card hero" id="hero">
-    <h2>🎓 Aprende a operar el software CITEL «Telemática Bolívar»</h2>
+    <h2>🎓 Aprende a operar el software CITEL «Registro de Operaciones»</h2>
     <p class="lead">Este es tu espacio de práctica: <b>cinco lecciones para leer y escuchar</b>, cuestionarios para jugar y un <b>simulador idéntico al sistema real</b> donde nada se daña, porque los datos son solo tuyos y viven en tu navegador.</p>
     <div class="hact">
       <button type="button" class="btn btn-p btn-lg" id="btn-bienvenida">🎧 Escuchar la bienvenida</button>
@@ -210,6 +198,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
   <div class="card">
     <h3>🛡️ Antes de empezar</h3>
     <p style="font-size:13.5px;color:#374151">Este curso es un material educativo: <b>no se conecta al sistema oficial</b> ni a Google Sheets. El software real solo se usa en el CITEL con las credenciales que entrega la Coordinación de Telemática, siguiendo el PON. Aquí puedes equivocarte mil veces: esa es la idea.</p>
+    <div style="margin-top:12px">
+      <a href="PON_Manejo_Software_CITEL_Telematica_Bolivar.pdf" class="btn btn-p btn-lg" target="_blank" download>📄 Descargar el PON completo (PDF)</a>
+    </div>
     <p style="font-size:11.5px;color:var(--m);margin-top:8px">Software CITEL · Diseño original: Pedro Ramos Herrán - HK1JIK · Material didáctico de la Seccional Bolívar.</p>
   </div>
 </section>
@@ -226,7 +217,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
     <p class="lead">Una réplica del software CITEL con sus nueve hojas, su control de acceso y su generador de códigos únicos. Incluye los <b>10 ejercicios guiados</b> de la Guía de Práctica del PON. Todo se guarda en tu navegador: nada sale de tu equipo.</p>
     <div class="hact">
       <a class="btn btn-g btn-lg" href="practicar.html" id="lnk-sim">🚀 Abrir el simulador</a>
-      <button type="button" class="btn btn-s btn-lg" id="btn-lec3rep">📖 Repasar una lección</button>
+      <button type="button" class="btn btn-s btn-lg" id="btn-lec3rep">📖 Repasar la Lección 3</button>
     </div>
   </div>
   <div class="card">
@@ -268,7 +259,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
     <img class="clogo" src="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20200'%3E%3Ccircle%20cx='100'%20cy='100'%20r='96'%20fill='%23ffffff'%20stroke='%23000000'%20stroke-width='4'/%3E%3Ccircle%20cx='100'%20cy='42'%20r='21'%20fill='none'%20stroke='%23000000'%20stroke-width='1.5'/%3E%3Crect%20x='94'%20y='28'%20width='12'%20height='28'%20fill='%23CE1126'/%3E%3Crect%20x='86'%20y='36'%20width='28'%20height='12'%20fill='%23CE1126'/%3E%3Cg%20transform='rotate(-30%2062%20100)'%3E%3Crect%20x='33'%20y='71'%20width='58'%20height='58'%20fill='%23FCD116'%20stroke='%23000000'%20stroke-width='2'/%3E%3Crect%20x='50'%20y='88'%20width='24'%20height='24'%20fill='%23CE1126'/%3E%3C/g%3E%3Cg%20transform='rotate(30%20138%20100)'%3E%3Crect%20x='109'%20y='71'%20width='58'%20height='58'%20fill='%23CE1126'%20stroke='%23000000'%20stroke-width='2'/%3E%3Crect%20x='126'%20y='88'%20width='24'%20height='24'%20fill='%23FCD116'/%3E%3C/g%3E%3Cline%20x1='80'%20y1='84'%20x2='120'%20y2='150'%20stroke='%23000000'%20stroke-width='2.5'/%3E%3Cline%20x1='120'%20y1='84'%20x2='80'%20y2='150'%20stroke='%23000000'%20stroke-width='2.5'/%3E%3Ctext%20x='100'%20y='166'%20font-family='Arial'%20font-weight='900'%20font-size='19'%20text-anchor='middle'%20fill='%23000000'%3ETELEM%C3%81TICA%3C/text%3E%3Ctext%20x='100'%20y='186'%20font-family='Arial'%20font-weight='900'%20font-size='15'%20text-anchor='middle'%20fill='%23CE1126'%3EBOL%C3%8DVAR%3C/text%3E%3C/svg%3E" alt="">
     <div class="corg">Cruz Roja Colombiana · Seccional Bolívar · CITEL</div>
     <div class="ctit">CONSTANCIA EDUCATIVA DE PRÁCTICA</div>
-    <div class="csub">Espacio de Prácticas del software CITEL «Telemática Bolívar»</div>
+    <div class="csub">Espacio de Prácticas del software CITEL «Registro de Operaciones»</div>
     <div class="cname" id="cert-nombre">—</div>
     <p class="ctx" id="cert-texto"></p>
     <p class="cfoot"><b>Diseño original del software CITEL:</b> Pedro Ramos Herrán - HK1JIK<br>Material didáctico de uso pedagógico — no constituye certificación oficial de la Cruz Roja Colombiana.<br><span id="cert-fecha"></span></p>
@@ -278,654 +269,183 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 <div id="toast"></div>
 <div id="xpfx"></div>
 <script>
-/* ═══════════════════════════════════════════════════════════════
-   ESPACIO DE PRÁCTICAS · TELEMÁTICA BOLÍVAR — Hub de aprendizaje
-   Curso interactivo: lecciones para leer y escuchar, cuestionarios,
-   XP, medallas y constancia. Funciona sin servidor (GitHub Pages).
-   Software CITEL · Diseño original: Pedro Ramos Herrán - HK1JIK
-   ═══════════════════════════════════════════════════════════════ */
-
-/* ── Contenido de las lecciones ── */
-var LECCIONES = [
-{
-  id:'l1', icon:'📡', corto:'1. El sistema', t:'¿Qué es Telemática Bolívar?',
-  sub:'Lección 1 · El sistema de registro del CITEL seccional',
-  bloques:[
-    {h:'El registro de la Seccional', p:'El software de <b>Telemática Bolívar</b> es el sistema con el que la Cruz Roja Colombiana, Seccional Bolívar, registra todos los eventos y reportes que llegan al <b>CITEL</b> (Centro de Telecomunicaciones). Cada llamada, cada anotación de caso y cada reporte de estación de radio queda escrito en el sistema con su fecha, su hora y su responsable.'},
-    {h:'Una Web App sobre Google Sheets', p:'El sistema real es una <b>Web App de Google</b> conectada a un libro de Google Sheets: funciona desde el navegador (Chrome, Edge o Firefox) en computador o tableta, sin instalar nada. El simulador de este curso imita sus pantallas y sus códigos, pero guarda todo en tu propio navegador: por eso puedes practicar sin miedo.', clave:'El sistema real escribe cada registro en la hoja de cálculo de la Seccional. El simulador nunca se conecta a esa hoja.'},
-    {h:'Las nueve hojas del libro', p:'El libro tiene <b>nueve hojas</b>: Radio Operadores (las personas autorizadas), Llamadas (la entrada de todo evento), Anotaciones (el detalle y seguimiento del caso), HF, VHF y Seccional (los reportes de estaciones de radio), Horas Voluntarias (los tiempos de servicio) y, administradas solo por el Super Usuario, Indicativos Seccional y Vehículos.'},
-    {h:'Lo que aprenderás aquí', p:'Este curso cubre lo que usa un <b>radio operador de guardia</b>: ingresar al sistema, registrar llamadas, crear anotaciones de caso, dejar reportes de radio y registrar las horas del turno. Lo que pertenece al administrador (asignar indicativos, registrar vehículos, cambiar credenciales) solo se menciona para que sepas que existe.'}
-  ],
-  quiz:[
-    {q:'¿Dónde se guardan los datos del sistema CITEL real?', o:['En el computador de cada radio operador','En un libro de Google Sheets administrado por la Seccional','En el teléfono del coordinador','En una libreta de papel'], a:1, w:'El aplicativo es una Web App de Google: cada registro se escribe en el libro de Sheets del sistema.'},
-    {q:'¿Qué necesita una persona para poder ingresar al sistema?', o:['Una carta de la Seccional','Estar registrada en la hoja «Radio Operadores»','Solo tener una radio de comunicación','Saber la clave del administrador'], a:1, w:'La hoja «Radio Operadores» contiene el nombre y el Nº de Identificación; el sistema valida la credencial contra esa hoja.'},
-    {q:'¿Cuál de estas NO es una hoja del sistema?', o:['Llamadas','Anotaciones','Nómina','Horas Voluntarias'], a:2, w:'Las nueve hojas son: Radio Operadores, Llamadas, Anotaciones, HF, VHF, Seccional, Horas Voluntarias, Indicativos Seccional y Vehículos.'}
-  ]
-},
-{
-  id:'l2', icon:'🔐', corto:'2. El acceso', t:'El Control de Acceso',
-  sub:'Lección 2 · Usuarios, contraseñas y cierre de sesión',
-  bloques:[
-    {h:'Usuario y contraseña', p:'Para entrar se usan dos datos que en la práctica son uno solo: el <b>usuario es su Nº de Identificación</b> y la <b>contraseña inicial es ese mismo número</b>. Si el sistema no lo deja entrar, lo más probable es que el número esté mal escrito o que aún no esté registrado en la hoja «Radio Operadores».', clave:'En el simulador es igual: escriba un número de práctica en los dos campos, por ejemplo 123456789, y podrá ingresar.'},
-    {h:'Lo primero que verá', p:'Al ingresar, la pantalla muestra el <b>nombre</b> del operador, su <b>tipo</b> (Voluntario(a) o Funcionario(a)) y su <b>unidad municipal</b>, y queda abierta la sesión de guardia. Todo lo que se registre en esa sesión queda a nombre de quien ingresó.'},
-    {h:'Credencial personal e intransferible', p:'La credencial <b>nunca se presta ni se comparte</b>. Al terminar el turno se cierra la sesión con el botón <b>SALIDA</b>, para que nadie más registre con su identidad. Esta regla es la base de la trazabilidad del CITEL.'},
-    {h:'El Super Usuario', p:'Existe un perfil de <b>Administrador del sistema (Super Usuario)</b> que mantiene la hoja «Radio Operadores», asigna indicativos seccionales y vehículos, y custodia la contraseña de administración. Esa contraseña solo la conoce el administrador.'}
-  ],
-  quiz:[
-    {q:'En el sistema, el usuario con el que se ingresa es…', o:['El nombre completo','El Nº de Identificación','El indicativo de radio','El correo institucional'], a:1, w:'En el sistema, usuario y contraseña coinciden: ambos son el Nº de Identificación del operador registrado.'},
-    {q:'Al terminar el turno, el radio operador debe…', o:['Cerrar la sesión con el botón SALIDA','Apagar únicamente el monitor','Dejar la sesión abierta para el siguiente turno','Borrar el historial del navegador'], a:0, w:'La sesión queda vinculada a su identidad: cerrarla evita que otra persona registre a su nombre.'},
-    {q:'¿Quién administra la hoja «Radio Operadores» y la contraseña del sistema?', o:['Cualquier voluntario de guardia','El administrador con perfil Super Usuario','El radio operador del turno','Nadie, la hoja se administra sola'], a:1, w:'La administración del sistema es exclusiva del Super Usuario, según el PON del software.'}
-  ]
-},
-{
-  id:'l3', icon:'🔢', corto:'3. Códigos', t:'Clasificaciones y código único',
-  sub:'Lección 3 · APH, CCL, GR, NE y el código [MES][AÑO][PREFIJO]-[NNNNN]',
-  bloques:[
-    {h:'Las cuatro clasificaciones de eventos', p:'Toda llamada se registra con una clasificación. Las de eventos son cuatro: <b>APH</b>, Atención Prehospitalaria (emergencias médicas y traumatismos); <b>CCL</b>, Cambio Climático (vendaval, inundación, deslizamiento, granizada, incendio forestal, sequía); <b>GR</b>, Gestión del Riesgo (sismo, incendio, explosión, derrumbe, emergencia química) y <b>NE</b>, Novedades Especiales (informaciones, novedades operativas y alertas).'},
-    {h:'Las clasificaciones de radio', p:'Además hay tres clasificaciones para los enlaces radiales: <b>RHF</b> (reportes de estaciones HF de la red nacional), <b>RVHF</b> (estaciones VHF de la red regional) y <b>RES</b> (reportes seccionales). También generan su código cuando se registran como llamada.', clave:'Aprenda de memoria los cuatro prefijos de eventos: APH, CCL, GR y NE. Son la base del código único.'},
-    {h:'La estructura del código único', p:'Al registrar una llamada, el software crea automáticamente un código con la estructura <b>[MES][AÑO][PREFIJO]-[CONSECUTIVO]</b>: el mes en tres letras (ENE, FEB, MAR… DIC), el año en cuatro dígitos, el prefijo de la clasificación y un consecutivo de <b>cinco dígitos</b> que se reinicia para cada combinación de mes y clasificación.', clave:'Ejemplo: la primera llamada APH de diciembre de 2026 queda DIC2026APH-00001, y la primera de Gestión del Riesgo del mismo mes sería DIC2026GR-00001. El código lo asigna el sistema: nunca se escribe a mano.'},
-    {h:'El código es el enlace de todo', p:'La anotación del caso y los reportes de radio se <b>vinculan a ese código</b>. Así, cualquier persona que consulte un caso ve la llamada original, sus anotaciones y sus enlaces radiales: eso es la trazabilidad del evento.'}
-  ],
-  quiz:[
-    {q:'La primera llamada de Atención Prehospitalaria de marzo de 2027 quedaría…', o:['032027APH-001','MAR2027APH-00001','APH2027MAR-1','MAR27APH-00001'], a:1, w:'La estructura es [MES][AÑO][PREFIJO]-[NNNNN]: MAR + 2027 + APH + consecutivo 00001.'},
-    {q:'El consecutivo del código único…', o:['Es de tres dígitos y fijo','Es de cinco dígitos y se reinicia para cada mes y clasificación','Es el mismo para todas las hojas','Lo escribe el radio operador'], a:1, w:'Son cinco dígitos que arrancan en 00001 para cada combinación de mes, año y clasificación.'},
-    {q:'Un evento de vendaval, inundación o granizada se clasifica como…', o:['APH — Atención Prehospitalaria','CCL — Cambio Climático','GR — Gestión del Riesgo','NE — Novedades Especiales'], a:1, w:'Vendaval, inundación, deslizamiento, granizada, incendio forestal y sequía son tipos de la clasificación Cambio Climático.'},
-    {q:'¿Qué prefijo llevan los reportes registrados como estaciones VHF?', o:['RVHF','RHF','RES','VHF'], a:0, w:'Reporte de Estaciones VHF usa el prefijo RVHF; la red nacional HF usa RHF y los seccionales, RES.'}
-  ]
-},
-{
-  id:'l4', icon:'📝', corto:'4. El caso', t:'La anotación del caso',
-  sub:'Lección 4 · De la llamada al cierre del caso',
-  bloques:[
-    {h:'La llamada crea el caso; la anotación lo describe', p:'La anotación se abre desde la hoja «Anotaciones» <b>eligiendo el código de la llamada</b>. El formulario pide el tipo de evento, quién registra y los datos de quien reporta: entidad, nombre, medio de notificación, teléfono, dirección o puntos de referencia y municipio.', clave:'La anotación sin código de llamada no existe: primero registre la llamada y luego su anotación.'},
-    {h:'El tipo de evento se filtra solo', p:'El sistema filtra los tipos de evento <b>según la clasificación de la llamada</b>. Si fue APH verá opciones como Emergencia Médica, Accidente de Tránsito, Caída o Quemaduras; si fue CCL verá Vendaval, Inundación o Granizada. No tiene sentido un sismo dentro de una llamada APH.'},
-    {h:'El paciente y el lugar', p:'Cuando hay paciente se registran su <b>tipo de identificación</b>, su número, su nombre y su edad. El municipio se elige entre los 45 de Bolívar y la localidad según el lugar del evento (por ejemplo, las tres zonas de Cartagena o las zonas urbanas y rurales de los demás municipios).'},
-    {h:'Los estados y el cierre', p:'Cada caso tiene un estado: <b>Pendiente, En Proceso, Cerrado o Anulado</b>. Al cerrar el caso se registra la fecha y hora de fin, y con ella queda el <b>tiempo total del caso</b>. El estado es la primera cosa que mira el coordinador al abrir el sistema.'}
-  ],
-  quiz:[
-    {q:'La anotación se vincula al caso mediante…', o:['El código único de la llamada','El nombre del paciente','El número de teléfono del reportante','El indicativo de radio'], a:0, w:'El código único de la llamada es el enlace entre la llamada, sus anotaciones y los reportes de radio.'},
-    {q:'Si la llamada fue clasificada APH, en «Tipo de Evento» verá…', o:['Vendaval, inundación y granizada','Emergencia Médica, Accidente de Tránsito y Caída','Sismo, explosión y derrumbe','Informativo, novedad operativa y alerta'], a:1, w:'Los tipos de evento se filtran por la clasificación: APH muestra las opciones de emergencia médica y trauma.'},
-    {q:'¿Cuál de estos NO es un estado del caso?', o:['Pendiente','En Proceso','En Espera','Anulado'], a:2, w:'Los estados del caso son exactamente cuatro: Pendiente, En Proceso, Cerrado y Anulado.'},
-    {q:'Al pasar el caso a «Cerrado»…', o:['Se borra la anotación del sistema','Se registra la fecha de fin y queda el tiempo del caso','Se pierde el código único','Se envía un aviso al administrador'], a:1, w:'El cierre registra la fecha y hora de fin; el sistema calcula con ella el tiempo del caso.'}
-  ]
-},
-{
-  id:'l5', icon:'📻', corto:'5. Radios y horas', t:'Radios, indicativos y horas',
-  sub:'Lección 5 · HF nacional, VHF regional, Seccional y Horas Voluntarias',
-  bloques:[
-    {h:'HF: la red nacional', p:'Los reportes <b>HF</b> se hacen con las estaciones de la red nacional, cuyos indicativos van en las series <b>HJC, HJM, HJW y 5JH</b>; por ejemplo, HJC-280 — Santafé de Bogotá o HJW-837 — Magangué, (Bol.). El reporte registra fecha y hora, el indicativo de la estación, el operador corresponsal y el operador local, con observaciones y anotaciones especiales.'},
-    {h:'VHF: la red regional del Caribe', p:'Los reportes <b>VHF</b> usan los indicativos de la serie <b>5JP</b> de la región Caribe; por ejemplo, 5JP658 — Cartagena o 5JP661 — Magangué, Bolivar. El formulario es igual al de HF: lo que cambia es la lista de estaciones.'},
-    {h:'Seccional: las series 05 y M-05', p:'El reporte <b>Seccional</b> usa indicativos de las series <b>05-101 a 05-199, 05-201 a 05-299 y M-05-01 a M-05-99</b>. Se registra el voluntario o funcionario al que se asigna el indicativo y quien hace la anotación.', clave:'Regla de oro: las fechas y horas siempre con el botón «Ahora», y los indicativos tal como aparecen en la lista, sin inventar.'},
-    {h:'Las horas de guardia', p:'En <b>Horas Voluntarias</b> se registra el turno con la fecha y hora de inicio y la de finalización; el sistema calcula el total en formato <b>HH:mm</b> (por ejemplo 4:00) y el tablero suma todos los turnos. Al final de la guardia, el <b>Dash Board</b> muestra los contadores de cada hoja del sistema.'}
-  ],
-  quiz:[
-    {q:'Un indicativo 5JP como 5JP658 — Cartagena corresponde a…', o:['La red nacional HF','La red regional VHF del Caribe','Un indicativo seccional','Un vehículo de la Seccional'], a:1, w:'La serie 5JP es la red regional VHF; las series HJC, HJM, HJW y 5JH son la red nacional HF.'},
-    {q:'Las series 05-1xx, 05-2xx y M-05-xx se usan en…', o:['El reporte Seccional','El registro de horas','Las llamadas APH','El control de acceso'], a:0, w:'Los indicativos asignados del reporte Seccional son 05-101 a 05-199, 05-201 a 05-299 y M-05-01 a M-05-99.'},
-    {q:'El total de horas del turno, en formato HH:mm…', o:['Lo escribe el operador a mano','Lo calcula el sistema con las fechas de inicio y fin','Lo envía el administrador al final del día','No se puede conocer hasta el cierre de mes'], a:1, w:'Con la fecha y hora de inicio y de finalización, el sistema calcula el total HH:mm de cada turno y el acumulado.'},
-    {q:'Un reporte HF debe incluir, como mínimo…', o:['El indicativo de la estación y los operadores del enlace','Solo el nombre del paciente','El municipio y la localidad','El estado del caso'], a:0, w:'Todo reporte de estación registra indicativo, operador corresponsal, operador local, fecha y hora, y observaciones.'}
-  ]
-}
+var LECCIONES=[
+{id:'l1',icon:'📡',corto:'1. El sistema',t:'¿Qué es Registro de Operaciones?',sub:'Lección 1 · El sistema de registro del CITEL seccional',bloques:[
+{h:'El registro de la Seccional',p:'El software de <b>Registro de Operaciones</b> es el sistema con el que la Cruz Roja Colombiana, Seccional Bolívar, registra todos los eventos y reportes que llegan al <b>CITEL</b> (Central de Información y Telecomunicaciones). Cada llamada, cada anotación de caso y cada reporte de estación de radio queda escrito en el sistema con su fecha, su hora y su responsable.'},
+{h:'Una Web App sobre Google Sheets',p:'El sistema real es una <b>Web App de Google</b> conectada a un libro de Google Sheets: funciona desde el navegador (Chrome, Edge o Firefox) en computador o tableta, sin instalar nada. El simulador de este curso imita sus pantallas y sus códigos, pero guarda todo en tu propio navegador: por eso puedes practicar sin miedo.',clave:'El sistema real escribe cada registro en la hoja de cálculo de la Seccional. El simulador nunca se conecta a esa hoja.'},
+{h:'Las nueve hojas del libro',p:'El libro tiene <b>nueve hojas</b>: Radio Operadores (las personas autorizadas), Llamadas (la entrada de todo evento), Anotaciones (el detalle y seguimiento del caso), HF, VHF y Seccional (los reportes de estaciones de radio), Horas Voluntarias (los tiempos de servicio) y, administradas solo por el Super Usuario, Indicativos Seccional y Vehículos.'},
+{h:'Lo que aprenderás aquí',p:'Este curso cubre lo que usa un <b>radio operador de guardia</b>: ingresar al sistema, registrar llamadas, crear anotaciones de caso, dejar reportes de radio y registrar las horas del turno. Lo que pertenece al administrador (asignar indicativos, registrar vehículos, cambiar credenciales) solo se menciona para que sepas que existe.'}
+],quiz:[
+{q:'¿Dónde se guardan los datos del sistema CITEL real?',o:['En el computador de cada radio operador','En un libro de Google Sheets administrado por la Seccional','En el teléfono del coordinador','En una libreta de papel'],a:1,w:'El aplicativo es una Web App de Google: cada registro se escribe en el libro de Sheets del sistema.'},
+{q:'¿Qué necesita una persona para poder ingresar al sistema?',o:['Una carta de la Seccional','Estar registrada en la hoja «Radio Operadores»','Solo tener una radio de comunicación','Saber la clave del administrador'],a:1,w:'La hoja «Radio Operadores» contiene el nombre y el Nº de Identificación; el sistema valida la credencial contra esa hoja.'},
+{q:'¿Cuál de estas NO es una hoja del sistema?',o:['Llamadas','Anotaciones','Nómina','Horas Voluntarias'],a:2,w:'Las nueve hojas son: Radio Operadores, Llamadas, Anotaciones, HF, VHF, Seccional, Horas Voluntarias, Indicativos Seccional y Vehículos.'}
+]},
+{id:'l2',icon:'🔐',corto:'2. El acceso',t:'El Control de Acceso',sub:'Lección 2 · Usuarios, contraseñas y cierre de sesión',bloques:[
+{h:'Usuario y contraseña',p:'Para entrar se usan dos datos que en la práctica son uno solo: el <b>usuario es su Nº de Identificación</b> y la <b>contraseña inicial es ese mismo número</b>. Si el sistema no lo deja entrar, lo más probable es que el número esté mal escrito o que aún no esté registrado en la hoja «Radio Operadores».',clave:'En el sistema real, la Coordinación de Telemática entrega el Nº de Identificación a cada radio operador autorizado. En el simulador, usa cualquier número de práctica.'},
+{h:'La pantalla de Control de Acceso',p:'Al abrir el aplicativo aparece la pantalla de Control de Acceso con dos campos: <b>Usuario</b> y <b>Contraseña</b>. Escribe el mismo número en los dos campos y pulsa <b>Ingresar</b>. Si la credencial es correcta, el sistema muestra tu nombre, tu tipo (Voluntario(a) o Funcionario(a)) y tu unidad municipal, y te lleva al Dash Board.'},
+{h:'Si el acceso falla',p:'El mensaje «Usuario no encontrado. Use su Número de Identificación» aparece cuando el número digitado no está en la hoja «Radio Operadores». Verifica el número, confirma con el Administrador que estés registrado, e intenta de nuevo. No uses credenciales de otro compañero.'},
+{h:'Cerrar sesión',p:'Al terminar el turno, pulsa siempre el botón <b>SALIDA</b> del menú lateral. El sistema regresa a la pantalla de Control de Acceso. No basta con cerrar el navegador: si no cierras sesión, la próxima persona que abra el equipo entra con tu credencial.'}
+],quiz:[
+{q:'¿Qué se escribe en los campos Usuario y Contraseña?',o:['El nombre completo en ambos campos','El Nº de Identificación en ambos campos','El indicativo radial en ambos campos','La clave que entrega el administrador'],a:1,w:'El usuario y la contraseña son el mismo Nº de Identificación registrado en la hoja «Radio Operadores».'},
+{q:'¿Qué hace el botón SALIDA?',o:['Guarda los registros del turno','Cierra el navegador','Regresa a la pantalla de Control de Acceso','Borra el progreso de práctica'],a:2,w:'El botón SALIDA cierra la sesión y regresa al Control de Acceso; es obligatorio al terminar el turno.'},
+{q:'¿Qué muestra el sistema al ingresar correctamente?',o:['La hoja de Llamadas directamente','El nombre, tipo y unidad municipal del operador, y luego el Dash Board','La lista de indicativos disponibles','El formulario de nueva anotación'],a:1,w:'Al validar la credencial, el sistema presenta el nombre, el tipo (Voluntario(a)/Funcionario(a)) y la unidad municipal, y luego abre el Dash Board.'}
+]},
+{id:'l3',icon:'🔢',corto:'3. Códigos',t:'El código único de cada llamada',sub:'Lección 3 · Estructura y generación automática del código',bloques:[
+{h:'Qué es el código único',p:'Cada llamada que entra al CITEL recibe un <b>código único</b> que el sistema asigna automáticamente. Ese código agrupa la llamada con sus anotaciones y sus reportes de estaciones, y permite ubicar cualquier evento por época y clase de servicio.'},
+{h:'Estructura del código',p:'El código tiene cuatro partes: <b>abreviatura del mes</b> (ENE, FEB, MAR, ABR, MAY, JUN, JUL, AGO, SEP, OCT, NOV, DIC), <b>año</b> (cuatro dígitos), <b>prefijo de clasificación</b> (APH, CCL, GR, NE, RHF, RVHF o RES) y un <b>consecutivo de cinco dígitos</b> que se reinicia para cada combinación de mes y clasificación.'},
+{h:'Ejemplos reales',p:'La primera llamada de Atención Prehospitalaria de diciembre de 2026 se registra como <b>DIC2026APH-00001</b>; la segunda, como <b>DIC2026APH-00002</b>. El primer reporte HF de enero de 2027 sería <b>ENE2027RHF-00001</b>. El consecutivo nunca se salta ni se repite dentro del mismo mes y clasificación.'},
+{h:'Cómo se genera',p:'El radio operador <b>nunca digita el código</b>: el sistema lo forma solo al presionar «Registrar» en la hoja Llamadas. El operador solo elige la clasificación (APH, CCL, GR, NE, RHF, RVHF o RES) y el sistema arma el código con el mes y año actuales.'}
+],quiz:[
+{q:'¿Qué significa el código DIC2026APH-00003?',o:['La tercera llamada de diciembre de 2026, clasificación APH','La llamada del día 3 de diciembre de 2026','El tercer operador de diciembre de 2026','La tercera anotación del caso APH de diciembre'],a:0,w:'DIC=diciembre, 2026=año, APH=Atención Prehospitalaria, 00003=tercera llamada de ese mes y clasificación.'},
+{q:'¿Quién escribe el código único?',o:['El radio operador al registrar la llamada','El administrador del sistema','El sistema automáticamente','El coordinador de telemática'],a:2,w:'El sistema asigna el código automáticamente al presionar «Registrar»; el operador nunca lo digita.'},
+{q:'¿Cuándo se reinicia el consecutivo?',o:['Cada día','Cada semana','Cada mes y para cada clasificación','Nunca se reinicia'],a:2,w:'El consecutivo de cinco dígitos se reinicia para cada combinación de mes y clasificación (por ejemplo, APH de diciembre empieza en 00001, y APH de enero también empieza en 00001).'}
+]},
+{id:'l4',icon:'📝',corto:'4. El caso',t:'La anotación y el seguimiento del caso',sub:'Lección 4 · Registro del expediente, estados y cierre',bloques:[
+{h:'Qué es la anotación',p:'La anotación es la ficha que abre el <b>expediente del caso</b>: consigna quién reporta, dónde ocurre el evento, quién lo atiende y cómo evoluciona hasta su cierre. Cada anotación se vincula a un código de llamada existente.'},
+{h:'Campos de la anotación',p:'Al crear una anotación se diligencian: <b>Código de Llamada</b> (se selecciona de la lista), <b>Fecha y Hora</b>, <b>Tipo de Evento</b> (el sistema filtra según la clasificación de la llamada), <b>quien registra</b>, <b>entidad que reporta</b>, <b>nombre de quien reporta</b>, <b>medio de notificación</b> (teléfono, radio, presencial, WhatsApp, redes sociales, correo electrónico o aplicación móvil), <b>teléfono</b>, <b>dirección con puntos de referencia</b>, <b>municipio</b> (los 45 de Bolívar), <b>localidad</b> y datos del paciente cuando aplica.'},
+{h:'Los cuatro estados del caso',p:'El caso pasa por cuatro estados: <b>Pendiente</b> (recién creado, el turno siguiente le da trámite), <b>En Proceso</b> (en atención o seguimiento), <b>Cerrado</b> (finalizó; se registra fecha y hora de cierre y el sistema calcula el tiempo total) y <b>Anulado</b> (solo con autorización del Administrador, cuando el caso se registró por error).'},
+{h:'Varios pacientes en un caso',p:'El sistema permite agregar <b>varios pacientes</b> en un mismo caso: tipo y número de identificación, nacionalidad, nombre y edad con su clasificación. Todos quedan vinculados al mismo código de llamada.'}
+],quiz:[
+{q:'¿A qué se vincula una anotación?',o:['Al nombre del operador','Al código de una llamada existente','Al indicativo de la estación','Al municipio del evento'],a:1,w:'Cada anotación se vincula a un código de llamada; la lista muestra los códigos existentes con su clasificación.'},
+{q:'¿Qué estado cierra el expediente?',o:['Pendiente','En Proceso','Cerrado','Anulado'],a:2,w:'Solo el estado Cerrado cierra el expediente; el sistema calcula el tiempo total al registrar la fecha y hora de cierre.'},
+{q:'¿Cuándo se usa el estado Anulado?',o:['Cuando el caso demora mucho','Cuando el operador se equivoca al digitar','Cuando el caso se registró por error, con autorización del Administrador','Cuando el paciente no quiere atención'],a:2,w:'El estado Anulado se usa únicamente cuando el caso se registró por error, con autorización del Administrador, dejando la explicación en las observaciones.'}
+]},
+{id:'l5',icon:'📻',corto:'5. Radios y horas',t:'Reportes de estaciones y horas de servicio',sub:'Lección 5 · HF, VHF, Seccional y Horas Voluntarias',bloques:[
+{h:'Reporte HF',p:'El módulo <b>Reporte HF</b> documenta los enlaces de radiocomunicación en la banda de alta frecuencia con la red nacional de la Cruz Roja (indicativos de las series HJC, HJM, HJW y 5JH, entre ellas HJC-280 Bogotá, HJC-555-P Cartagena portable, HJW-837 Magangué y 5JH-254 Barrancabermeja). Se registran: fecha y hora, código de llamada asociado, indicativo de la estación corresponsal, operador corresponsal, operador local, observaciones y anotaciones especiales.'},
+{h:'Reporte VHF',p:'El módulo <b>Reporte VHF</b> registra los enlaces en muy alta frecuencia con la red regional del Caribe (indicativos de la serie 5JP: 5JP-658 Cartagena, 5JP-661 Magangué, 5JP-659 El Carmen de Bolívar, 5JP-657 San Juan Nepomuceno, 5JP-660 Zambrano, 5JP-653 Sincelejo, 5JP-662 Barranquilla, entre otras). Los campos son los mismos que en HF.'},
+{h:'Reporte Seccional',p:'Este módulo documenta las novedades, reportes y cambios de guardia de las estaciones y unidades de la Seccional. Los indicativos disponibles son las series <b>05-101 a 05-199</b> y <b>05-201 a 05-299</b> para personas y unidades, y la serie <b>M-05-01 a M-05-99</b> para vehículos institucionales.'},
+{h:'Horas Voluntarias',p:'El módulo de horas registra el tiempo de servicio de cada voluntario(a) o funcionario(a) en la CITEL. Se diligencian: fecha y hora de inicio, voluntario(a) o funcionario(a), fecha y hora de finalización. El sistema calcula el total en formato <b>HH:mm</b> por registro y el consolidado general de horas trabajadas, visible al pie de la tabla.'}
+],quiz:[
+{q:'¿Qué indicativo corresponde a la red nacional HF?',o:['5JP-658','HJC-280','05-102','M-05-01'],a:1,w:'HJC-280 es un indicativo de la red nacional HF (serie HJC); 5JP-658 es de la red regional VHF.'},
+{q:'¿Qué serie de indicativos se usa para vehículos institucionales?',o:['05-101 a 05-199','05-201 a 05-299','M-05-01 a M-05-99','HJC-280 a HJC-555'],a:2,w:'La serie M-05-01 a M-05-99 corresponde a vehículos institucionales; las series 05-1xx y 05-2xx son para personas y unidades.'},
+{q:'¿Qué calcula el sistema en el módulo de Horas Voluntarias?',o:['El salario del voluntario','El total en formato HH:mm por registro y el consolidado general','Las horas extras aprobadas','El tiempo de respuesta de la llamada'],a:1,w:'El sistema calcula el total en formato HH:mm por registro y el consolidado general de horas trabajadas, visible al pie de la tabla.'}
+]}
 ];
 
-var WELCOME = 'Bienvenido y bienvenida al Espacio de Prácticas de Telemática Bolívar, de la Cruz Roja Colombiana, Seccional Bolívar. Este curso te enseña a manejar el software CITEL con el que se registran las llamadas, los casos y los reportes de radio del Centro de Telecomunicaciones. Puedes leer cada lección, o pulsar el botón del altavoz para escucharla con la voz del navegador, a la velocidad que prefieras. Responde los cuestionarios para ganar experiencia, subir de nivel y desbloquear medallas. Cuando termines las cinco lecciones, abre el simulador de práctica y completa los diez ejercicios guiados del PON. Este espacio es solo de entrenamiento: nada se envía al sistema real, y equivocarse aquí es la mejor forma de aprender.';
+var WELCOME='Bienvenido y bienvenida al Espacio de Prácticas del software CITEL Registro de Operaciones, de la Cruz Roja Colombiana, Seccional Bolívar. Este curso te enseña a manejar el sistema con el que se registran las llamadas, los casos y los reportes de radio de la Central de Información y Telecomunicaciones. Puedes leer cada lección, o pulsar el botón del altavoz para escucharla con la voz del navegador, a la velocidad que prefieras. Responde los cuestionarios para ganar experiencia, subir de nivel y desbloquear medallas. Cuando termines las cinco lecciones, abre el simulador de práctica y completa los diez ejercicios guiados del PON. Este espacio es solo de entrenamiento: nada se envía al sistema real, y equivocarse aquí es la mejor forma de aprender.';
 
-/* ── Estado ── */
-var SKX = 'curso_telematica_v1';
-var X = { xp:0, q:{}, tries:{}, lec:{}, esc:{}, listens:0, badges:{}, nombre:'', voiceURI:'', rate:1, sfx:1, autoleer:0 };
-var NIVELES = [[0,'Cadete Telemático'],[100,'Operador en Entrenamiento'],[250,'Radio Operador Auxiliar'],[430,'Radio Operador CITEL']];
-var XP_BADGE = 25, XP_LECCION = 15, XP_ESCUCHA = 10, XP_OK1 = 10, XP_OK2 = 4;
-function saveX(){ try{ localStorage.setItem(SKX, JSON.stringify(X)); }catch(e){} }
-function loadX(){ try{ var r = localStorage.getItem(SKX); if(r){ var p = JSON.parse(r); if(p && typeof p === 'object'){ for(var k in X){ if(p[k] !== undefined) X[k] = p[k]; } } } }catch(e){} }
+var SKX='curso_telematica_v1';
+var X={xp:0,q:{},tries:{},lec:{},esc:{},listens:0,badges:{},nombre:'',voiceURI:'',rate:1,sfx:1,autoleer:0};
+var NIVELES=[[0,'Cadete Telemático'],[100,'Operador en Entrenamiento'],[250,'Radio Operador Auxiliar'],[430,'Radio Operador CITEL']];
+var XP_BADGE=25,XP_LECCION=15,XP_ESCUCHA=10,XP_OK1=10,XP_OK2=4;
+function saveX(){try{localStorage.setItem(SKX,JSON.stringify(X));}catch(e){}}
+function loadX(){try{var r=localStorage.getItem(SKX);if(r){var p=JSON.parse(r);if(p&&typeof p==='object'){for(var k in X){if(p[k]!==undefined)X[k]=p[k];}}} }catch(e){}}
+function esc(s){if(s===undefined||s===null)return'';return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var _toastTimer=null;
+function toast(msg,type){var el=document.getElementById('toast');if(!el)return;el.className='show'+(type?' '+type:'');el.textContent=msg;clearTimeout(_toastTimer);_toastTimer=setTimeout(function(){el.className='';},3200);}
+function fechaLarga(){var d=new Date();var s=d.toLocaleDateString('es-CO',{weekday:'long',year:'numeric',month:'long',day:'numeric'});return s.charAt(0).toUpperCase()+s.slice(1);}
 
-/* ── Utilidades ── */
-function esc(s){ if(s === undefined || s === null) return ''; return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-var _toastTimer = null;
-function toast(msg, type){
-  var el = document.getElementById('toast');
-  if(!el) return;
-  el.className = 'show' + (type ? ' '+type : '');
-  el.textContent = msg;
-  clearTimeout(_toastTimer);
-  _toastTimer = setTimeout(function(){ el.className = ''; }, 3200);
-}
-function fechaLarga(){ var d = new Date(); var s = d.toLocaleDateString('es-CO',{weekday:'long', year:'numeric', month:'long', day:'numeric'}); return s.charAt(0).toUpperCase() + s.slice(1); }
-
-/* ── Efectos de sonido (Web Audio, sin archivos) ── */
-var AC = null;
-function tono(f, t0, dur, tipo, vol){
-  var o = AC.createOscillator(), g = AC.createGain();
-  o.type = tipo || 'sine'; o.frequency.value = f;
-  g.gain.setValueAtTime(0.0001, t0);
-  g.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.02);
-  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-  o.connect(g); g.connect(AC.destination);
-  o.start(t0); o.stop(t0 + dur + 0.05);
-}
-function sfx(tipo){
-  if(!X.sfx) return;
-  try{
-    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-    if(AC.state === 'suspended') AC.resume();
-    var t = AC.currentTime;
-    if(tipo === 'ok'){ tono(660, t, .12); tono(990, t+.13, .18); }
-    else if(tipo === 'err'){ tono(190, t, .22, 'sawtooth', .06); }
-    else if(tipo === 'xp'){ tono(880, t, .09, 'sine', .07); }
-    else if(tipo === 'badge'){ tono(523, t, .16); tono(659, t+.09, .16); tono(784, t+.18, .16); tono(1047, t+.27, .22); }
-  }catch(e){}
-}
-
-/* ── Voz (speechSynthesis del navegador) ── */
-var TTS_OK = ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance !== 'undefined');
-var VOICES = [];
-var _ttsWarned = false;
-var TOK = 0;
+var TTS_OK=('speechSynthesis' in window)&&(typeof SpeechSynthesisUtterance!=='undefined');
+var VOICES=[];
+var _ttsWarned=false;
+var TOK=0;
 function cargarVoces(){
-  if(!TTS_OK){ var w = document.getElementById('tts-warn'); if(w) w.style.display = 'block'; return; }
-  var all = [];
-  try{ all = speechSynthesis.getVoices() || []; }catch(e){}
-  VOICES = all.filter(function(v){ return /^es/i.test(v.lang || ''); });
-  if(!VOICES.length) VOICES = all.slice(0, 60);
-  var sel = document.getElementById('sel-voz');
-  if(!sel) return;
-  var cur = sel.value;
-  var h = '';
-  if(!VOICES.length){ h = '<option value="">Voz del sistema (español)</option>'; }
-  else{
-    VOICES.forEach(function(v, i){ h += '<option value="'+esc(v.voiceURI)+'">'+esc(v.name)+' ('+esc(v.lang)+')</option>'; });
-  }
-  sel.innerHTML = h;
-  if(cur){ try{ sel.value = cur; }catch(e){} }
-  else if(VOICES.length && !X.voiceURI){
-    var pref = null;
-    ['es-CO','es-MX','es-419','es-US','es-ES'].forEach(function(l){ if(!pref) VOICES.forEach(function(v){ if(!pref && (v.lang||'').indexOf(l) === 0) pref = v; }); });
-    if(pref){ try{ sel.value = pref.voiceURI; }catch(e){} }
+  if(!TTS_OK){var w=document.getElementById('tts-warn');if(w)w.style.display='block';return;}
+  var all=[];
+  try{all=speechSynthesis.getVoices()||[];}catch(e){}
+  VOICES=all.filter(function(v){return/^es/i.test(v.lang||'');});
+  if(!VOICES.length)VOICES=all.slice(0,60);
+  var sel=document.getElementById('sel-voz');
+  if(!sel)return;
+  var cur=sel.value;
+  var h='';
+  if(!VOICES.length){h='<option value="">Voz del sistema (español)</option>';}
+  else{VOICES.forEach(function(v,i){h+='<option value="'+esc(v.voiceURI)+'">'+esc(v.name)+' ('+esc(v.lang)+')</option>';});}
+  sel.innerHTML=h;
+  if(cur){try{sel.value=cur;}catch(e){}}
+  else if(VOICES.length&&!X.voiceURI){
+    var pref=null;
+    ['es-CO','es-MX','es-419','es-US','es-ES'].forEach(function(l){if(!pref)VOICES.forEach(function(v){if(!pref&&(v.lang||'').indexOf(l)===0)pref=v;});});
+    if(pref){try{sel.value=pref.voiceURI;}catch(e){}}
   }
 }
-if(TTS_OK){
-  cargarVoces();
-  try{ speechSynthesis.onvoiceschanged = cargarVoces; }catch(e){}
-  setTimeout(cargarVoces, 700);
-  setTimeout(cargarVoces, 2000);
-}else{ cargarVoces(); }
-function vozElegida(){
-  if(!VOICES.length) return null;
-  var sel = document.getElementById('sel-voz');
-  var uri = (sel && sel.value) ? sel.value : X.voiceURI;
-  for(var i = 0; i < VOICES.length; i++){ if(VOICES[i].voiceURI === uri) return VOICES[i]; }
-  return VOICES[0];
-}
-function trocear(t){
-  t = String(t).replace(/\s+/g, ' ').trim();
-  var parts = t.match(/[^.!?;:]+[.!?;:]*\s*/g) || [t];
-  var out = [], cur = '';
-  parts.forEach(function(p){
-    if((cur + p).length > 220){ if(cur) out.push(cur); cur = p; }
-    else cur += p;
-  });
-  if(cur) out.push(cur);
-  return out;
-}
-function quitarHL(){
-  var els = document.querySelectorAll('.speaking');
-  for(var i = 0; i < els.length; i++) els[i].classList.remove('speaking');
-  var sp = document.querySelectorAll('.spk.on');
-  for(var j = 0; j < sp.length; j++) sp[j].classList.remove('on');
-}
-function avisarTTS(){
-  var w = document.getElementById('tts-warn');
-  if(w) w.style.display = 'block';
-  if(!_ttsWarned){ _ttsWarned = true; toast('Este navegador no trae síntesis de voz: lee la lección o usa Chrome/Edge para escucharla.', 'err'); }
-}
-function hablar(texto, hl, done, tok){
-  if(!TTS_OK){ avisarTTS(); if(done) done(); return; }
-  if(!texto || !String(texto).replace(/\s+/g,' ').trim()){
-    if(hl) hl.classList.remove('speaking');
-    if(done && (tok === undefined || tok === TOK)) done();
-    return;
-  }
-  try{ speechSynthesis.cancel(); }catch(e){}
-  var v = vozElegida();
-  var trozos = trocear(texto);
-  if(hl){ quitarHL(); hl.classList.add('speaking'); }
-  var i = 0;
+if(TTS_OK){cargarVoces();try{speechSynthesis.onvoiceschanged=cargarVoces;}catch(e){}setTimeout(cargarVoces,700);setTimeout(cargarVoces,2000);}else{cargarVoces();}
+function vozElegida(){if(!VOICES.length)return null;var sel=document.getElementById('sel-voz');var uri=(sel&&sel.value)?sel.value:X.voiceURI;for(var i=0;i<VOICES.length;i++){if(VOICES[i].voiceURI===uri)return VOICES[i];}return VOICES[0];}
+function trocear(t){t=String(t).replace(/\s+/g,' ').trim();var parts=t.match(/[^.!?;:]+[.!?;:]*\s*/g)||[t];var out=[],cur='';parts.forEach(function(p){if((cur+p).length>220){if(cur)out.push(cur);cur=p;}else cur+=p;});if(cur)out.push(cur);return out;}
+function quitarHL(){var els=document.querySelectorAll('.speaking');for(var i=0;i<els.length;i++)els[i].classList.remove('speaking');var sp=document.querySelectorAll('.spk.on');for(var j=0;j<sp.length;j++)sp[j].classList.remove('on');}
+function avisarTTS(){var w=document.getElementById('tts-warn');if(w)w.style.display='block';if(!_ttsWarned){_ttsWarned=true;toast('Este navegador no trae síntesis de voz: lee la lección o usa Chrome/Edge para escucharla.','err');}}
+function hablar(texto,hl,done,tok){
+  if(!TTS_OK){avisarTTS();if(done)done();return;}
+  if(!texto||!String(texto).replace(/\s+/g,' ').trim()){if(hl)hl.classList.remove('speaking');if(done&&(tok===undefined||tok===TOK))done();return;}
+  try{speechSynthesis.cancel();}catch(e){}
+  var v=vozElegida();
+  var trozos=trocear(texto);
+  if(hl){quitarHL();hl.classList.add('speaking');}
+  var i=0;
   function sig(){
-    if(i >= trozos.length){
-      if(hl) hl.classList.remove('speaking');
-      if(done && (tok === undefined || tok === TOK)) done();
-      return;
-    }
-    var u = new SpeechSynthesisUtterance(trozos[i]);
-    if(v){ u.voice = v; u.lang = v.lang; } else { u.lang = 'es-ES'; }
-    u.rate = X.rate || 1; u.pitch = 1; u.volume = 1;
-    u.onend = function(){ i++; setTimeout(sig, 40); };
-    u.onerror = function(){ i = trozos.length; setTimeout(sig, 40); };
-    try{ speechSynthesis.speak(u); }catch(e){ if(hl) hl.classList.remove('speaking'); if(done) done(); }
+    if(i>=trozos.length){if(hl)hl.classList.remove('speaking');if(done&&(tok===undefined||tok===TOK))done();return;}
+    var u=new SpeechSynthesisUtterance(trozos[i]);
+    if(v){u.voice=v;u.lang=v.lang;}else{u.lang='es-ES';}
+    u.rate=X.rate||1;u.pitch=1;u.volume=1;
+    u.onend=function(){i++;setTimeout(sig,40);};
+    u.onerror=function(){i=trozos.length;setTimeout(sig,40);};
+    try{speechSynthesis.speak(u);}catch(e){if(hl)hl.classList.remove('speaking');if(done)done();}
   }
   sig();
 }
-function detenerVoz(){ TOK++; if(TTS_OK){ try{ speechSynthesis.cancel(); }catch(e){} } quitarHL(); }
-function narrarBloque(btn){
-  var el = document.getElementById(btn.getAttribute('data-blk'));
-  if(!el) return;
-  TOK++;
-  X.listens++; saveX();
-  btn.classList.add('on');
-  hablar(el.getAttribute('data-narr') || el.innerText, el, function(){ btn.classList.remove('on'); });
-  checkBadges();
-}
-function narrarLeccion(li){
-  var L = LECCIONES[li];
-  var sec = document.getElementById('v-' + L.id);
-  var blks = sec ? sec.querySelectorAll('.blk') : [];
-  if(!blks.length) return;
-  TOK++;
-  X.listens++; saveX();
-  var my = TOK;
-  var i = 0;
-  function sig(){
-    if(my !== TOK) return;
-    if(i >= blks.length){
-      if(!X.esc[L.id]){ X.esc[L.id] = 1; addXP(XP_ESCUCHA); toast('🎧 Lección escuchada: +' + XP_ESCUCHA + ' XP', 'ok'); }
-      checkBadges(); saveX(); renderInicio();
-      return;
-    }
-    var el = blks[i];
-    try{ el.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){}
-    hablar(el.getAttribute('data-narr') || el.innerText, el, function(){ if(my !== TOK) return; i++; setTimeout(sig, 300); }, my);
-  }
-  sig();
-}
-function narrarBienvenida(){
-  TOK++;
-  X.listens++; saveX(); checkBadges();
-  hablar(WELCOME, document.getElementById('hero'));
-}
+function detenerVoz(){TOK++;if(TTS_OK){try{speechSynthesis.cancel();}catch(e){}}quitarHL();}
+function narrarBloque(btn){var el=document.getElementById(btn.getAttribute('data-blk'));if(!el)return;TOK++;X.listens++;saveX();btn.classList.add('on');hablar(el.getAttribute('data-narr')||el.innerText,el,function(){btn.classList.remove('on');});checkBadges();}
+function narrarLeccion(li){var L=LECCIONES[li];var sec=document.getElementById('v-'+L.id);var blks=sec?sec.querySelectorAll('.blk'):[];if(!blks.length)return;TOK++;X.listens++;saveX();var my=TOK;var i=0;function sig(){if(my!==TOK)return;if(i>=blks.length){if(!X.esc[L.id]){X.esc[L.id]=1;addXP(XP_ESCUCHA);toast('🎧 Lección escuchada: +'+XP_ESCUCHA+' XP','ok');}checkBadges();saveX();renderInicio();return;}var el=blks[i];try{el.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}hablar(el.getAttribute('data-narr')||el.innerText,el,function(){if(my!==TOK)return;i++;setTimeout(sig,300);},my);}sig();}
+function narrarBienvenida(){TOK++;X.listens++;saveX();checkBadges();hablar(WELCOME,document.getElementById('hero'));}
 
-/* ── Gamificación ── */
-function addXP(n){
-  X.xp += n; saveX();
-  sfx('xp');
-  var fx = document.getElementById('xpfx');
-  if(fx){
-    var d = document.createElement('div');
-    d.className = 'xpfly'; d.textContent = '+' + n + ' XP';
-    fx.appendChild(d);
-    setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 1400);
-  }
-  renderChips();
-}
-function nivelActual(){ var n = NIVELES[0][1]; for(var i = 0; i < NIVELES.length; i++){ if(X.xp >= NIVELES[i][0]) n = NIVELES[i][1]; } return n; }
-function nivelMeta(){ for(var i = 0; i < NIVELES.length; i++){ if(X.xp < NIVELES[i][0]) return NIVELES[i][0]; } return NIVELES[NIVELES.length-1][0]; }
-function quizDone(li){
-  var L = LECCIONES[li];
-  for(var i = 0; i < L.quiz.length; i++){ var st = X.q[L.id + 'q' + i]; if(!st || !st.r) return false; }
-  return true;
-}
-function quizPerfect(li){
-  var L = LECCIONES[li];
-  for(var i = 0; i < L.quiz.length; i++){ var st = X.q[L.id + 'q' + i]; if(!st || !st.r || !st.first) return false; }
-  return true;
-}
-function quizAllDone(){ for(var i = 0; i < LECCIONES.length; i++){ if(!quizDone(i)) return false; } return true; }
-function estadoSim(){
-  var st = { visitada:0, llamadas:0, ejercicios:0 };
-  try{
-    if(localStorage.getItem('practica_visitada') === '1') st.visitada = 1;
-    var r = localStorage.getItem('practica_telematica_v1');
-    if(r){
-      var p = JSON.parse(r);
-      if(p && typeof p === 'object'){
-        st.llamadas = (p.llamadas || []).length;
-        var e = p.ejercicios || {}, n = 0;
-        for(var k in e){ if(e[k]) n++; }
-        st.ejercicios = n;
-      }
-    }
-  }catch(e){}
-  return st;
-}
-var MEDALLAS = [
-  { id:'paso1',   i:'🚀', n:'Primer paso',            d:'Completa el cuestionario de la Lección 1.',             c:function(){ return quizDone(0); } },
-  { id:'oido',    i:'🎧', n:'Oído atento',            d:'Usa los botones de «Escuchar» 5 veces.',                 c:function(){ return X.listens >= 5; } },
-  { id:'claves',  i:'🔐', n:'Claves claras',          d:'Lección 2 perfecta: acierta todo a la primera.',        c:function(){ return quizPerfect(1); } },
-  { id:'codigos', i:'🔢', n:'Arquitecto de códigos',  d:'Lección 3 perfecta: dominas el código único.',          c:function(){ return quizPerfect(2); } },
-  { id:'aplicado',i:'📚', n:'Estudiante aplicado',    d:'Completa los cuestionarios de las 5 lecciones.',         c:function(){ return quizAllDone(); } },
-  { id:'manos',   i:'🧪', n:'Manos a la obra',         d:'Abre el simulador de práctica.',                         c:function(){ return estadoSim().visitada === 1; } },
-  { id:'llamada', i:'📞', n:'Primera llamada',         d:'Registra tu primera llamada en el simulador.',          c:function(){ return estadoSim().llamadas >= 1; } },
-  { id:'diez',    i:'🏅', n:'Diez de diez',            d:'Completa los 10 ejercicios de la guía en el simulador.', c:function(){ return estadoSim().ejercicios >= 10; } }
+function addXP(n){X.xp+=n;saveX();var fx=document.getElementById('xpfx');if(fx){var d=document.createElement('div');d.className='xpfly';d.textContent='+'+n+' XP';fx.appendChild(d);setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);},1400);}renderChips();}
+function nivelActual(){var n=NIVELES[0][1];for(var i=0;i<NIVELES.length;i++){if(X.xp>=NIVELES[i][0])n=NIVELES[i][1];}return n;}
+function nivelMeta(){for(var i=0;i<NIVELES.length;i++){if(X.xp<NIVELES[i][0])return NIVELES[i][0];}return NIVELES[NIVELES.length-1][0];}
+function quizDone(li){var L=LECCIONES[li];for(var i=0;i<L.quiz.length;i++){var st=X.q[L.id+'q'+i];if(!st||!st.r)return false;}return true;}
+function quizPerfect(li){var L=LECCIONES[li];for(var i=0;i<L.quiz.length;i++){var st=X.q[L.id+'q'+i];if(!st||!st.r||!st.first)return false;}return true;}
+function quizAllDone(){for(var i=0;i<LECCIONES.length;i++){if(!quizDone(i))return false;}return true;}
+function estadoSim(){var st={visitada:0,llamadas:0,ejercicios:0};try{if(localStorage.getItem('practica_visitada')==='1')st.visitada=1;var r=localStorage.getItem('practica_telematica_v1');if(r){var p=JSON.parse(r);if(p&&typeof p==='object'){st.llamadas=(p.llamadas||[]).length;var e=p.ejercicios||{},n=0;for(var k in e){if(e[k])n++;}st.ejercicios=n;}}}catch(e){}return st;}
+var MEDALLAS=[
+  {id:'paso1',i:'🚀',n:'Primer paso',d:'Completa el cuestionario de la Lección 1.',c:function(){return quizDone(0);}},
+  {id:'oido',i:'🎧',n:'Oído atento',d:'Usa los botones de «Escuchar» 5 veces.',c:function(){return X.listens>=5;}},
+  {id:'claves',i:'🔐',n:'Claves claras',d:'Lección 2 perfecta: acierta todo a la primera.',c:function(){return quizPerfect(1);}},
+  {id:'codigos',i:'🔢',n:'Arquitecto de códigos',d:'Lección 3 perfecta: dominas el código único.',c:function(){return quizPerfect(2);}},
+  {id:'aplicado',i:'📚',n:'Estudiante aplicado',d:'Completa los cuestionarios de las 5 lecciones.',c:function(){return quizAllDone();}},
+  {id:'manos',i:'🧪',n:'Manos a la obra',d:'Abre el simulador de práctica.',c:function(){return estadoSim().visitada===1;}},
+  {id:'llamada',i:'📞',n:'Primera llamada',d:'Registra tu primera llamada en el simulador.',c:function(){return estadoSim().llamadas>=1;}},
+  {id:'diez',i:'🏅',n:'Diez de diez',d:'Completa los 10 ejercicios de la guía en el simulador.',c:function(){return estadoSim().ejercicios>=10;}}
 ];
-function checkBadges(){
-  var nuevos = 0;
-  MEDALLAS.forEach(function(m){
-    if(!X.badges[m.id] && m.c()){
-      X.badges[m.id] = 1; nuevos++;
-      toast('🏅 ¡Medalla desbloqueada: ' + m.n + '!', 'badge');
-      sfx('badge');
-      addXP(XP_BADGE);
-    }
-  });
-  if(nuevos) saveX();
-  renderMedallas();
-}
+function checkBadges(){var nuevos=0;MEDALLAS.forEach(function(m){if(!X.badges[m.id]&&m.c()){X.badges[m.id]=1;nuevos++;toast('🏅 ¡Medalla desbloqueada: '+m.n+'!','badge');addXP(XP_BADGE);}});if(nuevos)saveX();renderMedallas();}
 
-/* ── Render de navegación y lecciones ── */
-function buildPills(){
-  var h = '';
-  h += '<button type="button" class="pill act" data-go="inicio">🏠 Inicio</button>';
-  LECCIONES.forEach(function(L, i){
-    h += '<button type="button" class="pill" data-go="' + L.id + '">' + L.icon + ' ' + L.corto + '<span class="st" id="st-' + L.id + '"></span></button>';
-  });
-  h += '<button type="button" class="pill" data-go="practica">🧪 Práctica</button>';
-  h += '<button type="button" class="pill" data-go="logros">🏆 Logros</button>';
-  document.getElementById('pills').innerHTML = h;
-  document.querySelectorAll('.pill').forEach(function(b){
-    b.addEventListener('click', function(){ goto(b.getAttribute('data-go')); });
-  });
-}
-function renderPills(){
-  LECCIONES.forEach(function(L){
-    var st = document.getElementById('st-' + L.id);
-    if(st) st.textContent = X.lec[L.id] ? ' ★' : '';
-  });
-}
-function goto(id){
-  detenerVoz();
-  var vistas = document.querySelectorAll('.view');
-  for(var i = 0; i < vistas.length; i++) vistas[i].classList.toggle('act', vistas[i].id === 'v-' + id);
-  var pills = document.querySelectorAll('.pill');
-  for(var j = 0; j < pills.length; j++) pills[j].classList.toggle('act', pills[j].getAttribute('data-go') === id);
-  if(id === 'logros'){ renderLogros(); checkBadges(); }
-  if(id === 'inicio') renderInicio();
-  var li = -1;
-  LECCIONES.forEach(function(L, k){ if(L.id === id) li = k; });
-  if(li > -1 && X.autoleer && !X.esc[id]) narrarLeccion(li);
-  window.scrollTo(0, 0);
-}
-function narrText(b){
-  var d = document.createElement('div');
-  d.innerHTML = b.h + '. ' + b.p + (b.clave ? '. Punto clave. ' + b.clave : '');
-  return (d.textContent || d.innerText || '').replace(/\s+/g, ' ').trim();
-}
-function renderQ(li, qi){
-  var L = LECCIONES[li], q = L.quiz[qi];
-  var qid = L.id + 'q' + qi;
-  var st = X.q[qid];
-  var h = '<div class="qz' + (st && st.r ? ' ok' : '') + '" id="qz-' + qid + '">';
-  h += '<div class="qt">' + (qi + 1) + '. ' + q.q + '</div><div class="opts">';
-  var letras = ['A','B','C','D','E'];
-  q.o.forEach(function(o, oi){
-    var dis = (st && st.r) || false;
-    var cls = 'opt';
-    if(st && st.r && oi === q.a) cls += ' ok';
-    h += '<button type="button" class="' + cls + '"' + (dis ? ' disabled' : '') + ' data-li="' + li + '" data-qi="' + qi + '" data-oi="' + oi + '"><span class="ol">' + letras[oi] + '</span><span>' + o + '</span></button>';
-  });
-  h += '</div>';
-  if(st && st.r){
-    h += '<div class="why ok show"><span class="wi">✔</span><span><b>' + (st.first ? 'Correcto a la primera: +' + XP_OK1 + ' XP.' : 'Correcto: +' + XP_OK2 + ' XP.') + '</b> ' + q.w + '</span></div>';
-  }
-  h += '</div>';
-  return h;
-}
-function renderQuiz(li){
-  var L = LECCIONES[li];
-  var cont = document.getElementById('quiz-' + L.id);
-  if(!cont) return;
-  var done = 0;
-  L.quiz.forEach(function(q, qi){ if(X.q[L.id + 'q' + qi] && X.q[L.id + 'q' + qi].r) done++; });
-  var all = done === L.quiz.length;
-  var h = '<div class="qh">✅ Ponte a prueba <span class="qp">' + done + ' de ' + L.quiz.length + ' completas' + (all ? ' · ⭐ ¡Lección superada!' : '') + '</span></div>';
-  L.quiz.forEach(function(q, qi){ h += renderQ(li, qi); });
-  if(all && !X.lec[L.id]){
-    X.lec[L.id] = 1; saveX();
-    addXP(XP_LECCION);
-    toast('⭐ ¡Lección ' + (li + 1) + ' superada! +' + XP_LECCION + ' XP', 'badge');
-    sfx('badge');
-  }
-  cont.className = 'quiz' + (all ? ' ok' : '');
-  cont.innerHTML = h;
-  var btns = cont.querySelectorAll('.opt');
-  for(var i = 0; i < btns.length; i++){
-    btns[i].addEventListener('click', function(){ responder(parseInt(this.getAttribute('data-li'), 10), parseInt(this.getAttribute('data-qi'), 10), parseInt(this.getAttribute('data-oi'), 10), this); });
-  }
-  renderPills(); renderInicio(); renderChips();
-}
-function responder(li, qi, oi, btn){
-  var L = LECCIONES[li], q = L.quiz[qi];
-  var qid = L.id + 'q' + qi;
-  if(X.q[qid] && X.q[qid].r) return;
-  if(oi === q.a){
-    var first = !X.tries[qid];
-    X.q[qid] = { r:1, first: first ? 1 : 0 };
-    saveX();
-    addXP(first ? XP_OK1 : XP_OK2);
-    sfx('ok');
-    toast('✔ ¡Correcto! +' + (first ? XP_OK1 : XP_OK2) + ' XP', 'ok');
-    renderQuiz(li);
-    checkBadges();
-    TOK++;
-    hablar(q.w);
-  }else{
-    X.tries[qid] = 1; saveX();
-    sfx('err');
-    if(btn){ btn.classList.add('bad'); btn.disabled = true; }
-    var qz = document.getElementById('qz-' + qid);
-    if(qz){
-      var why = qz.querySelector('.why');
-      if(!why){
-        why = document.createElement('div');
-        qz.appendChild(why);
-      }
-      why.className = 'why bad show';
-      why.innerHTML = '<span class="wi">❌</span><span>Todavía no es la correcta. Lee de nuevo el párrafo relacionado e intenta otra opción.</span>';
-    }
-  }
-}
-function buildLesson(li){
-  var L = LECCIONES[li];
-  var el = document.getElementById('v-' + L.id);
-  if(!el) return;
-  var h = '<div class="card">';
-  h += '<div class="lhead"><div><h2>' + L.t + '</h2><p>' + L.sub + '</p></div><div class="ic">' + L.icon + '</div></div>';
-  h += '<div class="lact"><button type="button" class="btn btn-p" id="esc-' + L.id + '">🎧 Escuchar toda la lección</button><button type="button" class="btn btn-s" onclick="detenerVoz()">⏹ Detener voz</button></div>';
-  L.bloques.forEach(function(b, bi){
-    var idb = 'blk-' + L.id + '-' + bi;
-    h += '<div class="blk" id="' + idb + '" data-narr="' + esc(narrText(b)) + '">';
-    h += '<h4>' + b.h + ' <button type="button" class="spk" data-blk="' + idb + '" title="Escuchar este párrafo">🔊</button></h4>';
-    h += '<p>' + b.p + '</p>';
-    if(b.clave) h += '<div class="clave">💡 <b>Punto clave:</b> ' + b.clave + '</div>';
-    h += '</div>';
-  });
-  h += '<div class="quiz" id="quiz-' + L.id + '"></div>';
-  h += '<div class="lnav">';
-  if(li > 0) h += '<button type="button" class="btn btn-s" data-goto="' + LECCIONES[li-1].id + '">← ' + LECCIONES[li-1].corto + '</button>';
-  else h += '<button type="button" class="btn btn-s" data-goto="inicio">← Inicio</button>';
-  if(li < LECCIONES.length - 1) h += '<button type="button" class="btn btn-p" data-goto="' + LECCIONES[li+1].id + '">' + LECCIONES[li+1].corto + ' →</button>';
-  else h += '<button type="button" class="btn btn-g" data-goto="practica">🧪 Ir a la práctica →</button>';
-  h += '</div>';
-  h += '</div>';
-  el.innerHTML = h;
-  document.getElementById('esc-' + L.id).addEventListener('click', function(){ narrarLeccion(li); });
-  var spks = el.querySelectorAll('.spk');
-  for(var i = 0; i < spks.length; i++) spks[i].addEventListener('click', function(){ narrarBloque(this); });
-  var gotos = el.querySelectorAll('[data-goto]');
-  for(var j = 0; j < gotos.length; j++) gotos[j].addEventListener('click', function(){ goto(this.getAttribute('data-goto')); });
-  renderQuiz(li);
-}
+function buildPills(){var h='';h+='<button type="button" class="pill act" data-go="inicio">🏠 Inicio</button>';LECCIONES.forEach(function(L,i){h+='<button type="button" class="pill" data-go="'+L.id+'">'+L.icon+' '+L.corto+'<span class="st" id="st-'+L.id+'"></span></button>';});h+='<button type="button" class="pill" data-go="practica">🧪 Práctica</button>';h+='<button type="button" class="pill" data-go="logros">🏆 Logros</button>';document.getElementById('pills').innerHTML=h;document.querySelectorAll('.pill').forEach(function(b){b.addEventListener('click',function(){goto(b.getAttribute('data-go'));});});}
+function renderPills(){LECCIONES.forEach(function(L){var st=document.getElementById('st-'+L.id);if(st)st.textContent=X.lec[L.id]?' ★':'';});}
+function goto(id){detenerVoz();var vistas=document.querySelectorAll('.view');for(var i=0;i<vistas.length;i++)vistas[i].classList.toggle('act',vistas[i].id==='v-'+id);var pills=document.querySelectorAll('.pill');for(var j=0;j<pills.length;j++)pills[j].classList.toggle('act',pills[j].getAttribute('data-go')===id);if(id==='logros'){renderLogros();checkBadges();}if(id==='inicio')renderInicio();var li=-1;LECCIONES.forEach(function(L,k){if(L.id===id)li=k;});if(li>-1&&X.autoleer&&!X.esc[id])narrarLeccion(li);window.scrollTo(0,0);}
+function narrText(b){var d=document.createElement('div');d.innerHTML=b.h+'. '+b.p+(b.clave?'. Punto clave. '+b.clave:'');return(d.textContent||d.innerText||'').replace(/\s+/g,' ').trim();}
+function renderQ(li,qi){var L=LECCIONES[li],q=L.quiz[qi];var qid=L.id+'q'+qi;var st=X.q[qid];var h='<div class="qz'+(st&&st.r?' ok':'')+'" id="qz-'+qid+'">';h+='<div class="qt">'+(qi+1)+'. '+q.q+'</div><div class="opts">';var letras=['A','B','C','D','E'];q.o.forEach(function(o,oi){var dis=(st&&st.r)||false;var cls='opt';if(st&&st.r&&oi===q.a)cls+=' ok';h+='<button type="button" class="'+cls+'"'+(dis?' disabled':'')+' data-li="'+li+'" data-qi="'+qi+'" data-oi="'+oi+'"><span class="ol">'+letras[oi]+'</span><span>'+o+'</span></button>';});h+='</div>';if(st&&st.r){h+='<div class="why ok show"><span class="wi">✔</span><span><b>'+(st.first?'Correcto a la primera: +'+XP_OK1+' XP.':'Correcto: +'+XP_OK2+' XP.')+'</b> '+q.w+'</span></div>';}h+='</div>';return h;}
+function renderQuiz(li){var L=LECCIONES[li];var cont=document.getElementById('quiz-'+L.id);if(!cont)return;var done=0;L.quiz.forEach(function(q,qi){if(X.q[L.id+'q'+qi]&&X.q[L.id+'q'+qi].r)done++;});var all=done===L.quiz.length;var h='<div class="qh">✅ Ponte a prueba <span class="qp">'+done+' de '+L.quiz.length+' completas'+(all?' · ⭐ ¡Lección superada!':'')+'</span></div>';L.quiz.forEach(function(q,qi){h+=renderQ(li,qi);});if(all&&!X.lec[L.id]){X.lec[L.id]=1;saveX();addXP(XP_LECCION);toast('⭐ ¡Lección '+(li+1)+' superada! +'+XP_LECCION+' XP','badge');}cont.className='quiz'+(all?' ok':'');cont.innerHTML=h;var btns=cont.querySelectorAll('.opt');for(var i=0;i<btns.length;i++){btns[i].addEventListener('click',function(){responder(parseInt(this.getAttribute('data-li'),10),parseInt(this.getAttribute('data-qi'),10),parseInt(this.getAttribute('data-oi'),10),this);});}renderPills();renderInicio();renderChips();}
+function responder(li,qi,oi,btn){var L=LECCIONES[li],q=L.quiz[qi];var qid=L.id+'q'+qi;if(X.q[qid]&&X.q[qid].r)return;if(oi===q.a){var first=!X.tries[qid];X.q[qid]={r:1,first:first?1:0};saveX();addXP(first?XP_OK1:XP_OK2);toast('✔ ¡Correcto! +'+(first?XP_OK1:XP_OK2)+' XP','ok');renderQuiz(li);checkBadges();TOK++;hablar(q.w);}else{X.tries[qid]=1;saveX();if(btn){btn.classList.add('bad');btn.disabled=true;}var qz=document.getElementById('qz-'+qid);if(qz){var why=qz.querySelector('.why');if(!why){why=document.createElement('div');qz.appendChild(why);}why.className='why bad show';why.innerHTML='<span class="wi">❌</span><span>Todavía no es la correcta. Lee de nuevo el párrafo relacionado e intenta otra opción.</span>';}}}
+function buildLesson(li){var L=LECCIONES[li];var el=document.getElementById('v-'+L.id);if(!el)return;var h='<div class="card">';h+='<div class="lhead"><div><h2>'+L.t+'</h2><p>'+L.sub+'</p></div><div class="ic">'+L.icon+'</div></div>';h+='<div class="lact"><button type="button" class="btn btn-p" id="esc-'+L.id+'">🎧 Escuchar toda la lección</button><button type="button" class="btn btn-s" onclick="detenerVoz()">⏹ Detener voz</button></div>';L.bloques.forEach(function(b,bi){var idb='blk-'+L.id+'-'+bi;h+='<div class="blk" id="'+idb+'" data-narr="'+esc(narrText(b))+'">';h+='<h4>'+b.h+' <button type="button" class="spk" data-blk="'+idb+'" title="Escuchar este párrafo">🔊</button></h4>';h+='<p>'+b.p+'</p>';if(b.clave)h+='<div class="clave">💡 <b>Punto clave:</b> '+b.clave+'</div>';h+='</div>';});h+='<div class="quiz" id="quiz-'+L.id+'"></div>';h+='<div class="lnav">';if(li>0)h+='<button type="button" class="btn btn-s" data-goto="'+LECCIONES[li-1].id+'">← '+LECCIONES[li-1].corto+'</button>';else h+='<button type="button" class="btn btn-s" data-goto="inicio">← Inicio</button>';if(li<LECCIONES.length-1)h+='<button type="button" class="btn btn-p" data-goto="'+LECCIONES[li+1].id+'">'+LECCIONES[li+1].corto+' →</button>';else h+='<button type="button" class="btn btn-g" data-goto="practica">🧪 Ir a la práctica →</button>';h+='</div>';h+='</div>';el.innerHTML=h;document.getElementById('esc-'+L.id).addEventListener('click',function(){narrarLeccion(li);});var spks=el.querySelectorAll('.spk');for(var i=0;i<spks.length;i++)spks[i].addEventListener('click',function(){narrarBloque(this);});var gotos=el.querySelectorAll('[data-goto]');for(var j=0;j<gotos.length;j++)gotos[j].addEventListener('click',function(){goto(this.getAttribute('data-goto'));});renderQuiz(li);}
 
-/* ── Render de Inicio y Logros ── */
-function renderChips(){
-  var cx = document.getElementById('chip-xp');
-  if(cx) cx.innerHTML = '⭐ <b>' + X.xp + '</b> XP';
-  var cn = document.getElementById('chip-nivel');
-  if(cn) cn.textContent = '🎓 ' + nivelActual();
-  var meta = nivelMeta();
-  var base = 0;
-  for(var i = 0; i < NIVELES.length; i++){ if(X.xp >= NIVELES[i][0]) base = NIVELES[i][0]; }
-  var pct = Math.max(2, Math.min(100, Math.round(100 * (X.xp - base) / Math.max(1, meta - base))));
-  ['xpf-inicio','xpf-logros'].forEach(function(id){
-    var b = document.getElementById(id);
-    if(b) b.style.width = (nivelActual() === NIVELES[NIVELES.length-1][1] ? 100 : pct) + '%';
-  });
-  var nota = 'Nivel: <b>' + nivelActual() + '</b> · ' + X.xp + ' XP' + (X.xp < NIVELES[NIVELES.length-1][0] ? ' · siguiente nivel a ' + meta + ' XP' : ' · ¡nivel máximo!');
-  var n1 = document.getElementById('xpnota-inicio'); if(n1) n1.innerHTML = nota;
-  var n2 = document.getElementById('xpnota-logros'); if(n2) n2.innerHTML = nota;
-}
-function renderInicio(){
-  var cont = document.getElementById('prog-resumen');
-  if(cont){
-    var st = estadoSim();
-    var h = '';
-    LECCIONES.forEach(function(L, i){
-      var done = 0;
-      L.quiz.forEach(function(q, qi){ if(X.q[L.id + 'q' + qi] && X.q[L.id + 'q' + qi].r) done++; });
-      var fin = done === L.quiz.length;
-      h += '<div class="lrow' + (fin ? ' done' : '') + '" data-go="' + L.id + '"><span class="li">' + L.icon + '</span><span class="lt">' + (i + 1) + '. ' + L.t + '<small>' + done + ' de ' + L.quiz.length + ' preguntas · ' + (X.esc[L.id] ? 'escuchada ✓' : 'sin escuchar') + '</small></span><span class="ls">' + (fin ? '★' : '☆') + '</span></div>';
-    });
-    h += '<div class="lrow' + (st.ejercicios >= 10 ? ' done' : '') + '" data-go="practica"><span class="li">🧪</span><span class="lt">Simulador de práctica<small>' + st.ejercicios + ' de 10 ejercicios de la guía · ' + st.llamadas + ' llamada(s) registrada(s)</small></span><span class="ls">' + (st.ejercicios >= 10 ? '★' : '☆') + '</span></div>';
-    cont.innerHTML = h;
-    var rows = cont.querySelectorAll('.lrow');
-    for(var i = 0; i < rows.length; i++) rows[i].addEventListener('click', function(){ goto(this.getAttribute('data-go')); });
-  }
-  var be = document.getElementById('btn-empezar');
-  if(be){
-    var sig = null;
-    for(var k = 0; k < LECCIONES.length; k++){ if(!quizDone(k)){ sig = LECCIONES[k]; break; } }
-    if(sig) be.innerHTML = '▶ ' + (X.xp > 0 || Object.keys(X.q).length ? 'Continuar: ' + sig.corto : 'Empezar la Lección 1');
-    else be.innerHTML = '🧪 Repasar el simulador';
-  }
-  updateRepasar();
-}
-function updateRepasar(){
-  var b = document.getElementById('btn-lec3rep');
-  if(!b) return;
-  var sig = null;
-  for(var k = 0; k < LECCIONES.length; k++){ if(!quizDone(k)){ sig = LECCIONES[k]; break; } }
-  if(sig){
-    b.setAttribute('data-t', sig.id);
-    b.innerHTML = '📖 Continuar: ' + sig.corto;
-    b.title = 'Aún tienes preguntas pendientes en esta lección.';
-  }else{
-    b.setAttribute('data-t', 'inicio');
-    b.innerHTML = '✅ 5 de 5 lecciones superadas · 📖 repaso libre';
-    b.title = 'Opcional: vuelve al inicio y elige la lección que quieras releer o reescuchar.';
-  }
-}
-function renderMedallas(){
-  var g = document.getElementById('grid-medallas');
-  if(!g) return;
-  var won = 0;
-  var h = '';
-  MEDALLAS.forEach(function(m){
-    var w = !!X.badges[m.id];
-    if(w) won++;
-    h += '<div class="med ' + (w ? 'won' : 'locked') + '"><span class="mi">' + m.i + '</span><div class="mn">' + m.n + '</div><div class="md">' + m.d + '</div></div>';
-  });
-  g.innerHTML = h;
-  var c = document.getElementById('med-cont');
-  if(c) c.textContent = '· ' + won + ' de ' + MEDALLAS.length + ' desbloqueadas';
-}
-function renderSim(){
-  var el = document.getElementById('sim-prog');
-  if(!el) return;
-  var st = estadoSim();
-  var h = '<div class="statgrid">';
-  h += '<div class="stat"><div class="sv">' + (st.visitada ? 'Sí' : 'No') + '</div><div class="sl">Simulador abierto</div></div>';
-  h += '<div class="stat"><div class="sv">' + st.llamadas + '</div><div class="sl">Llamadas de práctica</div></div>';
-  h += '<div class="stat"><div class="sv">' + st.ejercicios + '/10</div><div class="sl">Ejercicios de la guía</div></div>';
-  h += '</div>';
-  h += '<p style="font-size:12px;color:var(--m)">El progreso del simulador se lee del mismo navegador. Si practicaste en otro equipo o en otro navegador, cada uno guarda su propio progreso. Usa «Actualizar progreso» al volver del simulador.</p>';
-  el.innerHTML = h;
-}
-function renderCert(){
-  var el = document.getElementById('area-cert');
-  if(!el) return;
-  var st = estadoSim();
-  var okL = quizAllDone();
-  var okS = st.ejercicios >= 5;
-  if(!(okL && okS)){
-    var h = '<h3>🎓 Constancia de práctica</h3><p style="font-size:13.5px;color:#374151">Completa estos dos requisitos para generar tu constancia:</p>';
-    h += '<ul style="margin:10px 0 0 20px;font-size:13.5px;line-height:2">';
-    h += '<li>' + (okL ? '✅' : '⬜') + ' Aprobar los cuestionarios de las 5 lecciones.</li>';
-    h += '<li>' + (okS ? '✅' : '⬜') + ' Completar al menos 5 ejercicios de la guía en el simulador (llevas ' + st.ejercicios + ').</li>';
-    h += '</ul>';
-    el.innerHTML = h;
-    document.getElementById('certificado').style.display = 'none';
-    return;
-  }
-  var h = '<h3>🎓 Constancia de práctica</h3>';
-  h += '<p style="font-size:13.5px;color:#374151;margin-bottom:10px">¡Requisitos cumplidos! Escribe tu nombre y genera tu constancia. Puedes imprimirla o guardarla como PDF con el botón correspondiente.</p>';
-  h += '<div class="hact noprint" style="margin-bottom:12px"><input type="text" id="cert-in-nombre" placeholder="Escribe tu nombre completo" style="padding:11px 14px;border:1.5px solid var(--b);border-radius:10px;font-size:14px;font-family:inherit;flex:1 1 240px;max-width:380px" value="' + esc(X.nombre) + '">';
-  h += '<button type="button" class="btn btn-p" id="btn-generar-cert">✨ Generar mi constancia</button>';
-  h += '<button type="button" class="btn btn-s" id="btn-print-cert" style="display:none">🖨️ Imprimir / Guardar PDF</button></div>';
-  el.innerHTML = h;
-  document.getElementById('btn-generar-cert').addEventListener('click', function(){
-    var nom = document.getElementById('cert-in-nombre').value.trim();
-    if(!nom){ toast('Escribe tu nombre para la constancia.', 'err'); return; }
-    X.nombre = nom; saveX();
-    generarCert();
-    toast('Constancia generada. ¡Felicitaciones, ' + nom.split(' ')[0] + '!', 'ok');
-    sfx('badge');
-  });
-  document.getElementById('btn-print-cert').addEventListener('click', function(){ generarCert(); try{ setTimeout(function(){ window.print(); }, 150); }catch(e){ window.print(); } });
-  if(X.nombre) generarCert();
-}
-function generarCert(){
-  var st = estadoSim();
-  var cert = document.getElementById('certificado');
-  if(!cert) return;
-  document.getElementById('cert-nombre').textContent = X.nombre || '—';
-  document.getElementById('cert-texto').innerHTML = 'Realizó el curso introductorio del software CITEL «Telemática Bolívar» en el Espacio de Prácticas: aprobó los cuestionarios de las cinco lecciones y completó <b>' + st.ejercicios + ' de 10</b> ejercicios de la guía en el simulador de práctica, alcanzando el nivel <b>' + nivelActual() + '</b> con ' + X.xp + ' puntos de experiencia.';
-  document.getElementById('cert-fecha').textContent = 'Cartagena de Indias, ' + fechaLarga() + '.';
-  cert.style.display = 'block';
-  var pb = document.getElementById('btn-print-cert');
-  if(pb) pb.style.display = 'inline-flex';
-  try{ cert.scrollIntoView({behavior:'smooth'}); }catch(e){}
-}
-function renderLogros(){
-  renderChips(); renderMedallas(); renderSim(); renderCert();
-}
+function renderChips(){var cx=document.getElementById('chip-xp');if(cx)cx.innerHTML='⭐ <b>'+X.xp+'</b> XP';var cn=document.getElementById('chip-nivel');if(cn)cn.textContent='🎓 '+nivelActual();var meta=nivelMeta();var base=0;for(var i=0;i<NIVELES.length;i++){if(X.xp>=NIVELES[i][0])base=NIVELES[i][0];}var pct=Math.max(2,Math.min(100,Math.round(100*(X.xp-base)/Math.max(1,meta-base))));['xpf-inicio','xpf-logros'].forEach(function(id){var b=document.getElementById(id);if(b)b.style.width=(nivelActual()===NIVELES[NIVELES.length-1][1]?100:pct)+'%';});var nota='Nivel: <b>'+nivelActual()+'</b> · '+X.xp+' XP'+(X.xp<NIVELES[NIVELES.length-1][0]?' · siguiente nivel a '+meta+' XP':' · ¡nivel máximo!');var n1=document.getElementById('xpnota-inicio');if(n1)n1.innerHTML=nota;var n2=document.getElementById('xpnota-logros');if(n2)n2.innerHTML=nota;}
+function renderInicio(){var cont=document.getElementById('prog-resumen');if(cont){var st=estadoSim();var h='';LECCIONES.forEach(function(L,i){var done=0;L.quiz.forEach(function(q,qi){if(X.q[L.id+'q'+qi]&&X.q[L.id+'q'+qi].r)done++;});var fin=done===L.quiz.length;h+='<div class="lrow'+(fin?' done':'')+'" data-go="'+L.id+'"><span class="li">'+L.icon+'</span><span class="lt">'+(i+1)+'. '+L.t+'<small>'+done+' de '+L.quiz.length+' preguntas · '+(X.esc[L.id]?'escuchada ✓':'sin escuchar')+'</small></span><span class="ls">'+(fin?'★':'☆')+'</span></div>';});h+='<div class="lrow'+(st.ejercicios>=10?' done':'')+'" data-go="practica"><span class="li">🧪</span><span class="lt">Simulador de práctica<small>'+st.ejercicios+' de 10 ejercicios de la guía · '+st.llamadas+' llamada(s) registrada(s)</small></span><span class="ls">'+(st.ejercicios>=10?'★':'☆')+'</span></div>';cont.innerHTML=h;var rows=cont.querySelectorAll('.lrow');for(var i=0;i<rows.length;i++)rows[i].addEventListener('click',function(){goto(this.getAttribute('data-go'));});}var be=document.getElementById('btn-empezar');if(be){var sig=null;for(var k=0;k<LECCIONES.length;k++){if(!quizDone(k)){sig=LECCIONES[k];break;}}if(sig)be.innerHTML='▶ '+(X.xp>0||Object.keys(X.q).length?'Continuar: '+sig.corto:'Empezar la Lección 1');else be.innerHTML='🧪 Repasar el simulador';}}
+function renderMedallas(){var g=document.getElementById('grid-medallas');if(!g)return;var won=0;var h='';MEDALLAS.forEach(function(m){var w=!!X.badges[m.id];if(w)won++;h+='<div class="med '+(w?'won':'locked')+'"><span class="mi">'+m.i+'</span><div class="mn">'+m.n+'</div><div class="md">'+m.d+'</div></div>';});g.innerHTML=h;var c=document.getElementById('med-cont');if(c)c.textContent='· '+won+' de '+MEDALLAS.length+' desbloqueadas';}
+function renderSim(){var el=document.getElementById('sim-prog');if(!el)return;var st=estadoSim();var h='<div class="statgrid">';h+='<div class="stat"><div class="sv">'+(st.visitada?'Sí':'No')+'</div><div class="sl">Simulador abierto</div></div>';h+='<div class="stat"><div class="sv">'+st.llamadas+'</div><div class="sl">Llamadas de práctica</div></div>';h+='<div class="stat"><div class="sv">'+st.ejercicios+'/10</div><div class="sl">Ejercicios de la guía</div></div>';h+='</div>';h+='<p style="font-size:12px;color:var(--m)">El progreso del simulador se lee del mismo navegador. Si practicaste en otro equipo o en otro navegador, cada uno guarda su propio progreso. Usa «Actualizar progreso» al volver del simulador.</p>';el.innerHTML=h;}
+function renderCert(){var el=document.getElementById('area-cert');if(!el)return;var st=estadoSim();var okL=quizAllDone();var okS=st.ejercicios>=5;if(!(okL&&okS)){var h='<h3>🎓 Constancia de práctica</h3><p style="font-size:13.5px;color:#374151">Completa estos dos requisitos para generar tu constancia:</p>';h+='<ul style="margin:10px 0 0 20px;font-size:13.5px;line-height:2">';h+='<li>'+(okL?'✅':'⬜')+' Aprobar los cuestionarios de las 5 lecciones.</li>';h+='<li>'+(okS?'✅':'⬜')+' Completar al menos 5 ejercicios de la guía en el simulador (llevas '+st.ejercicios+').</li>';h+='</ul>';el.innerHTML=h;document.getElementById('certificado').style.display='none';return;}var h='<h3>🎓 Constancia de práctica</h3>';h+='<p style="font-size:13.5px;color:#374151;margin-bottom:10px">¡Requisitos cumplidos! Escribe tu nombre y genera tu constancia. Puedes imprimirla o guardarla como PDF con el botón correspondiente.</p>';h+='<div class="hact noprint" style="margin-bottom:12px"><input type="text" id="cert-in-nombre" placeholder="Escribe tu nombre completo" style="padding:11px 14px;border:1.5px solid var(--b);border-radius:10px;font-size:14px;font-family:inherit;flex:1 1 240px;max-width:380px" value="'+esc(X.nombre)+'">';h+='<button type="button" class="btn btn-p" id="btn-generar-cert">✨ Generar mi constancia</button>';h+='<button type="button" class="btn btn-s" id="btn-print-cert" style="display:none">🖨️ Imprimir / Guardar PDF</button></div>';el.innerHTML=h;document.getElementById('btn-generar-cert').addEventListener('click',function(){var nom=document.getElementById('cert-in-nombre').value.trim();if(!nom){toast('Escribe tu nombre para la constancia.','err');return;}X.nombre=nom;saveX();generarCert();toast('Constancia generada. ¡Felicitaciones, '+nom.split(' ')[0]+'!','ok');});document.getElementById('btn-print-cert').addEventListener('click',function(){generarCert();try{setTimeout(function(){window.print();},150);}catch(e){window.print();}});if(X.nombre)generarCert();}
+function generarCert(){var st=estadoSim();var cert=document.getElementById('certificado');if(!cert)return;document.getElementById('cert-nombre').textContent=X.nombre||'—';document.getElementById('cert-texto').innerHTML='Realizó el curso introductorio del software CITEL «Registro de Operaciones» en el Espacio de Prácticas: aprobó los cuestionarios de las cinco lecciones y completó <b>'+st.ejercicios+' de 10</b> ejercicios de la guía en el simulador de práctica, alcanzando el nivel <b>'+nivelActual()+'</b> con '+X.xp+' puntos de experiencia.';document.getElementById('cert-fecha').textContent='Cartagena de Indias, '+fechaLarga()+'.';cert.style.display='block';var pb=document.getElementById('btn-print-cert');if(pb)pb.style.display='inline-flex';try{cert.scrollIntoView({behavior:'smooth'});}catch(e){}}
+function renderLogros(){renderChips();renderMedallas();renderSim();renderCert();}
 
-/* ── Eventos y arranque ── */
 function init(){
   loadX();
-  var r = document.getElementById('sel-rate');
-  if(r){ r.value = X.rate || 1; var rl = document.getElementById('rate-lbl'); if(rl) rl.textContent = (parseFloat(X.rate || 1)).toFixed(2).replace(/0$/,'').replace(/\.$/,'') + 'x'; }
-  var cs = document.getElementById('chk-sfx'); if(cs) cs.checked = !!X.sfx;
-  var ca = document.getElementById('chk-auto'); if(ca) ca.checked = !!X.autoleer;
+  var r=document.getElementById('sel-rate');
+  if(r){r.value=X.rate||1;var rl=document.getElementById('rate-lbl');if(rl)rl.textContent=(parseFloat(X.rate||1)).toFixed(2).replace(/0$/,'').replace(/\.$/,'')+'x';}
+  var cs=document.getElementById('chk-sfx');if(cs)cs.checked=!!X.sfx;
+  var ca=document.getElementById('chk-auto');if(ca)ca.checked=!!X.autoleer;
   buildPills();
-  for(var i = 0; i < LECCIONES.length; i++) buildLesson(i);
-  renderChips(); renderInicio(); renderMedallas(); renderSim(); renderCert();
-
-  document.getElementById('btn-empezar').addEventListener('click', function(){
-    var sig = null;
-    for(var k = 0; k < LECCIONES.length; k++){ if(!quizDone(k)){ sig = LECCIONES[k]; break; } }
-    goto(sig ? sig.id : 'practica');
-  });
-  document.getElementById('btn-bienvenida').addEventListener('click', narrarBienvenida);
-  document.getElementById('btn-irsim').addEventListener('click', function(){ goto('practica'); });
-  document.getElementById('btn-lec3rep').addEventListener('click', function(){ goto(this.getAttribute('data-t') || 'inicio'); });
-  document.getElementById('btn-audio').addEventListener('click', function(){
-    var p = document.getElementById('audio-panel');
-    p.classList.toggle('open');
-  });
-  document.getElementById('btn-probar').addEventListener('click', function(){
-    TOK++;
-    hablar('Hola. Esta es la voz con la que escucharás las lecciones del curso de Telemática Bolívar.');
-  });
-  document.getElementById('btn-detener').addEventListener('click', detenerVoz);
-  document.getElementById('sel-rate').addEventListener('input', function(){
-    X.rate = parseFloat(this.value) || 1;
-    var rl = document.getElementById('rate-lbl'); if(rl) rl.textContent = X.rate.toFixed(2).replace(/0$/,'').replace(/\.$/,'') + 'x';
-    saveX();
-  });
-  document.getElementById('chk-sfx').addEventListener('change', function(){ X.sfx = this.checked ? 1 : 0; saveX(); });
-  document.getElementById('chk-auto').addEventListener('change', function(){ X.autoleer = this.checked ? 1 : 0; saveX(); });
-  document.getElementById('btn-refresh-sim').addEventListener('click', function(){
-    renderSim(); renderInicio(); checkBadges(); renderCert();
-    toast('Progreso del simulador actualizado.', 'ok');
-  });
+  for(var i=0;i<LECCIONES.length;i++)buildLesson(i);
+  renderChips();renderInicio();renderMedallas();renderSim();renderCert();
+  document.getElementById('btn-empezar').addEventListener('click',function(){var sig=null;for(var k=0;k<LECCIONES.length;k++){if(!quizDone(k)){sig=LECCIONES[k];break;}}goto(sig?sig.id:'practica');});
+  document.getElementById('btn-bienvenida').addEventListener('click',narrarBienvenida);
+  document.getElementById('btn-irsim').addEventListener('click',function(){goto('practica');});
+  document.getElementById('btn-lec3rep').addEventListener('click',function(){goto('l3');});
+  document.getElementById('btn-audio').addEventListener('click',function(){var p=document.getElementById('audio-panel');p.classList.toggle('open');});
+  document.getElementById('btn-probar').addEventListener('click',function(){TOK++;hablar('Hola. Esta es la voz con la que escucharás las lecciones del curso de Registro de Operaciones.');});
+  document.getElementById('btn-detener').addEventListener('click',detenerVoz);
+  document.getElementById('sel-rate').addEventListener('input',function(){X.rate=parseFloat(this.value)||1;var rl=document.getElementById('rate-lbl');if(rl)rl.textContent=X.rate.toFixed(2).replace(/0$/,'').replace(/\.$/,'')+'x';saveX();});
+  document.getElementById('chk-sfx').addEventListener('change',function(){X.sfx=this.checked?1:0;saveX();});
+  document.getElementById('chk-auto').addEventListener('change',function(){X.autoleer=this.checked?1:0;saveX();});
+  document.getElementById('btn-refresh-sim').addEventListener('click',function(){renderSim();renderInicio();checkBadges();renderCert();toast('Progreso del simulador actualizado.','ok');});
 }
-document.addEventListener('DOMContentLoaded', init);
+document.addEventListener('DOMContentLoaded',init);
 </script>
 </body>
 </html>
