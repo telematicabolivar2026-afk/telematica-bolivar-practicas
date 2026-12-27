@@ -184,7 +184,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
   <div class="card hero" id="hero">
     <h2>🎓 Aprende a operar el software CITEL «Telemática Bolívar»</h2>
     <p class="lead">Este es tu espacio de práctica: <b>cinco lecciones para leer y escuchar</b>, cuestionarios para jugar y un <b>simulador idéntico al sistema real</b> donde nada se daña, porque los datos son solo tuyos y viven en tu navegador.</p>
-        <div class="hact">
+    <div class="hact">
       <button type="button" class="btn btn-p btn-lg" id="btn-bienvenida">🎧 Escuchar la bienvenida</button>
       <button type="button" class="btn btn-s btn-lg" id="btn-empezar">▶ Empezar la Lección 1</button>
       <button type="button" class="btn btn-g btn-lg" id="btn-irsim">🧪 Ir a la práctica</button>
@@ -226,7 +226,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
     <p class="lead">Una réplica del software CITEL con sus nueve hojas, su control de acceso y su generador de códigos únicos. Incluye los <b>10 ejercicios guiados</b> de la Guía de Práctica del PON. Todo se guarda en tu navegador: nada sale de tu equipo.</p>
     <div class="hact">
       <a class="btn btn-g btn-lg" href="practicar.html" id="lnk-sim">🚀 Abrir el simulador</a>
-      <button type="button" class="btn btn-s btn-lg" id="btn-lec3rep">📖 Repasar la Lección 3</button>
+      <button type="button" class="btn btn-s btn-lg" id="btn-lec3rep">📖 Repasar una lección</button>
     </div>
   </div>
   <div class="card">
@@ -793,6 +793,22 @@ function renderInicio(){
     if(sig) be.innerHTML = '▶ ' + (X.xp > 0 || Object.keys(X.q).length ? 'Continuar: ' + sig.corto : 'Empezar la Lección 1');
     else be.innerHTML = '🧪 Repasar el simulador';
   }
+  updateRepasar();
+}
+function updateRepasar(){
+  var b = document.getElementById('btn-lec3rep');
+  if(!b) return;
+  var sig = null;
+  for(var k = 0; k < LECCIONES.length; k++){ if(!quizDone(k)){ sig = LECCIONES[k]; break; } }
+  if(sig){
+    b.setAttribute('data-t', sig.id);
+    b.innerHTML = '📖 Continuar: ' + sig.corto;
+    b.title = 'Aún tienes preguntas pendientes en esta lección.';
+  }else{
+    b.setAttribute('data-t', 'inicio');
+    b.innerHTML = '✅ 5 de 5 lecciones superadas · 📖 repaso libre';
+    b.title = 'Opcional: vuelve al inicio y elige la lección que quieras releer o reescuchar.';
+  }
 }
 function renderMedallas(){
   var g = document.getElementById('grid-medallas');
@@ -887,7 +903,7 @@ function init(){
   });
   document.getElementById('btn-bienvenida').addEventListener('click', narrarBienvenida);
   document.getElementById('btn-irsim').addEventListener('click', function(){ goto('practica'); });
-  document.getElementById('btn-lec3rep').addEventListener('click', function(){ goto('l3'); });
+  document.getElementById('btn-lec3rep').addEventListener('click', function(){ goto(this.getAttribute('data-t') || 'inicio'); });
   document.getElementById('btn-audio').addEventListener('click', function(){
     var p = document.getElementById('audio-panel');
     p.classList.toggle('open');
