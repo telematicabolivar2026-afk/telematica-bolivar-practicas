@@ -3,855 +3,668 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Práctica · Telemática Bolívar - Cruz Roja Colombiana</title>
+<title>Práctica · Registro de Operaciones - Cruz Roja Colombiana</title>
 <style>
-:root{--p:#C8102E;--pd:#A00D25;--pl:#FBE9EC;--bg:#F4F6F9;--c:#FFF;--t:#1F2937;--m:#6B7280;--b:#E5E7EB;--g:#10B981;--w:#F59E0B;--d:#EF4444;--i:#3B82F6;--pu:#8B5CF6;--te:#0F766E}
+:root{--p:#C8102E;--pd:#A00D25;--pl:#FBE9EC;--bg:#F4F6F9;--c:#FFF;--t:#1F2937;--m:#6B7280;--b:#E5E7EB;--g:#10B981;--w:#F59E0B;--d:#EF4444;--i:#3B82F6}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--t);font-size:14px;line-height:1.4}
-.prac-banner{position:fixed;top:0;left:0;right:0;z-index:30;background:linear-gradient(135deg,#7F0A1C,#C8102E);color:#fff;text-align:center;font-size:12px;font-weight:700;letter-spacing:.4px;padding:7px 12px}
-.prac-banner b{letter-spacing:1px}
-.app{display:flex;min-height:100vh;margin-top:32px}
-.sb{width:250px;background:var(--c);border-right:1px solid var(--b);display:flex;flex-direction:column;position:fixed;top:32px;height:calc(100vh - 32px);overflow-y:auto;z-index:20}
-.br{padding:14px;border-bottom:1px solid var(--b);display:flex;gap:10px;align-items:center}
-.br h1{font-size:13px;font-weight:800}
-.br p{font-size:10px;color:var(--m);margin-top:2px}
-.logo-cr{width:56px;height:56px;flex-shrink:0;border-radius:50%;background:#fff;padding:3px;border:1px solid var(--b)}
-.nv{padding:12px 8px;flex:1}
-.nl{font-size:10px;font-weight:700;color:var(--m);text-transform:uppercase;letter-spacing:1px;padding:8px 12px 6px}
-.ni{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--m);font-weight:600;margin-bottom:3px;border:none;background:transparent;width:100%;text-align:left;font-size:13px;font-family:inherit;transition:.15s}
-.ni:hover{background:var(--bg);color:var(--t)}
-.ni.act{background:var(--pl);color:var(--p)}
-.ni .ic{font-size:16px;width:20px;text-align:center;flex-shrink:0}
-.nb{margin-left:auto;background:var(--bg);color:var(--m);font-size:11px;padding:1px 7px;border-radius:10px;font-weight:700}
-.ni.act .nb{background:var(--p);color:#fff}
-.sf{padding:12px 16px;border-top:1px solid var(--b);font-size:11px;color:var(--m);line-height:1.6}
-.sf .diseno{font-weight:800;color:var(--p);font-size:11px;letter-spacing:.3px;margin-top:6px;display:block}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--g);margin-right:5px}
-.salida-btn{margin:10px 12px 14px 12px;padding:11px 14px;border:none;border-radius:10px;background:#1D4ED8;color:#fff;font-weight:800;font-size:13px;cursor:pointer;letter-spacing:1px;text-transform:uppercase;box-shadow:0 3px 10px rgba(29,78,216,.35);font-family:inherit;width:calc(100% - 24px)}
-.salida-btn:hover{background:#1E40AF}
-.mn{flex:1;margin-left:250px;display:flex;flex-direction:column;min-width:0}
-.tb{background:var(--c);border-bottom:1px solid var(--b);padding:13px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;position:sticky;top:32px;z-index:15;flex-wrap:wrap}
-.tb h2{font-size:18px;font-weight:800}
-.tb .mt{font-size:12px;color:var(--m);margin-top:2px}
-.tbr{text-align:right;font-size:12px;color:var(--m)}
-.tbr strong{color:var(--t);font-size:13px;display:block}
-.ct{padding:18px 20px;flex:1}
-.cd{background:var(--c);border-radius:12px;border:1px solid var(--b);padding:16px;margin-bottom:16px}
-.cti{font-size:15px;font-weight:700;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.cti small{font-weight:500;color:var(--m);font-size:12px}
-.bt{padding:8px 14px;border-radius:8px;border:1px solid transparent;cursor:pointer;font-size:13px;font-weight:600;transition:.15s;display:inline-flex;align-items:center;gap:6px;font-family:inherit;white-space:nowrap}
-.bt-p{background:var(--p);color:#fff}.bt-p:hover{background:var(--pd)}
-.bt-s{background:var(--c);border-color:var(--b);color:var(--t)}.bt-s:hover{background:var(--bg)}
-.bt-d{background:var(--d);color:#fff}.bt-d:hover{background:#DC2626}
-.bt-g{background:transparent;color:var(--m)}.bt-g:hover{background:var(--bg);color:var(--t)}
-.bt-sm{padding:5px 10px;font-size:12px}
-.ip,.sl,.ta{padding:8px 11px;border:1px solid var(--b);border-radius:8px;font-size:13px;font-family:inherit;background:#fff;color:var(--t);width:100%;transition:.15s}
-.ip:focus,.sl:focus,.ta:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(200,16,46,.09)}
-.ta{resize:vertical;min-height:70px}
-.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.dtrow{display:flex;flex-wrap:wrap;gap:6px}
-.dtrow .ip{flex:1 1 140px;min-width:0}
-.fgr{display:flex;flex-direction:column;gap:5px;min-width:0}
-.fgr label{font-size:12px;font-weight:700;color:var(--m)}
-.fgr.fl{grid-column:1/-1}
-.hint{font-size:11px;color:var(--m);margin-top:2px}
-.st{grid-column:1/-1;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--p);padding-top:8px;padding-bottom:4px;border-bottom:2px solid var(--pl);margin-bottom:2px}
-.tw{overflow-x:auto;border-radius:10px;border:1px solid var(--b)}
-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
-th{text-align:left;padding:9px 11px;background:#F9FAFB;color:var(--m);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--b);white-space:nowrap}
-td{padding:9px 11px;border-bottom:1px solid var(--b);vertical-align:middle}
-tbody tr:last-child td{border-bottom:none}
-tbody tr:hover{background:#FAFBFC}
-.bg{display:inline-block;padding:3px 9px;border-radius:11px;font-size:11px;font-weight:700;white-space:nowrap}
-.bg-gr{background:#D1FAE5;color:#047857}.bg-ye{background:#FEF3C7;color:#B45309}
-.bg-re{background:#FEE2E2;color:#B91C1C}.bg-bl{background:#DBEAFE;color:#1D4ED8}
-.bg-gy{background:#F3F4F6;color:#4B5563}
-.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
-.sc2{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px 16px;position:relative;overflow:hidden}
-.sc2::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--p)}
-.sc2.bl::before{background:var(--i)}.sc2.gr::before{background:var(--g)}.sc2.ye::before{background:var(--w)}.sc2.pu::before{background:var(--pu)}.sc2.te::before{background:var(--te)}
-.sl2{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--m);font-weight:700;margin-bottom:6px}
-.sv{font-size:24px;font-weight:800;color:var(--t);line-height:1}
-.sv.pr{color:var(--p)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--t);font-size:14px;line-height:1.5}
+.hdr{position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(16,24,40,.18)}
+.topbar{background:linear-gradient(135deg,#7F0A1C,#C8102E);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo-cr{width:46px;height:46px;border-radius:50%;background:#fff;padding:2px;border:2px solid rgba(255,255,255,.75);flex-shrink:0}
+.tt h1{font-size:15px;font-weight:800;letter-spacing:.3px}
+.tt p{font-size:11px;opacity:.85}
+.chips{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:6px 12px;font-size:12px;font-weight:700;display:inline-flex;gap:6px;align-items:center}
+.chip b{color:#FDE68A}
+.chip.btnchip{cursor:pointer;font-family:inherit;transition:.15s}
+.chip.btnchip:hover{background:rgba(255,255,255,.3)}
+.wrap{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+.card h3{font-size:15px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 small{font-weight:500;color:var(--m);font-size:12px}
+.hero{background:linear-gradient(135deg,#FFFFFF 55%,var(--pl));border:1px solid #F3C9D0;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--p),#E63946)}
+.hero h2{font-size:22px;font-weight:800;line-height:1.3;margin-bottom:8px;padding-left:6px}
+.hero .lead{font-size:14.5px;color:#4B5563;margin-bottom:16px;padding-left:6px;max-width:720px}
+.hero .lead b{color:var(--p)}
+.hact{display:flex;gap:10px;flex-wrap:wrap;padding-left:6px}
+.btn{padding:10px 16px;border-radius:10px;border:1px solid transparent;cursor:pointer;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:8px;font-family:inherit;transition:.15s;text-decoration:none}
+.btn-lg{padding:13px 22px;font-size:15px;border-radius:12px}
+.btn-p{background:var(--p);color:#fff}
+.btn-p:hover{background:var(--pd)}
+.btn-g{background:var(--g);color:#fff}
+.btn-g:hover{background:#059669}
+.btn-s{background:#fff;border-color:var(--b);color:var(--t)}
+.btn-s:hover{background:var(--bg)}
+.login-box{max-width:420px;margin:60px auto;background:#fff;border:2px solid var(--p);border-radius:16px;padding:32px 28px;box-shadow:0 10px 40px rgba(200,16,46,.15)}
+.login-box h2{font-size:20px;font-weight:800;color:var(--p);margin-bottom:6px;text-align:center}
+.login-box .sub{font-size:12.5px;color:var(--m);text-align:center;margin-bottom:20px}
+.login-box label{font-size:12px;font-weight:700;color:var(--t);display:block;margin-bottom:4px}
+.login-box input{width:100%;padding:10px 12px;border:1.5px solid var(--b);border-radius:9px;font-size:14px;font-family:inherit;margin-bottom:14px}
+.login-box input:focus{outline:none;border-color:var(--p)}
+.login-box .btn{width:100%;justify-content:center;margin-top:8px}
+.login-box .warn{font-size:11.5px;color:var(--m);margin-top:14px;text-align:center;line-height:1.5}
+.login-box .err{background:#FEE2E2;color:#991B1B;font-size:12px;border-radius:9px;padding:8px 10px;margin-top:10px;display:none}
+.main-layout{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start}
+.sidebar{background:#fff;border:1px solid var(--b);border-radius:14px;padding:14px;position:sticky;top:70px}
+.sidebar h4{font-size:11px;font-weight:800;color:var(--m);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.sidebar .user-info{font-size:12.5px;font-weight:600;color:var(--t);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--b)}
+.sidebar .user-info small{display:block;font-weight:500;color:var(--m);font-size:11px}
+.nav-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:9px;font-size:13px;font-weight:600;color:var(--t);cursor:pointer;transition:.15s;margin-bottom:4px}
+.nav-item:hover{background:var(--pl);color:var(--p)}
+.nav-item.act{background:var(--p);color:#fff}
+.nav-item .ni{font-size:16px;width:20px;text-align:center}
+.nav-item .nc{margin-left:auto;font-size:11px;font-weight:700;background:var(--bg);color:var(--m);padding:2px 7px;border-radius:10px}
+.nav-item.act .nc{background:rgba(255,255,255,.25);color:#fff}
+.nav-sep{height:1px;background:var(--b);margin:10px 0}
+.content{min-height:400px}
 .sheet{display:none}
-.sheet.act{display:block}
-.ib{background:transparent;border:none;padding:5px;border-radius:6px;cursor:pointer;color:var(--m);font-size:13px;font-weight:700;transition:.15s}
-.ib:hover{background:#FEE2E2;color:var(--d)}
-.firma{font-weight:800;color:var(--p);font-size:11px;letter-spacing:.3px;text-align:center;padding:12px 20px 6px;border-top:1px dashed var(--b);margin-top:16px}
-.guia-item{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;background:#fff;border:1px solid var(--b);border-radius:8px;margin-bottom:7px;cursor:pointer;transition:.15s}
-.guia-item:hover{border-color:var(--p)}
-.guia-item input{margin-top:2px;accent-color:var(--p);width:16px;height:16px;flex-shrink:0;cursor:pointer}
-.guia-item span{font-size:13px;color:var(--t);line-height:1.45}
-.guia-item.hecho span{text-decoration:line-through;color:var(--m)}
-.guia-item.hecho{background:#F0FDF4;border-color:#A7F3D0}
-.prog-bar{height:10px;background:#F3F4F6;border-radius:5px;overflow:hidden;margin:10px 0 14px}
-.prog-fill{height:100%;background:linear-gradient(90deg,var(--p),#E63946);border-radius:5px;transition:.4s;width:0}
-.tlb{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
-#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,120%);background:#0f172a;color:#fff;padding:11px 20px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);z-index:9998;transition:transform .3s ease,opacity .2s ease;opacity:0;pointer-events:none;max-width:90vw;text-align:center}
-#toast.show{transform:translate(-50%,0);opacity:1}
-#toast.err{background:#B91C1C}
-#toast.ok{background:#047857}
-#mo-login{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#C8102E 0%,#7F0A1C 100%);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
-#mo-login.oculto{display:none !important}
-.login-card{background:#fff;border-radius:16px;padding:26px 24px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:loginIn .35s ease}
-@keyframes loginIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-.login-card h2{text-align:center;font-size:18px;font-weight:800;color:#1F2937;margin-bottom:2px}
-.login-card .login-sub{text-align:center;font-size:12px;color:#6B7280;margin-bottom:6px}
-.login-card .login-mode{text-align:center;font-size:11px;font-weight:800;color:#C8102E;letter-spacing:.8px;text-transform:uppercase;margin-bottom:16px}
-.login-card .login-fgr{margin-bottom:12px}
-.login-card label{display:block;font-size:12px;font-weight:700;color:#6B7280;margin-bottom:5px}
-.login-card input{width:100%;padding:11px 13px;border:1.5px solid #E5E7EB;border-radius:10px;font-size:14px;font-family:inherit;background:#F9FAFB;color:#1F2937;transition:.15s}
-.login-card input:focus{outline:none;border-color:#C8102E;background:#fff;box-shadow:0 0 0 3px rgba(200,16,46,.10)}
-.login-card .login-btn{width:100%;padding:12px;border:none;border-radius:10px;background:#C8102E;color:#fff;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:6px;transition:.15s;letter-spacing:.3px}
-.login-card .login-btn:hover{background:#A00D25}
-.login-msg{font-size:12px;text-align:center;margin-top:12px;min-height:18px;font-weight:600}
-.login-msg.err{color:#B91C1C}
-.login-msg.ok{color:#047857}
-.login-brand{text-align:center;font-size:11px;color:#fff;margin-top:14px;font-weight:700;letter-spacing:.4px;opacity:.9}
-.login-nota{background:#FEF3C7;border:1px solid #FDE68A;border-radius:10px;padding:9px 12px;font-size:11px;color:#92400E;line-height:1.5;margin-bottom:14px}
-.login-user-bar{display:flex;align-items:center;gap:8px;background:#FBE9EC;border:1px solid #F3C9D0;border-radius:10px;padding:8px 12px;margin-top:12px;font-size:12px;color:#A00D25}
-.login-user-bar .lb-name{font-weight:800;flex:1}
-.login-user-bar .lb-out{background:transparent;border:none;color:#C8102E;font-weight:800;font-size:11px;cursor:pointer;text-decoration:underline;font-family:inherit}
-@media (max-width:820px){
-.prac-banner{position:static}
-.app{margin-top:0}
-.sb{position:relative;top:auto;width:100%;height:auto;border-right:none;border-bottom:1px solid var(--b)}
-.tb{top:0}
-.app{flex-direction:column}.mn{margin-left:0}
-.nv{display:flex;gap:6px;overflow-x:auto;padding:10px}
-.nl,.sf{display:none}.ni{white-space:nowrap;flex-shrink:0}
-.ct{padding:14px}.tbr{display:none}
-}
+.sheet.act{display:block;animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sheet h3{font-size:18px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:14px}
+.form-group{display:flex;flex-direction:column}
+.form-group label{font-size:11.5px;font-weight:700;color:var(--m);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.form-group input,.form-group select,.form-group textarea{padding:9px 11px;border:1.5px solid var(--b);border-radius:9px;font-size:13.5px;font-family:inherit;background:#fff;color:var(--t)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--p)}
+.form-group textarea{resize:vertical;min-height:70px}
+.form-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.table-wrap{overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--p);color:#fff;padding:9px 10px;text-align:left;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}
+td{padding:9px 10px;border-bottom:1px solid var(--b);vertical-align:top}
+tr:hover td{background:#F9FAFB}
+.empty{text-align:center;color:var(--m);padding:30px 20px;font-size:13px}
+.empty .ei{font-size:32px;margin-bottom:8px}
+.badge{display:inline-block;padding:3px 9px;border-radius:10px;font-size:11px;font-weight:700}
+.badge-pending{background:#FEF3C7;color:#92400E}
+.badge-process{background:#DBEAFE;color:#1E40AF}
+.badge-closed{background:#D1FAE5;color:#065F46}
+.badge-cancel{background:#FEE2E2;color:#991B1B}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,120%);background:#0f172a;color:#fff;padding:11px 20px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);z-index:9998;transition:transform .3s ease,opacity .2s ease;opacity:0;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast.ok{background:#047857}
+.toast.err{background:#B91C1C}
+.guide-panel{background:#F0FDF4;border:2px solid #A7F3D0;border-radius:14px;padding:18px}
+.guide-panel h3{color:#065F46}
+.guide-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #D1FAE5;border-radius:10px;margin-bottom:8px;background:#fff}
+.guide-item.done{background:#F0FDF4;border-color:#A7F3D0}
+.guide-item .gi-num{font-size:14px;font-weight:800;color:var(--p);width:24px;flex-shrink:0}
+.guide-item .gi-text{flex:1;font-size:13px;line-height:1.5}
+.guide-item .gi-text b{color:var(--p)}
+.guide-item input[type=checkbox]{width:18px;height:18px;accent-color:var(--g);cursor:pointer;flex-shrink:0;margin-top:2px}
+.progress-bar{height:12px;background:#E5E7EB;border-radius:6px;overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--g),#34D399);transition:width .4s}
+@media (max-width:768px){.main-layout{grid-template-columns:1fr}.sidebar{position:static}.form-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<div id="mo-login">
-<div>
-<div class="login-card">
-<div style="text-align:center;margin-bottom:10px"><img class="logo-cr" src="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20200'%3E%3Ccircle%20cx='100'%20cy='100'%20r='96'%20fill='%23ffffff'%20stroke='%23000000'%20stroke-width='4'/%3E%3Ccircle%20cx='100'%20cy='42'%20r='21'%20fill='none'%20stroke='%23000000'%20stroke-width='1.5'/%3E%3Crect%20x='94'%20y='28'%20width='12'%20height='28'%20fill='%23CE1126'/%3E%3Crect%20x='86'%20y='36'%20width='28'%20height='12'%20fill='%23CE1126'/%3E%3Cg%20transform='rotate(-30%2062%20100)'%3E%3Crect%20x='33'%20y='71'%20width='58'%20height='58'%20fill='%23FCD116'%20stroke='%23000000'%20stroke-width='2'/%3E%3Crect%20x='50'%20y='88'%20width='24'%20height='24'%20fill='%23CE1126'/%3E%3C/g%3E%3Cg%20transform='rotate(30%20138%20100)'%3E%3Crect%20x='109'%20y='71'%20width='58'%20height='58'%20fill='%23CE1126'%20stroke='%23000000'%20stroke-width='2'/%3E%3Crect%20x='126'%20y='88'%20width='24'%20height='24'%20fill='%23FCD116'/%3E%3C/g%3E%3Cline%20x1='80'%20y1='84'%20x2='120'%20y2='150'%20stroke='%23000000'%20stroke-width='2.5'/%3E%3Cline%20x1='120'%20y1='84'%20x2='80'%20y2='150'%20stroke='%23000000'%20stroke-width='2.5'/%3E%3Ctext%20x='100'%20y='166'%20font-family='Arial'%20font-weight='900'%20font-size='19'%20text-anchor='middle'%20fill='%23000000'%3ETELEM%C3%81TICA%3C/text%3E%3Ctext%20x='100'%20y='186'%20font-family='Arial'%20font-weight='900'%20font-size='15'%20text-anchor='middle'%20fill='%23CE1126'%3EBOL%C3%8DVAR%3C/text%3E%3C/svg%3E" alt="Cruz Roja"></div>
-<h2>Control de Acceso</h2>
-<div class="login-sub">Telemática Bolívar · Cruz Roja Colombiana</div>
-<div class="login-mode">Modo Práctica — Simulador de entrenamiento</div>
-<div class="login-nota">Esta página es una réplica del software CITEL para aprender a usar el sistema. No se conecta a Google Sheets ni a los datos reales: todo queda guardado solo en este navegador.</div>
-<form id="fm-login" onsubmit="loginSubmit(event)">
-<div class="login-fgr">
-<label for="lg-nombre">Usuario (número de identificación de práctica) *</label>
-<input type="text" id="lg-nombre" placeholder="Escriba un número, por ejemplo 123456789" required>
+<header class="hdr">
+<div class="topbar">
+  <img class="logo-cr" src="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20200'%3E%3Ccircle%20cx='100'%20cy='100'%20r='96'%20fill='%23ffffff'%20stroke='%23000000'%20stroke-width='4'%3E%3C/circle%3E%3Ccircle%20cx='100'%20cy='42'%20r='21'%20fill='none'%20stroke='%23000000'%20stroke-width='1.5'/%3E%3Crect%20x='94'%20y='28'%20width='12'%20height='28'%20fill='%23CE1126'/%3E%3Crect%20x='86'%20y='36'%20width='28'%20height='12'%20fill='%23CE1126'/%3E%3Cg%20transform='rotate(-30%2062%20100)'%3E%3Crect%20x='33'%20y='71'%20width='58'%20height='58'%20fill='%23FCD116'%20stroke='%23000000'%20stroke-width='2'/%3E%3Crect%20x='50'%20y='88'%20width='24'%20height='24'%20fill='%23CE1126'/%3E%3C/g%3E%3Cg%20transform='rotate(30%20138%20100)'%3E%3Crect%20x='109'%20y='71'%20width='58'%20height='58'%20fill='%23CE1126'%20stroke='%23000000'%20stroke-width='2'/%3E%3Crect%20x='126'%20y='88'%20width='24'%20height='24'%20fill='%23FCD116'/%3E%3C/g%3E%3Cline%20x1='80'%20y1='84'%20x2='120'%20y2='150'%20stroke='%23000000'%20stroke-width='2.5'/%3E%3Cline%20x1='120'%20y1='84'%20x2='80'%20y2='150'%20stroke='%23000000'%20stroke-width='2.5'/%3E%3Ctext%20x='100'%20y='166'%20font-family='Arial'%20font-weight='900'%20font-size='19'%20text-anchor='middle'%20fill='%23000000'%3ETELEM%C3%81TICA%3C/text%3E%3Ctext%20x='100'%20y='186'%20font-family='Arial'%20font-weight='900'%20font-size='15'%20text-anchor='middle'%20fill='%23CE1126'%3EBOL%C3%8DVAR%3C/text%3E%3C/svg%3E" alt="Cruz Roja">
+  <div class="tt"><h1>Registro de Operaciones · Cruz Roja Colombiana</h1><p>Modo Práctica — Simulador de entrenamiento</p></div>
+  <div class="chips">
+    <span class="chip" id="chip-user">👤 —</span>
+    <button type="button" class="chip" id="btn-salida" style="cursor:pointer">🚪 Salir</button>
+  </div>
 </div>
-<div class="login-fgr">
-<label for="lg-carnet">Contraseña (repita el mismo número) *</label>
-<input type="password" id="lg-carnet" placeholder="En el sistema real es su Nº de Identificación" required>
-</div>
-<div class="login-fgr">
-<label for="lg-nombrecompleto">Su nombre para la práctica</label>
-<input type="text" id="lg-nombrecompleto" placeholder="Nombre con el que practicará hoy">
-</div>
-<button type="submit" class="login-btn">Ingresar</button>
-<div class="login-msg" id="lg-msg"></div>
-</form>
-<div class="login-user-bar" id="lg-user-bar" style="display:none">
-<span>👤</span>
-<span class="lb-name" id="lg-user-name"></span>
-<button type="button" class="lb-out" onclick="logoutApp()">Salir</button>
-</div>
-</div>
-<div class="login-brand">Práctica del software de registro CITEL · Diseño: Pedro Ramos Herrán - HK1JIK · <a href="index.html" style="color:#fff;text-decoration:underline">Volver al curso</a></div>
-</div>
+</header>
+
+<div class="wrap">
+
+<div id="login-screen">
+  <div class="login-box">
+    <h2>Registro de Operaciones · Cruz Roja Colombiana</h2>
+    <p class="sub">Modo Práctica — Simulador de entrenamiento<br>Esta página es una réplica del software CITEL para aprender a usar el sistema. No se conecta a Google Sheets ni a los datos reales: todo queda guardado solo en este navegador.</p>
+    <label>Usuario (número de identificación de práctica) *</label>
+    <input type="text" id="login-user" placeholder="Ej: 1234567890">
+    <label>Contraseña (repita el mismo número) *</label>
+    <input type="password" id="login-pass" placeholder="Repita el número">
+    <label>Su nombre para la práctica</label>
+    <input type="text" id="login-nombre" placeholder="Ej: Juan Pérez">
+    <button type="button" class="btn btn-p btn-lg" id="btn-ingresar">Ingresar</button>
+    <div class="err" id="login-err">Usuario no encontrado. Use su Número de Identificación.</div>
+    <p class="warn">Práctica del software de registro CITEL · Diseño: Pedro Ramos Herrán - HK1JIK · <a href="index.html" style="color:var(--p)">Volver al curso</a></p>
+  </div>
 </div>
 
-<div class="prac-banner">MODO PRÁCTICA · Simulador de entrenamiento — los datos NO se envían a Google Sheets; se guardan solo en este navegador. Use «Reiniciar práctica» para borrarlos. <a href="index.html" style="color:#fff;font-weight:800;text-decoration:underline;margin-left:8px">🎓 Volver al curso</a></div>
+<div id="main-system" style="display:none">
+  <div class="main-layout">
+    <aside class="sidebar">
+      <h4>PRÁCTICA · REGISTRO DE OPERACIONES</h4>
+      <div class="user-info" id="sidebar-user">—<small>—</small></div>
+      <div class="nav-item act" data-sheet="dashboard"><span class="ni">📊</span>Dash Board</div>
+      <div class="nav-item" data-sheet="guia"><span class="ni">🧭</span>Guía de Práctica <span class="nc" id="nav-guia-count">0/10</span></div>
+      <div class="nav-sep"></div>
+      <h4>Hojas de Registro</h4>
+      <div class="nav-item" data-sheet="llamadas"><span class="ni">📞</span>Llamadas <span class="nc" id="nav-llamadas-count">0</span></div>
+      <div class="nav-item" data-sheet="anotaciones"><span class="ni">📝</span>Anotaciones <span class="nc" id="nav-anotaciones-count">0</span></div>
+      <div class="nav-item" data-sheet="hf"><span class="ni">📻</span>Reporte HF <span class="nc" id="nav-hf-count">0</span></div>
+      <div class="nav-item" data-sheet="vhf"><span class="ni">📡</span>Reporte VHF <span class="nc" id="nav-vhf-count">0</span></div>
+      <div class="nav-item" data-sheet="seccional"><span class="ni">🏢</span>Reporte Seccional <span class="nc" id="nav-seccional-count">0</span></div>
+      <div class="nav-item" data-sheet="horas"><span class="ni">⏱️</span>Horas Voluntarias <span class="nc" id="nav-horas-count">0</span></div>
+      <div class="nav-sep"></div>
+      <div style="font-size:11px;color:var(--m);line-height:1.5;padding:8px 0">Modo práctica activo<br>Datos en este navegador<br>Diseño: Pedro Ramos Herrán - HK1JIK</div>
+      <button type="button" class="btn btn-s" id="btn-salida-sidebar" style="width:100%;justify-content:center;margin-top:8px">SALIDA</button>
+    </aside>
 
-<div class="app">
-<aside class="sb">
-<div class="br">
-<img class="logo-cr" src="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20200'%3E%3Ccircle%20cx='100'%20cy='100'%20r='96'%20fill='%23ffffff'%20stroke='%23000000'%20stroke-width='4'/%3E%3Ccircle%20cx='100'%20cy='42'%20r='21'%20fill='none'%20stroke='%23000000'%20stroke-width='1.5'/%3E%3Crect%20x='94'%20y='28'%20width='12'%20height='28'%20fill='%23CE1126'/%3E%3Crect%20x='86'%20y='36'%20width='28'%20height='12'%20fill='%23CE1126'/%3E%3Cg%20transform='rotate(-30%2062%20100)'%3E%3Crect%20x='33'%20y='71'%20width='58'%20height='58'%20fill='%23FCD116'%20stroke='%23000000'%20stroke-width='2'/%3E%3Crect%20x='50'%20y='88'%20width='24'%20height='24'%20fill='%23CE1126'/%3E%3C/g%3E%3Cg%20transform='rotate(30%20138%20100)'%3E%3Crect%20x='109'%20y='71'%20width='58'%20height='58'%20fill='%23CE1126'%20stroke='%23000000'%20stroke-width='2'/%3E%3Crect%20x='126'%20y='88'%20width='24'%20height='24'%20fill='%23FCD116'/%3E%3C/g%3E%3Cline%20x1='80'%20y1='84'%20x2='120'%20y2='150'%20stroke='%23000000'%20stroke-width='2.5'/%3E%3Cline%20x1='120'%20y1='84'%20x2='80'%20y2='150'%20stroke='%23000000'%20stroke-width='2.5'/%3E%3Ctext%20x='100'%20y='166'%20font-family='Arial'%20font-weight='900'%20font-size='19'%20text-anchor='middle'%20fill='%23000000'%3ETELEM%C3%81TICA%3C/text%3E%3Ctext%20x='100'%20y='186'%20font-family='Arial'%20font-weight='900'%20font-size='15'%20text-anchor='middle'%20fill='%23CE1126'%3EBOL%C3%8DVAR%3C/text%3E%3C/svg%3E" alt="Cruz Roja">
-<div><h1>PRÁCTICA · TELEMÁTICA</h1><p>Cruz Roja Colombiana · Bolívar</p></div>
-</div>
-<nav class="nv">
-<div class="nl">Principal</div>
-<button class="ni act" data-sheet="dashboard"><span class="ic">📊</span>Dash Board</button>
-<button class="ni" data-sheet="guia"><span class="ic">🧭</span>Guía de Práctica <span class="nb" id="bd-guia">0/10</span></button>
-<div class="nl">Hojas de Registro</div>
-<button class="ni" data-sheet="llamadas"><span class="ic">📞</span>Llamadas <span class="nb" id="bd-llamadas">0</span></button>
-<button class="ni" data-sheet="anotaciones"><span class="ic">📝</span>Anotaciones <span class="nb" id="bd-anot">0</span></button>
-<button class="ni" data-sheet="hf"><span class="ic">📻</span>Reporte HF <span class="nb" id="bd-hf">0</span></button>
-<button class="ni" data-sheet="vhf"><span class="ic">📡</span>Reporte VHF <span class="nb" id="bd-vhf">0</span></button>
-<button class="ni" data-sheet="seccional"><span class="ic">🏢</span>Reporte Seccional <span class="nb" id="bd-sec">0</span></button>
-<button class="ni" data-sheet="horas"><span class="ic">⏱️</span>Horas Voluntarias <span class="nb" id="bd-hrs">0</span></button>
-</nav>
-<div class="sf"><span class="dot"></span>Modo práctica activo<br>Datos en este navegador<br><span class="diseno">Diseño: Pedro Ramos Herrán - HK1JIK</span></div>
-<button id="btn-salida" class="salida-btn" type="button" onclick="logoutApp()">SALIDA</button>
-</aside>
+    <div class="content">
+      <div class="sheet act" id="sheet-dashboard">
+        <h3>📊 Dash Board</h3>
+        <p style="font-size:13px;color:var(--m);margin-bottom:14px">Resumen general de la operación de práctica</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px">
+          <div style="background:#F9FAFB;border:1px solid var(--b);border-radius:12px;padding:14px;text-align:center"><div style="font-size:28px;font-weight:800;color:var(--p)" id="dash-llamadas">0</div><div style="font-size:11px;font-weight:700;color:var(--m);text-transform:uppercase">📞 Llamadas</div></div>
+          <div style="background:#F9FAFB;border:1px solid var(--b);border-radius:12px;padding:14px;text-align:center"><div style="font-size:28px;font-weight:800;color:var(--p)" id="dash-anotaciones">0</div><div style="font-size:11px;font-weight:700;color:var(--m);text-transform:uppercase">📝 Anotaciones</div></div>
+          <div style="background:#F9FAFB;border:1px solid var(--b);border-radius:12px;padding:14px;text-align:center"><div style="font-size:28px;font-weight:800;color:var(--p)" id="dash-hf">0</div><div style="font-size:11px;font-weight:700;color:var(--m);text-transform:uppercase">📻 HF</div></div>
+          <div style="background:#F9FAFB;border:1px solid var(--b);border-radius:12px;padding:14px;text-align:center"><div style="font-size:28px;font-weight:800;color:var(--p)" id="dash-vhf">0</div><div style="font-size:11px;font-weight:700;color:var(--m);text-transform:uppercase">📡 VHF</div></div>
+          <div style="background:#F9FAFB;border:1px solid var(--b);border-radius:12px;padding:14px;text-align:center"><div style="font-size:28px;font-weight:800;color:var(--p)" id="dash-seccional">0</div><div style="font-size:11px;font-weight:700;color:var(--m);text-transform:uppercase">🏢 Seccional</div></div>
+          <div style="background:#F9FAFB;border:1px solid var(--b);border-radius:12px;padding:14px;text-align:center"><div style="font-size:28px;font-weight:800;color:var(--p)" id="dash-horas">0:00</div><div style="font-size:11px;font-weight:700;color:var(--m);text-transform:uppercase">⏱️ Horas</div></div>
+        </div>
+        <h4 style="font-size:13px;font-weight:700;margin-bottom:10px">📅 Actividad de práctica</h4>
+        <div class="table-wrap">
+          <table><thead><tr><th>Código</th><th>Fecha y Hora</th><th>Clasificación</th><th>Operador</th><th>Lugar</th></tr></thead>
+          <tbody id="dash-ultimas-llamadas"><tr><td colspan="5" class="empty"><div class="ei">📞</div>Aún no hay llamadas registradas. Abra la hoja «Llamadas» y registre la primera, o vaya a la «Guía de Práctica».</td></tr></tbody></table>
+        </div>
+        <p style="font-size:11px;color:var(--m);margin-top:14px">Diseño: Pedro Ramos Herrán - HK1JIK · Práctica del software CITEL</p>
+      </div>
 
-<main class="mn">
-<div class="tb">
-<div><h2 id="pt">Dash Board</h2><div class="mt" id="pm">Resumen general de la operación de práctica</div></div>
-<div class="tbr"><strong id="td">—</strong>Hora: <span id="tt">—</span></div>
-</div>
-<div class="ct">
+      <div class="sheet" id="sheet-guia">
+        <div class="guide-panel">
+          <h3>🧭 Guía de Práctica para el Estudiante</h3>
+          <p style="font-size:13px;color:#065F46;margin-bottom:14px">Ejercicio guiado del PON (numeral 10.2) — marque cada ejercicio al completarlo</p>
+          <div class="progress-bar"><div class="progress-fill" id="guia-progress" style="width:0%"></div></div>
+          <p style="font-size:12px;color:var(--m);margin-bottom:14px" id="guia-progress-text">0 de 10 ejercicios completados</p>
+          <div id="guia-items"></div>
+          <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+            <button type="button" class="btn btn-s" id="btn-reiniciar">🗑 Reiniciar práctica</button>
+          </div>
+          <p style="font-size:11.5px;color:var(--m);margin-top:14px">Sugerencia: siga el orden de los ejercicios tal como aparece en la Tabla 6 del PON. La destreza se considera lograda cuando completa el criterio dos veces consecutivas sin ayuda.</p>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3>ℹ️ Acerca de este simulador</h3>
+          <p style="font-size:13px;color:#374151;line-height:1.6">Esta página reproduce el flujo del software oficial CITEL «Registro de Operaciones»: mismo Control de Acceso, mismas hojas de registro, misma asignación automática del código único [MES][AÑO][PREFIJO]-[CONSECUTIVO] y exportación CSV. La diferencia es que no hay sincronización con Google Sheets: los datos de práctica se guardan únicamente en el almacenamiento local del navegador. Antes de pasar al sistema oficial, complete las diez destrezas de la Tabla 7 del PON con su instructor.</p>
+          <p style="font-size:11px;color:var(--m);margin-top:10px">Diseño: Pedro Ramos Herrán - HK1JIK · Práctica del software CITEL</p>
+        </div>
+      </div>
 
-<section class="sheet act" id="sh-dashboard">
-<div class="sg">
-<div class="sc2"><div class="sl2">📞 Llamadas</div><div class="sv pr" id="d-ll">0</div></div>
-<div class="sc2 ye"><div class="sl2">📝 Anotaciones</div><div class="sv" id="d-an">0</div></div>
-<div class="sc2 te"><div class="sl2">📻 HF</div><div class="sv" id="d-hf">0</div></div>
-<div class="sc2 bl"><div class="sl2">📡 VHF</div><div class="sv" id="d-vh">0</div></div>
-<div class="sc2 pu"><div class="sl2">🏢 Seccional</div><div class="sv" id="d-sc">0</div></div>
-<div class="sc2 gr"><div class="sl2">⏱️ Horas</div><div class="sv" id="d-hr">0:00</div></div>
-</div>
-<div class="cd">
-<div class="cti"><span>📅 Actividad de práctica <small>Últimas llamadas registradas</small></span></div>
-<div class="tw"><table id="tb-dash"><thead><tr><th>Código</th><th>Fecha y Hora</th><th>Clasificación</th><th>Operador</th><th>Lugar</th></tr></thead><tbody></tbody></table></div>
-<div class="ep" id="ep-dash" style="display:none;text-align:center;padding:24px;color:#6B7280;font-size:13px">Aún no hay llamadas registradas. Abra la hoja «Llamadas» y registre la primera, o vaya a la «Guía de Práctica».</div>
-</div>
-<div class="firma">Diseño: Pedro Ramos Herrán - HK1JIK · Práctica del software CITEL</div>
-</section>
+      <div class="sheet" id="sheet-llamadas">
+        <h3>📞 Registro de Llamadas</h3>
+        <div class="card">
+          <h4>➕ Nueva Llamada <small>El código se asigna automáticamente</small></h4>
+          <div class="form-grid">
+            <div class="form-group"><label>Fecha y Hora *</label><input type="datetime-local" id="llamada-fecha"><button type="button" class="btn btn-s" id="btn-llamada-ahora" style="margin-top:6px;font-size:12px;padding:6px 10px">⏰ Ahora</button></div>
+            <div class="form-group"><label>Clasificación *</label><select id="llamada-clasificacion"><option value="">Seleccione...</option><option value="APH">Atención Prehospitalaria (APH)</option><option value="CCL">Cambio Climático (CCL)</option><option value="GR">Gestión del Riesgo (GR)</option><option value="NE">Novedades Especiales (NE)</option><option value="RHF">Reporte de Estaciones HF (RHF)</option><option value="RVHF">Reporte de Estaciones VHF (RVHF)</option><option value="RES">Reporte de Estaciones Seccional (RES)</option></select></div>
+            <div class="form-group"><label>Radio Operador *</label><input type="text" id="llamada-operador" readonly></div>
+            <div class="form-group"><label>Lugar</label><select id="llamada-lugar"><option value="CITEL-Cartagena">CITEL de Cartagena</option><option value="CITEL-Magangué">CITEL de Magangué</option><option value="CITEL-El Carmen">CITEL de El Carmen de Bolívar</option><option value="CITEL-San Juan">CITEL de San Juan Nepomuceno</option><option value="CITEL-Zambrano">CITEL de Zambrano</option><option value="Estación portable">Estación portable</option><option value="Ambulancia">Ambulancia</option><option value="Vehículo administrativo">Vehículo administrativo</option><option value="Otro">Otro lugar</option></select></div>
+          </div>
+          <div class="form-actions"><button type="button" class="btn btn-p" id="btn-llamada-registrar">Registrar</button><button type="button" class="btn btn-s" id="btn-llamada-limpiar">Limpiar</button></div>
+        </div>
+        <div class="card">
+          <h4>📋 Registro de Llamadas</h4>
+          <button type="button" class="btn btn-s" id="btn-llamadas-export" style="font-size:12px;padding:6px 10px;margin-bottom:10px">📥 Exportar CSV</button>
+          <div class="table-wrap">
+            <table><thead><tr><th>Código</th><th>Fecha y Hora</th><th>Clasificación</th><th>Operador</th><th>Lugar</th><th>Acciones</th></tr></thead>
+            <tbody id="tabla-llamadas"><tr><td colspan="6" class="empty"><div class="ei">📞</div>Aún no hay llamadas registradas.</td></tr></tbody></table>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--m)">Diseño: Pedro Ramos Herrán - HK1JIK · Práctica del software CITEL</p>
+      </div>
 
-<section class="sheet" id="sh-guia">
-<div class="cd">
-<div class="cti"><span>🧭 Guía de Práctica para el Estudiante <small>Ejercicio guiado del PON (numeral 10.2) — marque cada ejercicio al completarlo</small></span>
-<button class="bt bt-d bt-sm" onclick="reiniciarPractica()">🗑 Reiniciar práctica</button></div>
-<div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
-<div id="guia-lista"></div>
-<div class="hint" style="margin-top:10px">Sugerencia: siga el orden de los ejercicios tal como aparece en la Tabla 6 del PON. La destreza se considera lograda cuando completa el criterio dos veces consecutivas sin ayuda.</div>
-</div>
-<div class="cd">
-<div class="cti"><span>ℹ️ Acerca de este simulador</span></div>
-<p style="font-size:13px;line-height:1.6;color:#4B5563">Esta página reproduce el flujo del software oficial CITEL «Telemática Bolívar»: mismo Control de Acceso, mismas hojas de registro, misma asignación automática del código único [MES][AÑO][PREFIJO]-[CONSECUTIVO] y exportación CSV. La diferencia es que <b>no hay sincronización con Google Sheets</b>: los datos de práctica se guardan únicamente en el almacenamiento local del navegador. Antes de pasar al sistema oficial, complete las diez destrezas de la Tabla 7 del PON con su instructor.</p>
-</div>
-<div class="firma">Diseño: Pedro Ramos Herrán - HK1JIK · Práctica del software CITEL</div>
-</section>
+      <div class="sheet" id="sheet-anotaciones">
+        <h3>📝 Registro de Anotaciones</h3>
+        <div class="card">
+          <h4>📝 Nueva Anotación <small>Vinculada al código de una llamada</small></h4>
+          <div class="form-grid">
+            <div class="form-group"><label>Código de Llamada *</label><select id="anot-codigo"><option value="">Seleccione un código...</option></select></div>
+            <div class="form-group"><label>Fecha y Hora *</label><input type="datetime-local" id="anot-fecha"><button type="button" class="btn btn-s" id="btn-anot-ahora" style="margin-top:6px;font-size:12px;padding:6px 10px">⏰ Ahora</button></div>
+            <div class="form-group"><label>Tipo de Evento *</label><select id="anot-tipo"><option value="">Seleccione...</option></select></div>
+            <div class="form-group"><label>Quien Registra *</label><input type="text" id="anot-registra" readonly></div>
+            <div class="form-group"><label>Entidad que Reporta</label><input type="text" id="anot-entidad" placeholder="Ej: Cruz Roja, Policía, Bomberos"></div>
+            <div class="form-group"><label>Nombre de quien Reporta</label><input type="text" id="anot-nombre-reporta" placeholder="Nombre completo"></div>
+            <div class="form-group"><label>Medio de Notificación</label><select id="anot-medio"><option value="Teléfono">Teléfono</option><option value="Radio">Radio</option><option value="Presencial">Presencial</option><option value="WhatsApp">WhatsApp</option><option value="Redes sociales">Redes sociales</option><option value="Correo electrónico">Correo electrónico</option><option value="Aplicación móvil">Aplicación móvil</option></select></div>
+            <div class="form-group"><label>Teléfono</label><input type="tel" id="anot-telefono" placeholder="Número de contacto"></div>
+            <div class="form-group" style="grid-column:1/-1"><label>Dirección / Puntos de Referencia</label><textarea id="anot-direccion" placeholder="Dirección completa y puntos de referencia"></textarea></div>
+            <div class="form-group"><label>Municipio</label><select id="anot-municipio"><option value="">Seleccione...</option><option value="Cartagena">Cartagena</option><option value="Magangué">Magangué</option><option value="El Carmen de Bolívar">El Carmen de Bolívar</option><option value="San Juan Nepomuceno">San Juan Nepomuceno</option><option value="Zambrano">Zambrano</option></select></div>
+            <div class="form-group"><label>Localidad</label><select id="anot-localidad"><option value="">Seleccione...</option><option value="Comuna 1">Comuna 1</option><option value="Comuna 2">Comuna 2</option><option value="Comuna 3">Comuna 3</option><option value="Zona urbana">Zona urbana</option><option value="Zona rural">Zona rural</option><option value="Caserío">Caserío</option><option value="Otra">Otra</option></select></div>
+            <div class="form-group"><label>Tipo de Identificación del Paciente</label><select id="anot-pac-tipo-id"><option value="">Ninguno</option><option value="CC">Cédula de Ciudadanía</option><option value="TI">Tarjeta de Identidad</option><option value="CE">Cédula de Extranjería</option><option value="Pasaporte">Pasaporte</option></select></div>
+            <div class="form-group"><label>Nº Identificación del Paciente</label><input type="text" id="anot-pac-id" placeholder="Número de documento"></div>
+            <div class="form-group"><label>Nombre del Paciente</label><input type="text" id="anot-pac-nombre" placeholder="Nombre completo"></div>
+            <div class="form-group"><label>Edad</label><input type="number" id="anot-pac-edad" placeholder="Años" min="0" max="120"></div>
+            <div class="form-group"><label>Estado *</label><select id="anot-estado"><option value="Pendiente">Pendiente</option><option value="En Proceso">En Proceso</option><option value="Cerrado">Cerrado</option><option value="Anulado">Anulado</option></select></div>
+            <div class="form-group"><label>Fecha y Hora de Fin (para Cerrado)</label><input type="datetime-local" id="anot-fecha-fin"></div>
+            <div class="form-group" style="grid-column:1/-1"><label>Observaciones del Caso</label><textarea id="anot-observaciones" placeholder="Detalles adicionales del caso"></textarea></div>
+          </div>
+          <div class="form-actions"><button type="button" class="btn btn-p" id="btn-anot-guardar">Guardar Anotación</button><button type="button" class="btn btn-s" id="btn-anot-limpiar">Limpiar</button></div>
+        </div>
+        <div class="card">
+          <h4>📋 Anotaciones Registradas</h4>
+          <button type="button" class="btn btn-s" id="btn-anotaciones-export" style="font-size:12px;padding:6px 10px;margin-bottom:10px">📥 Exportar CSV</button>
+          <div class="table-wrap">
+            <table><thead><tr><th>Cód. Llam.</th><th>Fecha y Hora</th><th>Tipo Evento</th><th>Paciente</th><th>Municipio</th><th>Localidad</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="tabla-anotaciones"><tr><td colspan="8" class="empty"><div class="ei">📝</div>Aún no hay anotaciones registradas.</td></tr></tbody></table>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--m)">Diseño: Pedro Ramos Herrán - HK1JIK · Práctica del software CITEL</p>
+      </div>
 
-<section class="sheet" id="sh-llamadas">
-<div class="cd">
-<div class="cti"><span>➕ Nueva Llamada <small>El código se asigna automáticamente</small></span></div>
-<form id="fm-ll">
-<div class="fg">
-<div class="fgr"><label>Fecha y Hora *</label><div class="dtrow"><input class="ip" type="datetime-local" name="fechaHora" id="ll-fh" required><button type="button" class="bt bt-s bt-sm" onclick="setNow('ll-fh')">Ahora</button></div></div>
-<div class="fgr"><label>Clasificación *</label><select class="sl" name="clasificacion" id="sl-ll-cls" required></select></div>
-<div class="fgr"><label>Radio Operador *</label><select class="sl" name="operador" id="sl-ll-op" required></select></div>
-<div class="fgr"><label>Lugar</label><select class="sl" name="lugar" id="sl-ll-lgr"></select></div>
-</div>
-<div style="margin-top:12px;display:flex;gap:10px"><button type="submit" class="bt bt-p">Registrar</button><button type="reset" class="bt bt-g" onclick="setTimeout(function(){setNow('ll-fh')},0)">Limpiar</button></div>
-</form>
-</div>
-<div class="cd">
-<div class="cti"><span>📋 Registro de Llamadas</span><button type="button" class="bt bt-s bt-sm" onclick="expCSV('llamadas')">Exportar CSV</button></div>
-<div class="tw"><table id="tb-ll"><thead><tr><th>Código</th><th>Fecha y Hora</th><th>Clasificación</th><th>Operador</th><th>Lugar</th><th style="width:60px;text-align:right">Acciones</th></tr></thead><tbody></tbody></table></div>
-</div>
-<div class="firma">Diseño: Pedro Ramos Herrán - HK1JIK · Práctica del software CITEL</div>
-</section>
+      <div class="sheet" id="sheet-hf">
+        <h3>📻 Reporte de Estaciones HF</h3>
+        <div class="card">
+          <h4>📻 Nuevo Reporte HF <small>Red nacional — indicativos serie HJ</small></h4>
+          <div class="form-grid">
+            <div class="form-group"><label>Fecha y Hora *</label><input type="datetime-local" id="hf-fecha"><button type="button" class="btn btn-s" id="btn-hf-ahora" style="margin-top:6px;font-size:12px;padding:6px 10px">⏰ Ahora</button></div>
+            <div class="form-group"><label>Código de Llamada</label><select id="hf-codigo"><option value="">Ninguno</option></select></div>
+            <div class="form-group"><label>Indicativo de la Estación *</label><select id="hf-indicativo"><option value="">Seleccione...</option><option value="HJC-280">HJC-280 — Santafé de Bogotá</option><option value="HJC-555-P">HJC-555-P — Cartagena portable</option><option value="HJW-837">HJW-837 — Magangué</option><option value="5JH-254">5JH-254 — Barrancabermeja</option></select></div>
+            <div class="form-group"><label>Operador Corresponsal</label><input type="text" id="hf-op-corresponsal" placeholder="Quien opera la estación enlazada"></div>
+            <div class="form-group"><label>Operador Local *</label><input type="text" id="hf-op-local" readonly></div>
+            <div class="form-group" style="grid-column:1/-1"><label>Observaciones</label><textarea id="hf-observaciones" placeholder="Condiciones de señal, novedades, instrucciones transmitidas"></textarea></div>
+            <div class="form-group" style="grid-column:1/-1"><label>Anotaciones Especiales</label><textarea id="hf-anotaciones" placeholder="Información adicional del enlace"></textarea></div>
+          </div>
+          <div class="form-actions"><button type="button" class="btn btn-p" id="btn-hf-guardar">Guardar Reporte HF</button><button type="button" class="btn btn-s" id="btn-hf-limpiar">Limpiar</button></div>
+        </div>
+        <div class="card">
+          <h4>📋 Reportes HF Registrados</h4>
+          <button type="button" class="btn btn-s" id="btn-hf-export" style="font-size:12px;padding:6px 10px;margin-bottom:10px">📥 Exportar CSV</button>
+          <div class="table-wrap">
+            <table><thead><tr><th>Fecha y Hora</th><th>Cód. Llam.</th><th>Indicativo</th><th>Op. Corresponsal</th><th>Op. Local</th><th>Observaciones</th><th>Acciones</th></tr></thead>
+            <tbody id="tabla-hf"><tr><td colspan="7" class="empty"><div class="ei">📻</div>Aún no hay reportes HF registrados.</td></tr></tbody></table>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--m)">Diseño: Pedro Ramos Herrán - HK1JIK · Práctica del software CITEL</p>
+      </div>
 
-<section class="sheet" id="sh-anotaciones">
-<div class="cd">
-<div class="cti"><span>📝 Nueva Anotación <small>Vinculada al código de una llamada</small></span></div>
-<form id="fm-an">
-<div class="fg">
-<div class="st">Identificación del Caso</div>
-<div class="fgr"><label>Código de Llamada *</label><select class="sl" name="codigoLlamada" id="sl-an-cod" required onchange="poblarTipoEvento()"></select></div>
-<div class="fgr"><label>Fecha y Hora *</label><div class="dtrow"><input class="ip" type="datetime-local" name="fechaHora" id="an-fh" required><button type="button" class="bt bt-s bt-sm" onclick="setNow('an-fh')">Ahora</button></div></div>
-<div class="fgr"><label>Tipo de Evento *</label><select class="sl" name="tipoEvento" id="sl-an-tev" required></select></div>
-<div class="fgr"><label>Quien Registra *</label><select class="sl" name="registra" id="sl-an-reg" required></select></div>
-<div class="st">Reportante</div>
-<div class="fgr"><label>Entidad que Reporta</label><input class="ip" name="reporta" placeholder="Ej. Ciudadanía"></div>
-<div class="fgr"><label>Nombre de quien Reporta</label><input class="ip" name="nombreReporta"></div>
-<div class="fgr"><label>Medio de Notificación</label><select class="sl" name="medioNotificacion" id="sl-an-med"></select></div>
-<div class="fgr"><label>Teléfono</label><input class="ip" name="telefono" placeholder="Ej. 3000000000"></div>
-<div class="fgr fl"><label>Dirección / Puntos de Referencia</label><input class="ip" name="direccion"></div>
-<div class="fgr"><label>Municipio</label><select class="sl" name="municipio" id="sl-an-mun"></select></div>
-<div class="fgr"><label>Localidad</label><select class="sl" name="localidad" id="sl-an-loc"></select></div>
-<div class="st">Paciente</div>
-<div class="fgr"><label>Tipo de Identificación</label><select class="sl" name="tipoId" id="sl-an-tid"></select></div>
-<div class="fgr"><label>Nº Identificación del Paciente</label><input class="ip" name="numIdPaciente"></div>
-<div class="fgr"><label>Nombre del Paciente</label><input class="ip" name="paciente"></div>
-<div class="fgr"><label>Edad</label><input class="ip" name="edad" placeholder="Ej. 34"></div>
-<div class="st">Estado del Caso</div>
-<div class="fgr"><label>Estado *</label><select class="sl" name="estadoCaso" id="sl-an-est" required></select></div>
-<div class="fgr"><label>Fecha y Hora de Fin (para Cerrado)</label><input class="ip" type="datetime-local" name="fechaFin"></div>
-<div class="fgr fl"><label>Observaciones del Caso</label><textarea class="ta" name="observaciones"></textarea></div>
-</div>
-<div style="margin-top:12px;display:flex;gap:10px"><button type="submit" class="bt bt-p">Guardar Anotación</button><button type="reset" class="bt bt-g">Limpiar</button></div>
-</form>
-</div>
-<div class="cd">
-<div class="cti"><span>📋 Anotaciones Registradas</span><button type="button" class="bt bt-s bt-sm" onclick="expCSV('anotaciones')">Exportar CSV</button></div>
-<div class="tw"><table id="tb-an"><thead><tr><th>Cód. Llam.</th><th>Fecha y Hora</th><th>Tipo Evento</th><th>Paciente</th><th>Municipio</th><th>Localidad</th><th>Estado</th><th style="width:60px;text-align:right">Acciones</th></tr></thead><tbody></tbody></table></div>
-</div>
-<div class="firma">Diseño: Pedro Ramos Herrán - HK1JIK · Práctica del software CITEL</div>
-</section>
+      <div class="sheet" id="sheet-vhf">
+        <h3>📡 Reporte de Estaciones VHF</h3>
+        <div class="card">
+          <h4>📡 Nuevo Reporte VHF <small>Red regional Caribe — indicativos serie 5JP</small></h4>
+          <div class="form-grid">
+            <div class="form-group"><label>Fecha y Hora *</label><input type="datetime-local" id="vhf-fecha"><button type="button" class="btn btn-s" id="btn-vhf-ahora" style="margin-top:6px;font-size:12px;padding:6px 10px">⏰ Ahora</button></div>
+            <div class="form-group"><label>Código de Llamada</label><select id="vhf-codigo"><option value="">Ninguno</option></select></div>
+            <div class="form-group"><label>Indicativo de la Estación *</label><select id="vhf-indicativo"><option value="">Seleccione...</option><option value="5JP-658">5JP-658 — Cartagena</option><option value="5JP-661">5JP-661 — Magangué</option><option value="5JP-659">5JP-659 — El Carmen de Bolívar</option><option value="5JP-657">5JP-657 — San Juan Nepomuceno</option><option value="5JP-660">5JP-660 — Zambrano</option><option value="5JP-653">5JP-653 — Sincelejo</option><option value="5JP-662">5JP-662 — Barranquilla</option></select></div>
+            <div class="form-group"><label>Operador Corresponsal</label><input type="text" id="vhf-op-corresponsal" placeholder="Quien opera la estación enlazada"></div>
+            <div class="form-group"><label>Operador Local *</label><input type="text" id="vhf-op-local" readonly></div>
+            <div class="form-group" style="grid-column:1/-1"><label>Observaciones</label><textarea id="vhf-observaciones" placeholder="Condiciones de señal, novedades, instrucciones transmitidas"></textarea></div>
+            <div class="form-group" style="grid-column:1/-1"><label>Anotaciones Especiales</label><textarea id="vhf-anotaciones" placeholder="Información adicional del enlace"></textarea></div>
+          </div>
+          <div class="form-actions"><button type="button" class="btn btn-p" id="btn-vhf-guardar">Guardar Reporte VHF</button><button type="button" class="btn btn-s" id="btn-vhf-limpiar">Limpiar</button></div>
+        </div>
+        <div class="card">
+          <h4>📋 Reportes VHF Registrados</h4>
+          <button type="button" class="btn btn-s" id="btn-vhf-export" style="font-size:12px;padding:6px 10px;margin-bottom:10px">📥 Exportar CSV</button>
+          <div class="table-wrap">
+            <table><thead><tr><th>Fecha y Hora</th><th>Cód. Llam.</th><th>Indicativo</th><th>Op. Corresponsal</th><th>Op. Local</th><th>Observaciones</th><th>Acciones</th></tr></thead>
+            <tbody id="tabla-vhf"><tr><td colspan="7" class="empty"><div class="ei">📡</div>Aún no hay reportes VHF registrados.</td></tr></tbody></table>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--m)">Diseño: Pedro Ramos Herrán - HK1JIK · Práctica del software CITEL</p>
+      </div>
 
-<section class="sheet" id="sh-hf">
-<div class="cd">
-<div class="cti"><span>📻 Nuevo Reporte HF <small>Red nacional — indicativos serie HJ</small></span></div>
-<form id="fm-hf">
-<div class="fg">
-<div class="fgr"><label>Fecha y Hora *</label><div class="dtrow"><input class="ip" type="datetime-local" name="fechaHora" id="hf-fh" required><button type="button" class="bt bt-s bt-sm" onclick="setNow('hf-fh')">Ahora</button></div></div>
-<div class="fgr"><label>Código de Llamada</label><select class="sl" name="codigoLlamada" id="sl-hf-cod"></select></div>
-<div class="fgr"><label>Indicativo de la Estación *</label><select class="sl" name="indicativo" id="sl-hf-ind" required></select></div>
-<div class="fgr"><label>Operador Corresponsal</label><select class="sl" name="operadorCorresponsal" id="sl-hf-corr"></select></div>
-<div class="fgr"><label>Operador Local *</label><select class="sl" name="operadorLocal" id="sl-hf-op" required></select></div>
-<div class="fgr fl"><label>Observaciones</label><textarea class="ta" name="observaciones"></textarea></div>
-<div class="fgr fl"><label>Anotaciones Especiales</label><textarea class="ta" name="anotacionesEspeciales"></textarea></div>
-</div>
-<div style="margin-top:12px;display:flex;gap:10px"><button type="submit" class="bt bt-p">Guardar Reporte HF</button><button type="reset" class="bt bt-g">Limpiar</button></div>
-</form>
-</div>
-<div class="cd">
-<div class="cti"><span>📋 Reportes HF Registrados</span><button type="button" class="bt bt-s bt-sm" onclick="expCSV('hf')">Exportar CSV</button></div>
-<div class="tw"><table id="tb-hf"><thead><tr><th>Fecha y Hora</th><th>Cód. Llam.</th><th>Indicativo</th><th>Op. Corresponsal</th><th>Op. Local</th><th>Observaciones</th><th style="width:60px;text-align:right">Acciones</th></tr></thead><tbody></tbody></table></div>
-</div>
-<div class="firma">Diseño: Pedro Ramos Herrán - HK1JIK · Práctica del software CITEL</div>
-</section>
+      <div class="sheet" id="sheet-seccional">
+        <h3>🏢 Reporte de Estaciones Seccional</h3>
+        <div class="card">
+          <h4>🏢 Nuevo Reporte Seccional <small>Series 05-101 a 05-199, 05-201 a 05-299 y M-05-01 a M-05-99</small></h4>
+          <div class="form-grid">
+            <div class="form-group"><label>Fecha y Hora *</label><input type="datetime-local" id="sec-fecha"><button type="button" class="btn btn-s" id="btn-sec-ahora" style="margin-top:6px;font-size:12px;padding:6px 10px">⏰ Ahora</button></div>
+            <div class="form-group"><label>Código de Llamada</label><select id="sec-codigo"><option value="">Ninguno</option></select></div>
+            <div class="form-group"><label>Indicativo Asignado *</label><select id="sec-indicativo"><option value="">Seleccione...</option><option value="05-101">05-101</option><option value="05-102">05-102</option><option value="05-103">05-103</option><option value="05-201">05-201</option><option value="05-202">05-202</option><option value="M-05-01">M-05-01</option><option value="M-05-02">M-05-02</option></select></div>
+            <div class="form-group"><label>Voluntario(a) / Funcionario(a) *</label><input type="text" id="sec-voluntario" readonly></div>
+            <div class="form-group" style="grid-column:1/-1"><label>Observaciones</label><textarea id="sec-observaciones" placeholder="Novedades, reportes, cambios de guardia"></textarea></div>
+            <div class="form-group" style="grid-column:1/-1"><label>Anotaciones Especiales</label><textarea id="sec-anotaciones" placeholder="Información adicional"></textarea></div>
+            <div class="form-group"><label>Funcionario(a) que Anota *</label><input type="text" id="sec-anota" readonly></div>
+          </div>
+          <div class="form-actions"><button type="button" class="btn btn-p" id="btn-sec-guardar">Guardar Reporte Seccional</button><button type="button" class="btn btn-s" id="btn-sec-limpiar">Limpiar</button></div>
+        </div>
+        <div class="card">
+          <h4>📋 Reportes Seccional Registrados</h4>
+          <button type="button" class="btn btn-s" id="btn-sec-export" style="font-size:12px;padding:6px 10px;margin-bottom:10px">📥 Exportar CSV</button>
+          <div class="table-wrap">
+            <table><thead><tr><th>Fecha y Hora</th><th>Cód. Llam.</th><th>Indicativo Asignado</th><th>Voluntario(a)</th><th>Observaciones</th><th>Funcionario que Anota</th><th>Acciones</th></tr></thead>
+            <tbody id="tabla-seccional"><tr><td colspan="7" class="empty"><div class="ei">🏢</div>Aún no hay reportes seccionales registrados.</td></tr></tbody></table>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--m)">Diseño: Pedro Ramos Herrán - HK1JIK · Práctica del software CITEL</p>
+      </div>
 
-<section class="sheet" id="sh-vhf">
-<div class="cd">
-<div class="cti"><span>📡 Nuevo Reporte VHF <small>Red regional Caribe — indicativos serie 5JP</small></span></div>
-<form id="fm-vhf">
-<div class="fg">
-<div class="fgr"><label>Fecha y Hora *</label><div class="dtrow"><input class="ip" type="datetime-local" name="fechaHora" id="vh-fh" required><button type="button" class="bt bt-s bt-sm" onclick="setNow('vh-fh')">Ahora</button></div></div>
-<div class="fgr"><label>Código de Llamada</label><select class="sl" name="codigoLlamada" id="sl-vh-cod"></select></div>
-<div class="fgr"><label>Indicativo de la Estación *</label><select class="sl" name="indicativo" id="sl-vh-ind" required></select></div>
-<div class="fgr"><label>Operador Corresponsal</label><select class="sl" name="operadorCorresponsal" id="sl-vh-corr"></select></div>
-<div class="fgr"><label>Operador Local *</label><select class="sl" name="operadorLocal" id="sl-vh-op" required></select></div>
-<div class="fgr fl"><label>Observaciones</label><textarea class="ta" name="observaciones"></textarea></div>
-<div class="fgr fl"><label>Anotaciones Especiales</label><textarea class="ta" name="anotacionesEspeciales"></textarea></div>
-</div>
-<div style="margin-top:12px;display:flex;gap:10px"><button type="submit" class="bt bt-p">Guardar Reporte VHF</button><button type="reset" class="bt bt-g">Limpiar</button></div>
-</form>
-</div>
-<div class="cd">
-<div class="cti"><span>📋 Reportes VHF Registrados</span><button type="button" class="bt bt-s bt-sm" onclick="expCSV('vhf')">Exportar CSV</button></div>
-<div class="tw"><table id="tb-vh"><thead><tr><th>Fecha y Hora</th><th>Cód. Llam.</th><th>Indicativo</th><th>Op. Corresponsal</th><th>Op. Local</th><th>Observaciones</th><th style="width:60px;text-align:right">Acciones</th></tr></thead><tbody></tbody></table></div>
-</div>
-<div class="firma">Diseño: Pedro Ramos Herrán - HK1JIK · Práctica del software CITEL</div>
-</section>
+      <div class="sheet" id="sheet-horas">
+        <h3>⏱️ Registro de Horas Voluntarias</h3>
+        <div class="card">
+          <h4>⏱️ Nuevo Registro de Horas <small>El total HH:mm lo calcula el sistema</small></h4>
+          <div class="form-grid">
+            <div class="form-group"><label>Fecha y Hora de Inicio *</label><input type="datetime-local" id="horas-inicio"><button type="button" class="btn btn-s" id="btn-horas-inicio-ahora" style="margin-top:6px;font-size:12px;padding:6px 10px">⏰ Ahora</button></div>
+            <div class="form-group"><label>Voluntario(a) / Funcionario(a) *</label><input type="text" id="horas-voluntario" readonly></div>
+            <div class="form-group"><label>Fecha y Hora de Finalización *</label><input type="datetime-local" id="horas-fin"><button type="button" class="btn btn-s" id="btn-horas-fin-ahora" style="margin-top:6px;font-size:12px;padding:6px 10px">⏰ Ahora</button></div>
+          </div>
+          <div class="form-actions"><button type="button" class="btn btn-p" id="btn-horas-guardar">Guardar Registro</button><button type="button" class="btn btn-s" id="btn-horas-limpiar">Limpiar</button></div>
+        </div>
+        <div class="card">
+          <h4>📋 Horas Registradas</h4>
+          <button type="button" class="btn btn-s" id="btn-horas-export" style="font-size:12px;padding:6px 10px;margin-bottom:10px">📥 Exportar CSV</button>
+          <div class="table-wrap">
+            <table><thead><tr><th>Fecha y Hora Inicio</th><th>Voluntario(a)</th><th>Fecha y Hora Fin</th><th>Total [HH:mm]</th><th>Acciones</th></tr></thead>
+            <tbody id="tabla-horas"><tr><td colspan="5" class="empty"><div class="ei">⏱️</div>Aún no hay horas registradas.</td></tr></tbody>
+            <tfoot><tr style="background:#F9FAFB;font-weight:700"><td colspan="3" style="text-align:right">TOTAL HORAS TRABAJADAS:</td><td id="total-horas">0:00</td><td></td></tr></tfoot></table>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--m)">Diseño: Pedro Ramos Herrán - HK1JIK · Práctica del software CITEL</p>
+      </div>
 
-<section class="sheet" id="sh-seccional">
-<div class="cd">
-<div class="cti"><span>🏢 Nuevo Reporte Seccional <small>Series 05-101 a 05-199, 05-201 a 05-299 y M-05-01 a M-05-99</small></span></div>
-<form id="fm-sec">
-<div class="fg">
-<div class="fgr"><label>Fecha y Hora *</label><div class="dtrow"><input class="ip" type="datetime-local" name="fechaHora" id="sc-fh" required><button type="button" class="bt bt-s bt-sm" onclick="setNow('sc-fh')">Ahora</button></div></div>
-<div class="fgr"><label>Código de Llamada</label><select class="sl" name="codigoLlamada" id="sl-sc-cod"></select></div>
-<div class="fgr"><label>Indicativo Asignado *</label><select class="sl" name="indicativoAsignado" id="sl-sc-ind" required></select></div>
-<div class="fgr"><label>Voluntario(a) / Funcionario(a) *</label><select class="sl" name="voluntario" id="sl-sc-vol" required></select></div>
-<div class="fgr fl"><label>Observaciones</label><textarea class="ta" name="observaciones"></textarea></div>
-<div class="fgr fl"><label>Anotaciones Especiales</label><textarea class="ta" name="anotacionesEspeciales"></textarea></div>
-<div class="fgr"><label>Funcionario(a) que Anota *</label><select class="sl" name="operadorAnotacion" id="sl-sc-reg" required></select></div>
+    </div>
+  </div>
 </div>
-<div style="margin-top:12px;display:flex;gap:10px"><button type="submit" class="bt bt-p">Guardar Reporte Seccional</button><button type="reset" class="bt bt-g">Limpiar</button></div>
-</form>
-</div>
-<div class="cd">
-<div class="cti"><span>📋 Reportes Seccional Registrados</span><button type="button" class="bt bt-s bt-sm" onclick="expCSV('seccional')">Exportar CSV</button></div>
-<div class="tw"><table id="tb-sc"><thead><tr><th>Fecha y Hora</th><th>Cód. Llam.</th><th>Indicativo Asignado</th><th>Voluntario(a)</th><th>Observaciones</th><th>Funcionario que Anota</th><th style="width:60px;text-align:right">Acciones</th></tr></thead><tbody></tbody></table></div>
-</div>
-<div class="firma">Diseño: Pedro Ramos Herrán - HK1JIK · Práctica del software CITEL</div>
-</section>
-
-<section class="sheet" id="sh-horas">
-<div class="cd">
-<div class="cti"><span>⏱️ Nuevo Registro de Horas <small>El total HH:mm lo calcula el sistema</small></span></div>
-<form id="fm-hrs">
-<div class="fg">
-<div class="fgr"><label>Fecha y Hora de Inicio *</label><div class="dtrow"><input class="ip" type="datetime-local" name="fechaInicio" id="hr-fi" required><button type="button" class="bt bt-s bt-sm" onclick="setNow('hr-fi')">Ahora</button></div></div>
-<div class="fgr"><label>Voluntario(a) / Funcionario(a) *</label><select class="sl" name="voluntario" id="sl-hr-vol" required></select></div>
-<div class="fgr"><label>Fecha y Hora de Finalización *</label><div class="dtrow"><input class="ip" type="datetime-local" name="fechaFin" id="hr-ff" required><button type="button" class="bt bt-s bt-sm" onclick="setNow('hr-ff')">Ahora</button></div></div>
-</div>
-<div style="margin-top:12px;display:flex;gap:10px"><button type="submit" class="bt bt-p">Guardar Registro</button><button type="reset" class="bt bt-g">Limpiar</button></div>
-</form>
-</div>
-<div class="cd">
-<div class="cti"><span>📋 Horas Registradas</span><button type="button" class="bt bt-s bt-sm" onclick="expCSV('horas')">Exportar CSV</button></div>
-<div class="tw"><table id="tb-hr"><thead><tr><th>Fecha y Hora Inicio</th><th>Voluntario(a)</th><th>Fecha y Hora Fin</th><th>Total [HH:mm]</th><th style="width:60px;text-align:right">Acciones</th></tr></thead><tbody></tbody><tfoot><tr style="background:#F9FAFB;font-weight:800"><td colspan="3" style="text-align:right;color:#6B7280;font-size:12px;text-transform:uppercase">TOTAL HORAS TRABAJADAS</td><td id="tot-hm" style="color:var(--p);font-size:15px">0:00</td><td></td></tr></tfoot></table></div>
-</div>
-<div class="firma">Diseño: Pedro Ramos Herrán - HK1JIK · Práctica del software CITEL</div>
-</section>
 
 </div>
-</main>
-</div>
 
-<div id="toast"></div>
+<div class="toast" id="toast"></div>
+
 <script>
-/* ═══════════════════════════════════════════════════════════════
-   PRÁCTICA · TELEMÁTICA BOLÍVAR — Simulador de entrenamiento
-   Réplica del software CITEL en modo práctica (solo navegador).
-   Diseño original: Pedro Ramos Herrán - HK1JIK
-   ═══════════════════════════════════════════════════════════════ */
-
-var SK = 'practica_telematica_v1';
-var MESES_ABREV = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
-var CODIGOS_CLASIF = {
-  'Atencion_Prehospitalaria':'APH','Cambio_Climatico':'CCL','Gestion_del_Riesgo':'GR',
-  'Novedades_Especiales':'NE','Reporte_de_Estaciones_HF':'RHF','Reporte_de_Estaciones_VHF':'RVHF',
-  'Reporte_de_Estaciones_Seccional':'RES'
-};
-var CFG = {
-  cls:['Atencion_Prehospitalaria','Cambio_Climatico','Gestion_del_Riesgo','Novedades_Especiales','Reporte_de_Estaciones_HF','Reporte_de_Estaciones_VHF','Reporte_de_Estaciones_Seccional'],
-  lgr:['CITEL - Cartagena','CITEL - Magangué','CITEL - El Carmen de Bolívar','CITEL - Sn Juan Nepomuceno','CITEL - Zambrano','Estación Portable','Ambulancia','Vehículo Administrativo','Otro Lugar'],
-  med:['Teléfono','Radio','Presencial','WhatsApp','Redes Sociales','Correo Electrónico','Aplicación Móvil'],
-  mun:['Achí','Altos del Rosario','Arenal','Arjona','Arroyohondo','Barranco de Loba','Calamar','Cantagallo','Cartagena','Cicuco','Clemencia','Córdoba','El Carmen de Bolívar','El Guamo','El Peñón','Hatillo de Loba','Magangué','Mahates','Margarita','María la Baja','Montecristo','Morales','Norosí','Pinillos','Regidor','Río Viejo','San Cristóbal','San Estanislao','San Fernando','San Jacinto','San Jacinto del Cauca','San Juan Nepomuceno','San Martín de Loba','San Pablo','Santa Catalina','Santa Rosa','Santa Rosa del Sur','Simití','Soplaviento','Talaigua Nuevo','Tiquisio','Turbaco','Turbaná','Villanueva','Zambrano'],
-  loc:['1 Histórica y del Caribe','2 De la Virgen y Turística','3 Industrial y La Bahía','Zona Urbana Municipal','Zona Rural Municipal','Caserío','Otro'],
-  tid:['Cédula de Ciudadanía','Tarjeta de Identidad','Registro Civil','Cédula de Extranjería','Pasaporte','Adulto sin Identificación','Menor sin Identificación','PEP'],
-  est:['Pendiente','En Proceso','Cerrado','Anulado'],
-  ind:['HJC-280 — Santafé de Bogotá','HJC-555-P — Cartagena - Portable','HJC-556 — Manizales, (Caldas)','HJC-557 — Medellín, (Antioq.)','HJC-558 — San Juan de Pasto, (Nariño)','HJC-559 — Valledupar, (Cesar)','HJC-560 — Villavicencio, (Meta)','HJC-561 — Riohacha, (Guajira)','HJC-562 — Santa Marta, Magd.','HJC-563 — Santiago de Cali, (Valle del C.)','HJC-564 — Barranquilla, (Atlant.)','HJC-565 — Cundinamarca','HJC-713 — Ibague, (Tolima)','HJC-714 — Líbano, (Tolima)','HJC-715 — Prado, (Tolima)','HJC-716 — Cúcuta, (Norte de S.)','HJC-717 — Bucaramanga, (Santander)','HJC-718 — Neiva, (Huila)','HJC-719 — Popayán, (Cauca)','HJM-489 — La Dorada, (Caldas)','HJM-491 — Espinal, (Tolima)','HJM-493 — Istmina, (Choco)','HJM-494 — Honda, (Tolima)','HJM-495 — Condoto, (Chocó)','HJM-496 — Amalfi, (Antioq.)','HJM-497 — Andes, (Antioq.)','HJM-498 — Caucasia, (Antioq.)','HJM-499 — Apartado, (Antioq.)','HJM-500 — Puerto Berrío, (Antioq.)','HJM-502 — Segovia, (Antioq.)','HJM-503 — Maicao, (Guajira)','HJM-508 — Leticia, (Amazonas)','HJM-512 — San Andrés Isla, (SAI)','HJM-514 — Tumaco, (Nariño)','HJM-517 — Ciénaga (Magd.)','HJM-518 — Bote Humanidad','HJM-519 — Bote Juventud','HJW-830 — Armenia, (Quindio)','HJW-831 — Pereira, (Risaralda)','HJW-832 — Tunja, (Boyacá)','HJW-833 — Sincelejo, (Sucre)','HJW-835 — Montería, (Córdoba)','HJW-837 — Magangué, (Bol.)','HJW-838 — Quibdó, (Chocó)','5JH-244 — Yopal, (Casanare)','5JH-247 — Lorica, (Córdoba)','5JH-254 — Barrancabermeja, (Santander)'],
-  indVHF:['5JP647 — Montería, Cord.','5JP648 — Lorica, Cord.','5JP649 — Cerete, Cord.','5JP650 — Montelíbano, Cord.','5JP651 — Planeta Rica, Cord.','5JP652 — Sahagún, Cord.','5JP653 — Sincelejo, Sucre','5JP654 — Coveñas, Sucre','5JP655 — La Mojana, Sucre','5JP656 — Corozal, Sucre','5JP657 — San Juan Nep., Bolivar','5JP658 — Cartagena, Bolivar','5JP659 — Carmen de Bolívar','5JP660 — Zambrano, Bolivar','5JP661 — Magangué, Bolivar','5JP662 — Barranquilla, Atl.','5JP663 — Baranoa, Atl.','5JP664 — Galapa, Atl.','5JP665 — Sabanalarga, Atl.','5JP666 — Santa Marta, Magd.','5JP667 — Ciénaga, Magd.','5JP668 — Fundación, Magd.','5JP669 — Plato, Magd.','5JP670 — El Banco, Magd.','5JP671 — San Jacinto, Bol.','5JP672 — Riohacha, Guaj.','5JP673 — Maicao, Guaj.','5JP674 — Villanueva, Guaj.','5JV984 — Ovejas, Sucre'],
-  tiposPorClasificacion:{
-    'Atencion_Prehospitalaria':['Accidente de Tránsito','Emergencia Médica','Caída','Herida por arma','Quemaduras','Intoxicación','Parto','Ahogamiento','Violencia','Otro'],
-    'Cambio_Climatico':['Vendaval','Inundación','Deslizamiento','Granizada','Incendio Forestal','Sequía','Otro'],
-    'Gestion_del_Riesgo':['Vendaval','Inundación','Deslizamiento','Sismo','Incendio','Explosión','Derrumbe','Emergencia Química','Otro'],
-    'Novedades_Especiales':['Informativo','Novedad Operativa','Alerta','Otro'],
-    'Reporte_de_Estaciones_HF':['Reporte HF','Enlace Radial','Cambio de Frecuencia','Prueba de Comunicación','Otro'],
-    'Reporte_de_Estaciones_VHF':['Reporte VHF','Enlace Radial','Cambio de Frecuencia','Prueba de Comunicación','Otro'],
-    'Reporte_de_Estaciones_Seccional':['Reporte Seccional','Novedad de Estación','Cambio de Guardia','Otro']
-  }
-};
-function buildIndSec(){
-  var a=[],i;
-  for(i=101;i<=199;i++){a.push('05-'+i);}
-  for(var j=1;j<=99;j++){a.push('M-05-'+String(j).padStart(2,'0'));}
-  for(var k=201;k<=299;k++){a.push('05-'+k);}
-  return a;
-}
-CFG.indSEC = buildIndSec();
-
-var EJERCICIOS = [
-  'Ingresar al sistema con su número de identificación de práctica (usuario = contraseña).',
-  'En «Llamadas», registrar una llamada de Atención Prehospitalaria en el lugar CITEL - Cartagena con la fecha y hora actual.',
-  'Crear la Anotación del caso: tipo de evento «Emergencia Médica», medio Teléfono, municipio Cartagena y datos del paciente.',
-  'Registrar un reporte HF con un indicativo de la red nacional (por ejemplo HJC-280 — Santafé de Bogotá).',
-  'Registrar un enlace VHF con un indicativo de la red regional (por ejemplo 5JP658 — Cartagena).',
-  'Registrar un reporte Seccional con un indicativo de la serie 05-1xx, 05-2xx o M-05-xx.',
-  'Registrar su turno completo en «Horas Voluntarias» y verificar el total HH:mm calculado.',
-  'Cerrar el caso: llevar la anotación a estado «Cerrado» registrando la fecha de fin (botón «Cerrar» de la tabla).',
-  'Exportar el CSV del módulo Llamadas y revisar el archivo descargado.',
-  'Verificar los contadores del Dash Board y cerrar la sesión con el botón SALIDA.'
+var SK='practica_telematica_v1';
+var D={user:'',pass:'',nombre:'',llamadas:[],anotaciones:[],hf:[],vhf:[],seccional:[],horas:[],ejercicios:{}};
+var MESES=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+var TIPOS_EVENTO={APH:['Accidente de tránsito','Emergencia médica','Caída','Herida por arma','Quemaduras','Intoxicación','Parto','Ahogamiento','Violencia','Otro'],CCL:['Vendaval','Inundación','Deslizamiento','Granizada','Incendio forestal','Sequía','Otro'],GR:['Vendaval','Inundación','Deslizamiento','Sismo','Incendio','Explosión','Derrumbe','Emergencia química','Otro'],NE:['Informativo','Novedad operativa','Alerta','Otro'],RHF:['Reporte HF','Enlace radial','Cambio de frecuencia','Prueba de comunicación','Otro'],RVHF:['Reporte VHF','Enlace radial','Cambio de frecuencia','Prueba de comunicación','Otro'],RES:['Reporte seccional','Novedad de estación','Cambio de guardia','Otro']};
+var GUIA_EJERCICIOS=[
+{n:1,t:'Ingresar al sistema con su número de identificación de práctica.',r:'El Dash Board carga con su nombre y los contadores en cero al iniciar.'},
+{n:2,t:'En «Llamadas», registrar la llamada con clasificación Atención Prehospitalaria, lugar CITEL-Cartagena y fecha/hora actual.',r:'Aparece la fila con un código único con prefijo APH (ej. DIC2026APH-00001).'},
+{n:3,t:'Crear la Anotación del caso: tipo de evento «Emergencia Médica», medio Teléfono, municipio Cartagena, localidad 2 y datos del paciente.',r:'La anotación queda vinculada al código de la llamada en estado Pendiente.'},
+{n:4,t:'Registrar el reporte HF del enlace con HJC-280 — Santafé de Bogotá, con operador corresponsal y observaciones.',r:'La fila del reporte HF muestra el indicativo y queda asociada al caso.'},
+{n:5,t:'Registrar un enlace VHF con 5JP-658 — Cartagena, como prueba de comunicación de la red regional.',r:'El reporte VHF queda con su indicativo y su operador local.'},
+{n:6,t:'Registrar un reporte Seccional del indicativo 05-102 con cambio de guardia.',r:'El reporte queda con la serie 05-1xx y el responsable asignado.'},
+{n:7,t:'En «Horas Voluntarias», registrar su turno: inicio 14:30, fin 18:30 de hoy.',r:'El total del registro muestra 4:00 horas y el consolidado se actualiza.'},
+{n:8,t:'En la anotación del caso, cerrar con la fecha de fin del evento.',r:'El estado del caso cambia a Cerrado y el tiempo deja de correr.'},
+{n:9,t:'Exportar el CSV del módulo Llamadas y verificar el contenido del archivo descargado.',r:'El archivo contiene la llamada del ejercicio con su código único.'},
+{n:10,t:'Verificar los contadores del Dash Board y cerrar sesión con SALIDA.',r:'Los totales coinciden con lo registrado y el sistema vuelve al Control de Acceso.'}
 ];
 
-/* ── Estado ── */
-var S = { llamadas:[], anotaciones:[], hf:[], vhf:[], seccional:[], horas:[], personas:[], sesion:null, ejercicios:{} };
-function save(){ try{ localStorage.setItem(SK, JSON.stringify(S)); }catch(e){ console.error(e); } }
-function load(){
-  try{
-    var r = localStorage.getItem(SK);
-    if(r){ var p = JSON.parse(r); if(p && typeof p === 'object'){ S = p; } }
-  }catch(e){}
-  if(!S.llamadas) S.llamadas = [];
-  if(!S.anotaciones) S.anotaciones = [];
-  if(!S.hf) S.hf = [];
-  if(!S.vhf) S.vhf = [];
-  if(!S.seccional) S.seccional = [];
-  if(!S.horas) S.horas = [];
-  if(!S.personas) S.personas = [];
-  if(!S.ejercicios) S.ejercicios = {};
-  if(!S.sesion) S.sesion = null;
-}
+function save(){try{localStorage.setItem(SK,JSON.stringify(D));}catch(e){}}
+function load(){try{var r=localStorage.getItem(SK);if(r){var p=JSON.parse(r);if(p&&typeof p==='object'){for(var k in D){if(p[k]!==undefined)D[k]=p[k];}}} }catch(e){}}
+function esc(s){if(s===undefined||s===null)return'';return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function toast(msg,type){var el=document.getElementById('toast');el.className='show'+(type?' '+type:'');el.textContent=msg;setTimeout(function(){el.className='';},3000);}
+function nowLocal(){var d=new Date();var pad=function(n){return n<10?'0'+n:n;};return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());}
+function formatFecha(dt){if(!dt)return'—';var d=new Date(dt);return d.toLocaleDateString('es-CO')+' '+d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});}
+function generarCodigo(clasificacion){var d=new Date();var mes=MESES[d.getMonth()];var anio=d.getFullYear();var consec=1;for(var i=0;i<D.llamadas.length;i++){var cod=D.llamadas[i].codigo;if(cod.indexOf(mes+anio+clasificacion)===0)consec++;}return mes+anio+clasificacion+'-'+String(consec).padStart(5,'0');}
+function calcularHoras(inicio,fin){if(!inicio||!fin)return'0:00';var d1=new Date(inicio),d2=new Date(fin);var diff=Math.max(0,Math.floor((d2-d1)/60000));var h=Math.floor(diff/60),m=diff%60;return h+':'+String(m).padStart(2,'0');}
 
-/* ── Utilidades ── */
-function esc(s){ if(s === undefined || s === null) return ''; return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
-function p2(n){ return String(n).padStart(2,'0'); }
-function toLI(d){ d = new Date(d); return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+p2(d.getHours())+':'+p2(d.getMinutes()); }
-function setNow(id){ var el = document.getElementById(id); if(el) el.value = toLI(new Date()); }
-function fmtDT(v){ if(!v) return '—'; var d = new Date(v); if(isNaN(d)) return '—'; return d.toLocaleString('es-CO',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}); }
-function badge(e){ e=(e||'').toLowerCase(); if(e.indexOf('cerr')>-1) return 'bg-gr'; if(e.indexOf('proceso')>-1) return 'bg-bl'; if(e.indexOf('pend')>-1) return 'bg-ye'; if(e.indexOf('anul')>-1) return 'bg-re'; return 'bg-gy'; }
-function calcHM(s,e){ if(!s||!e) return '—'; var sc = Math.max(0, Math.floor((new Date(e)-new Date(s))/1000)); var h = Math.floor(sc/3600), m = Math.floor((sc%3600)/60); return h+':'+p2(m); }
-function totalSegundos(){ var t = 0; S.horas.forEach(function(h){ if(h.fechaInicio && h.fechaFin){ t += Math.max(0, Math.floor((new Date(h.fechaFin)-new Date(h.fechaInicio))/1000)); } }); return t; }
-function totalHM(){ var t = totalSegundos(); return Math.floor(t/3600)+':'+p2(Math.floor((t%3600)/60)); }
-var _toastTimer = null;
-function toast(msg, type){
-  var el = document.getElementById('toast');
-  if(!el) return;
-  el.className = 'show' + (type ? ' '+type : '');
-  el.textContent = msg;
-  clearTimeout(_toastTimer);
-  _toastTimer = setTimeout(function(){ el.className = ''; }, 2600);
-}
-function nextCod(clasificacion, fechaHora){
-  var f = fechaHora ? new Date(fechaHora) : new Date();
-  if(isNaN(f)) f = new Date();
-  var prefijo = MESES_ABREV[f.getMonth()] + f.getFullYear() + (CODIGOS_CLASIF[clasificacion] || 'GEN') + '-';
-  var maxNum = 0;
-  S.llamadas.forEach(function(l){
-    var c = String(l.codigo||'');
-    if(c.indexOf(prefijo) === 0){ var n = parseInt(c.substring(prefijo.length), 10); if(!isNaN(n) && n > maxNum) maxNum = n; }
-  });
-  return prefijo + String(maxNum+1).padStart(5,'0');
-}
-function listaCods(){ return S.llamadas.map(function(l){ return {c:String(l.codigo||''), cl:l.clasificacion||''}; }).filter(function(x){ return x.c; }).reverse(); }
-
-/* ── Sesión ── */
-function loginSubmit(e){
-  e.preventDefault();
-  var usuario = document.getElementById('lg-nombre').value.trim();
-  var clave = document.getElementById('lg-carnet').value.trim();
-  var nombre = document.getElementById('lg-nombrecompleto').value.trim();
-  var msg = document.getElementById('lg-msg');
-  msg.className = 'login-msg'; msg.textContent = '';
-  if(!usuario){ msg.classList.add('err'); msg.textContent = 'Debe escribir su usuario.'; return; }
-  if(usuario !== clave){ msg.classList.add('err'); msg.textContent = 'En el sistema la contraseña es el mismo Nº de Identificación: repita el número.'; return; }
-  if(!nombre) nombre = 'Estudiante en Práctica';
-  if(S.personas.indexOf(nombre) < 0){ S.personas.push(nombre); }
-  ['Instructor(a) de Práctica','Compañero(a) de Turno'].forEach(function(n){ if(S.personas.indexOf(n) < 0) S.personas.push(n); });
-  S.sesion = { nombre: nombre, id: usuario };
-  save();
-  poblarSelects();
-  marcarEjercicio(0, true);
-  msg.classList.add('ok'); msg.textContent = 'Acceso concedido. Bienvenido(a).';
-  setTimeout(function(){ document.getElementById('mo-login').classList.add('oculto'); aplicarSesion(); renderAll(); }, 500);
-}
-function aplicarSesion(){
-  var bar = document.getElementById('lg-user-bar');
-  var nm = document.getElementById('lg-user-name');
-  if(bar && nm){ nm.textContent = S.sesion ? (S.sesion.nombre + ' · ID ' + S.sesion.id) : ''; bar.style.display = 'flex'; }
-  var tbr = document.querySelector('.tbr strong');
-  if(tbr) tbr.textContent = S.sesion ? (S.sesion.nombre + ' · ID ' + S.sesion.id) : '—';
-}
-function logoutApp(){
-  if(!confirm('¿Cerrar la sesión de práctica?')) return;
-  S.sesion = null;
-  save();
-  var bar = document.getElementById('lg-user-bar'); if(bar) bar.style.display = 'none';
-  var msg = document.getElementById('lg-msg'); if(msg){ msg.textContent = ''; msg.className = 'login-msg'; }
-  document.getElementById('lg-nombre').value = '';
-  document.getElementById('lg-carnet').value = '';
-  document.getElementById('lg-nombrecompleto').value = '';
-  document.getElementById('mo-login').classList.remove('oculto');
-  toast('Sesión cerrada. Buen turno de práctica.', 'ok');
-}
-
-/* ── Navegación ── */
-var META = {
-  dashboard:{t:'Dash Board', m:'Resumen general de la operación de práctica'},
-  guia:{t:'Guía de Práctica', m:'Ejercicio guiado del PON (numeral 10.2)'},
-  llamadas:{t:'Llamadas', m:'Registro de llamadas entrantes (código único automático)'},
-  anotaciones:{t:'Anotaciones', m:'Detalle y seguimiento de casos'},
-  hf:{t:'Reporte HF', m:'Reportes de estaciones de la red nacional HF'},
-  vhf:{t:'Reporte VHF', m:'Reportes de estaciones de la red regional VHF'},
-  seccional:{t:'Reporte Seccional', m:'Novedades de estaciones seccionales'},
-  horas:{t:'Horas Voluntarias', m:'Control de horas de servicio (total HH:mm)'}
-};
-document.querySelectorAll('.ni').forEach(function(b){
-  b.addEventListener('click', function(){
-    var s = b.dataset.sheet;
-    document.querySelectorAll('.ni').forEach(function(x){ x.classList.toggle('act', x === b); });
-    document.querySelectorAll('.sheet').forEach(function(x){ x.classList.toggle('act', x.id === 'sh-'+s); });
-    document.getElementById('pt').textContent = META[s].t;
-    document.getElementById('pm').textContent = META[s].m;
-  });
+document.getElementById('btn-ingresar').addEventListener('click',function(){
+  var user=document.getElementById('login-user').value.trim();
+  var pass=document.getElementById('login-pass').value.trim();
+  var nombre=document.getElementById('login-nombre').value.trim();
+  var err=document.getElementById('login-err');
+  if(!user||!pass||!nombre){err.textContent='Complete todos los campos obligatorios.';err.style.display='block';return;}
+  if(user!==pass){err.textContent='La contraseña debe ser igual al usuario (número de identificación de práctica).';err.style.display='block';return;}
+  D.user=user;D.pass=pass;D.nombre=nombre;save();
+  localStorage.setItem('practica_visitada','1');
+  err.style.display='none';
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('main-system').style.display='block';
+  document.getElementById('chip-user').innerHTML='👤 '+esc(nombre);
+  document.getElementById('sidebar-user').innerHTML=esc(nombre)+'<small>Modo Práctica</small>';
+  document.getElementById('llamada-operador').value=nombre;
+  document.getElementById('anot-registra').value=nombre;
+  document.getElementById('hf-op-local').value=nombre;
+  document.getElementById('vhf-op-local').value=nombre;
+  document.getElementById('sec-voluntario').value=nombre;
+  document.getElementById('sec-anota').value=nombre;
+  document.getElementById('horas-voluntario').value=nombre;
+  actualizarContadores();renderGuia();
+  toast('Bienvenido(a), '+nombre+'. Modo práctica activado.','ok');
 });
 
-/* ── Selecciones ── */
-function opcionesPersonas(){
-  var out = S.personas.slice().sort();
-  return ['<option value="">— Seleccione —</option>']
-    .concat(out.map(function(o){ return '<option value="'+esc(o)+'">'+esc(o)+'</option>'; }))
-    .concat(['<option value="__NUEVO__" style="color:#C8102E;font-weight:700">➕ Agregar nuevo...</option>'])
-    .join('');
-}
-function nuevoIntegrante(sel){
-  var n = prompt('Nombre completo para la práctica:');
-  if(!n || !n.trim()){ sel.value = ''; return; }
-  var nombre = n.trim();
-  if(S.personas.indexOf(nombre) < 0){ S.personas.push(nombre); save(); poblarSelects(); }
-  sel.value = nombre;
-}
-function opcionesCods(){
-  var cs = listaCods();
-  var ph = cs.length ? '— Seleccione un código —' : '— Sin códigos (registre primero una llamada) —';
-  return ['<option value="">'+ph+'</option>'].concat(cs.map(function(x){ return '<option value="'+esc(x.c)+'">'+esc(x.c)+' — '+esc(x.cl)+'</option>'; })).join('');
-}
-function opcionesLista(arr, ph){
-  return ['<option value="">'+(ph||'— Seleccione —')+'</option>'].concat(arr.map(function(o){ return '<option value="'+esc(o)+'">'+esc(o)+'</option>'; })).join('');
-}
-function poblarTipoEvento(){
-  var selCod = document.getElementById('sl-an-cod');
-  var selTev = document.getElementById('sl-an-tev');
-  if(!selCod || !selTev) return;
-  var l = S.llamadas.find(function(x){ return String(x.codigo) === String(selCod.value); });
-  var lista = (l && CFG.tiposPorClasificacion[l.clasificacion]) || [];
-  selTev.innerHTML = opcionesLista(lista, l ? '— Seleccione el tipo de evento —' : '— Seleccione primero un código —');
-}
-function poblarSelects(){
-  document.getElementById('sl-ll-cls').innerHTML = opcionesLista(CFG.cls, '— Seleccione la clasificación —');
-  document.getElementById('sl-ll-lgr').innerHTML = opcionesLista(CFG.lgr, '— Seleccione el lugar —');
-  var personasSel = ['sl-ll-op','sl-an-reg','sl-hf-op','sl-hf-corr','sl-vh-op','sl-vh-corr','sl-sc-reg','sl-hr-vol','sl-sc-vol'];
-  personasSel.forEach(function(id){
-    var s = document.getElementById(id);
-    if(!s) return;
-    var cur = s.value;
-    s.innerHTML = opcionesPersonas();
-    if(cur && S.personas.indexOf(cur) > -1) s.value = cur;
-  });
-  var codsSel = ['sl-an-cod','sl-hf-cod','sl-vh-cod','sl-sc-cod'];
-  codsSel.forEach(function(id){
-    var s = document.getElementById(id);
-    if(!s) return;
-    var cur = s.value;
-    s.innerHTML = opcionesCods();
-    if(cur && listaCods().some(function(x){ return x.c === cur; })) s.value = cur;
-  });
-  document.getElementById('sl-an-med').innerHTML = opcionesLista(CFG.med, '— Seleccione —');
-  document.getElementById('sl-an-mun').innerHTML = opcionesLista(CFG.mun, '— Seleccione el municipio —');
-  document.getElementById('sl-an-loc').innerHTML = opcionesLista(CFG.loc, '— Seleccione —');
-  document.getElementById('sl-an-tid').innerHTML = opcionesLista(CFG.tid, '—');
-  document.getElementById('sl-an-est').innerHTML = opcionesLista(CFG.est, '— Seleccione el estado —');
-  document.getElementById('sl-hf-ind').innerHTML = opcionesLista(CFG.ind, '— Indicativo estación nacional —');
-  document.getElementById('sl-vh-ind').innerHTML = opcionesLista(CFG.indVHF, '— Indicativo estación regional —');
-  document.getElementById('sl-sc-ind').innerHTML = opcionesLista(CFG.indSEC, '— Indicativo asignado —');
-  poblarTipoEvento();
-}
+document.getElementById('btn-salida').addEventListener('click',cerrarSesion);
+document.getElementById('btn-salida-sidebar').addEventListener('click',cerrarSesion);
 
-/* ── Registros ── */
-document.getElementById('fm-ll').addEventListener('submit', function(e){
-  e.preventDefault();
-  var f = e.target;
-  var clasificacion = f.clasificacion.value;
-  var operador = f.operador.value;
-  if(!clasificacion){ toast('Debe seleccionar una Clasificación.', 'err'); return; }
-  if(!operador){ toast('Debe seleccionar un Radio Operador.', 'err'); return; }
-  var fechaHora = f.fechaHora.value ? new Date(f.fechaHora.value).toISOString() : new Date().toISOString();
-  var codigo = nextCod(clasificacion, fechaHora);
-  var item = { id: uid(), fechaHora: fechaHora, clasificacion: clasificacion, codigo: codigo, operador: operador, lugar: f.lugar.value };
-  S.llamadas.push(item);
-  save(); f.reset(); setNow('ll-fh'); poblarSelects(); renderAll();
-  toast('Llamada registrada con código ' + codigo, 'ok');
-});
-document.getElementById('fm-an').addEventListener('submit', function(e){
-  e.preventDefault();
-  var f = e.target;
-  var item = {
-    id: uid(), codigoLlamada: f.codigoLlamada.value, fechaHora: new Date(f.fechaHora.value).toISOString(),
-    tipoEvento: f.tipoEvento.value, registra: f.registra.value, reporta: f.reporta.value,
-    nombreReporta: f.nombreReporta.value, medioNotificacion: f.medioNotificacion.value,
-    telefono: f.telefono.value, direccion: f.direccion.value, municipio: f.municipio.value,
-    localidad: f.localidad.value, tipoId: f.tipoId.value, numIdPaciente: f.numIdPaciente.value,
-    paciente: f.paciente.value, edad: f.edad.value, estadoCaso: f.estadoCaso.value,
-    fechaFin: f.fechaFin.value ? new Date(f.fechaFin.value).toISOString() : '',
-    observaciones: f.observaciones.value
-  };
-  if(!item.codigoLlamada){ toast('Seleccione el Código de Llamada.', 'err'); return; }
-  if(!item.registra){ toast('Seleccione quién registra.', 'err'); return; }
-  if(!item.estadoCaso){ toast('Seleccione el estado del caso.', 'err'); return; }
-  S.anotaciones.push(item);
-  save(); f.reset(); setNow('an-fh'); poblarSelects(); renderAll();
-  toast('Anotación guardada y vinculada al caso.', 'ok');
-});
-document.getElementById('fm-hf').addEventListener('submit', function(e){
-  e.preventDefault();
-  var f = e.target;
-  var item = {
-    id: uid(), fechaHora: new Date(f.fechaHora.value).toISOString(), codigoLlamada: f.codigoLlamada.value,
-    indicativo: f.indicativo.value, operadorCorresponsal: f.operadorCorresponsal.value,
-    operadorLocal: f.operadorLocal.value, observaciones: f.observaciones.value,
-    anotacionesEspeciales: f.anotacionesEspeciales.value
-  };
-  if(!item.indicativo){ toast('Seleccione el indicativo de la estación HF.', 'err'); return; }
-  if(!item.operadorLocal){ toast('Seleccione el operador local.', 'err'); return; }
-  S.hf.push(item); save(); f.reset(); setNow('hf-fh'); renderAll();
-  toast('Reporte HF guardado.', 'ok');
-});
-document.getElementById('fm-vhf').addEventListener('submit', function(e){
-  e.preventDefault();
-  var f = e.target;
-  var item = {
-    id: uid(), fechaHora: new Date(f.fechaHora.value).toISOString(), codigoLlamada: f.codigoLlamada.value,
-    indicativo: f.indicativo.value, operadorCorresponsal: f.operadorCorresponsal.value,
-    operadorLocal: f.operadorLocal.value, observaciones: f.observaciones.value,
-    anotacionesEspeciales: f.anotacionesEspeciales.value
-  };
-  if(!item.indicativo){ toast('Seleccione el indicativo de la estación VHF.', 'err'); return; }
-  if(!item.operadorLocal){ toast('Seleccione el operador local.', 'err'); return; }
-  S.vhf.push(item); save(); f.reset(); setNow('vh-fh'); renderAll();
-  toast('Reporte VHF guardado.', 'ok');
-});
-document.getElementById('fm-sec').addEventListener('submit', function(e){
-  e.preventDefault();
-  var f = e.target;
-  var item = {
-    id: uid(), fechaHora: new Date(f.fechaHora.value).toISOString(), codigoLlamada: f.codigoLlamada.value,
-    indicativoAsignado: f.indicativoAsignado.value, voluntario: f.voluntario.value,
-    observaciones: f.observaciones.value, anotacionesEspeciales: f.anotacionesEspeciales.value,
-    operadorAnotacion: f.operadorAnotacion.value
-  };
-  if(!item.indicativoAsignado){ toast('Seleccione el indicativo asignado.', 'err'); return; }
-  if(!item.voluntario){ toast('Seleccione el voluntario(a) o funcionario(a).', 'err'); return; }
-  if(!item.operadorAnotacion){ toast('Seleccione el funcionario(a) que anota.', 'err'); return; }
-  S.seccional.push(item); save(); f.reset(); setNow('sc-fh'); renderAll();
-  toast('Reporte Seccional guardado.', 'ok');
-});
-document.getElementById('fm-hrs').addEventListener('submit', function(e){
-  e.preventDefault();
-  var f = e.target;
-  var item = {
-    id: uid(), fechaInicio: new Date(f.fechaInicio.value).toISOString(), voluntario: f.voluntario.value,
-    fechaFin: new Date(f.fechaFin.value).toISOString()
-  };
-  if(!item.voluntario){ toast('Seleccione el voluntario(a).', 'err'); return; }
-  if(new Date(item.fechaFin) < new Date(item.fechaInicio)){ toast('La fecha final debe ser posterior a la inicial.', 'err'); return; }
-  item.totalHM = calcHM(item.fechaInicio, item.fechaFin);
-  S.horas.push(item); save(); f.reset(); setNow('hr-fi'); renderAll();
-  toast('Horas registradas: ' + item.totalHM, 'ok');
-});
-
-document.querySelectorAll('select').forEach(function(sel){
-  sel.addEventListener('change', function(){
-    if(sel.value === '__NUEVO__'){ nuevoIntegrante(sel); }
-  });
-});
-
-/* ── Eliminar y cerrar caso ── */
-function eliminar(modulo, id){
-  if(!confirm('¿Eliminar este registro de práctica?')) return;
-  S[modulo] = S[modulo].filter(function(x){ return x.id !== id; });
-  save(); renderAll();
-  toast('Registro eliminado de la práctica.', 'ok');
-}
-function cerrarCaso(id){
-  var a = S.anotaciones.find(function(x){ return x.id === id; });
-  if(!a) return;
-  var nuevo = prompt('Nuevo estado del caso (Pendiente / En Proceso / Cerrado / Anulado):', a.estadoCaso || 'Cerrado');
-  if(nuevo === null) return;
-  var est = nuevo.trim();
-  if(CFG.est.indexOf(est) < 0){ toast('Estado no válido. Use: Pendiente, En Proceso, Cerrado o Anulado.', 'err'); return; }
-  a.estadoCaso = est;
-  if(est === 'Cerrado' && !a.fechaFin){ a.fechaFin = new Date().toISOString(); }
-  save(); renderAll();
-  toast('Estado del caso actualizado a ' + est + (a.fechaFin ? ' · tiempo: ' + calcHM(a.fechaHora, a.fechaFin) : ''), 'ok');
-}
-
-/* ── CSV ── */
-function expCSV(modulo){
-  var defs = {
-    llamadas:{ arr:S.llamadas, cols:['codigo','fechaHora','clasificacion','operador','lugar'], head:['Codigo','FechaHora','Clasificacion','Operador','Lugar'] },
-    anotaciones:{ arr:S.anotaciones, cols:['codigoLlamada','fechaHora','tipoEvento','registra','reporta','nombreReporta','medioNotificacion','telefono','direccion','municipio','localidad','paciente','estadoCaso','fechaFin'], head:['CodigoLlamada','FechaHora','TipoEvento','Registra','Reporta','NombreReporta','MedioNotificacion','Telefono','Direccion','Municipio','Localidad','Paciente','EstadoCaso','FechaFin'] },
-    hf:{ arr:S.hf, cols:['fechaHora','codigoLlamada','indicativo','operadorCorresponsal','operadorLocal','observaciones','anotacionesEspeciales'], head:['FechaHora','CodigoLlamada','Indicativo','OperadorCorresponsal','OperadorLocal','Observaciones','AnotacionesEspeciales'] },
-    vhf:{ arr:S.vhf, cols:['fechaHora','codigoLlamada','indicativo','operadorCorresponsal','operadorLocal','observaciones','anotacionesEspeciales'], head:['FechaHora','CodigoLlamada','Indicativo','OperadorCorresponsal','OperadorLocal','Observaciones','AnotacionesEspeciales'] },
-    seccional:{ arr:S.seccional, cols:['fechaHora','codigoLlamada','indicativoAsignado','voluntario','observaciones','operadorAnotacion'], head:['FechaHora','CodigoLlamada','IndicativoAsignado','Voluntario','Observaciones','OperadorAnotacion'] },
-    horas:{ arr:S.horas, cols:['fechaInicio','voluntario','fechaFin','totalHM'], head:['FechaInicio','Voluntario','FechaFin','TotalHM'] }
-  };
-  var d = defs[modulo];
-  if(!d) return;
-  if(d.arr.length === 0){ toast('No hay registros de ' + modulo + ' para exportar.', 'err'); return; }
-  var filas = [d.head.join(';')];
-  d.arr.forEach(function(it){
-    filas.push(d.cols.map(function(c){
-      var v = it[c] === undefined || it[c] === null ? '' : String(it[c]);
-      return '"' + v.replace(/"/g, '""').replace(/;/g, ',') + '"';
-    }).join(';'));
-  });
-  var blob = new Blob(['\uFEFF' + filas.join('\r\n')], { type:'text/csv;charset=utf-8' });
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'practica_' + modulo + '_' + toLI(new Date()).replace(/[:T-]/g,'') + '.csv';
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  toast('CSV de ' + modulo + ' exportado (' + d.arr.length + ' registros).', 'ok');
-}
-
-/* ── Guía de práctica ── */
-function marcarEjercicio(i, marca){
-  if(marca === undefined) marca = !S.ejercicios[i];
-  S.ejercicios[i] = marca ? true : false;
-  if(!marca) delete S.ejercicios[i];
-  save(); renderGuia();
-}
-function renderGuia(){
-  var cont = document.getElementById('guia-lista');
-  if(cont){
-    cont.innerHTML = EJERCICIOS.map(function(txt, i){
-      var hecho = !!S.ejercicios[i];
-      return '<label class="guia-item' + (hecho ? ' hecho' : '') + '"><input type="checkbox" ' +
-        (hecho ? 'checked' : '') + ' onchange="marcarEjercicio(' + i + ')"><span>' + (i+1) + '. ' + esc(txt) + '</span></label>';
-    }).join('');
+function cerrarSesion(){
+  if(confirm('¿Cerrar sesión? Los datos de práctica se conservan en este navegador.')){
+    document.getElementById('main-system').style.display='none';
+    document.getElementById('login-screen').style.display='block';
+    document.getElementById('login-user').value='';
+    document.getElementById('login-pass').value='';
+    document.getElementById('login-nombre').value='';
+    document.getElementById('chip-user').innerHTML='👤 —';
+    toast('Sesión cerrada.','ok');
   }
-  var n = EJERCICIOS.filter(function(x, i){ return S.ejercicios[i]; }).length;
-  document.getElementById('bd-guia').textContent = n + '/' + EJERCICIOS.length;
-  var fill = document.getElementById('prog-fill');
-  if(fill) fill.style.width = Math.round(100 * n / EJERCICIOS.length) + '%';
-  if(n === EJERCICIOS.length){ document.getElementById('bd-guia').style.background = '#10B981'; document.getElementById('bd-guia').style.color = '#fff'; }
-}
-function reiniciarPractica(){
-  if(!confirm('¿Reiniciar la práctica? Se borrarán TODOS los registros de práctica de este navegador, el progreso de la guía y la sesión actual.')) return;
-  try{ localStorage.removeItem(SK); }catch(e){}
-  S = { llamadas:[], anotaciones:[], hf:[], vhf:[], seccional:[], horas:[], personas:[], sesion:null, ejercicios:{} };
-  poblarSelects(); renderAll();
-  var bar = document.getElementById('lg-user-bar'); if(bar) bar.style.display = 'none';
-  document.getElementById('mo-login').classList.remove('oculto');
-  toast('Práctica reiniciada. Ingrese nuevamente para empezar.', 'ok');
 }
 
-/* ── Render ── */
-function renderAll(){
-  document.getElementById('bd-llamadas').textContent = S.llamadas.length;
-  document.getElementById('bd-anot').textContent = S.anotaciones.length;
-  document.getElementById('bd-hf').textContent = S.hf.length;
-  document.getElementById('bd-vhf').textContent = S.vhf.length;
-  document.getElementById('bd-sec').textContent = S.seccional.length;
-  document.getElementById('bd-hrs').textContent = S.horas.length;
+document.querySelectorAll('.nav-item').forEach(function(item){
+  item.addEventListener('click',function(){
+    document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('act');});
+    item.classList.add('act');
+    var sheet=item.getAttribute('data-sheet');
+    document.querySelectorAll('.sheet').forEach(function(s){s.classList.remove('act');});
+    document.getElementById('sheet-'+sheet).classList.add('act');
+  });
+});
 
-  document.getElementById('d-ll').textContent = S.llamadas.length;
-  document.getElementById('d-an').textContent = S.anotaciones.length;
-  document.getElementById('d-hf').textContent = S.hf.length;
-  document.getElementById('d-vh').textContent = S.vhf.length;
-  document.getElementById('d-sc').textContent = S.seccional.length;
-  document.getElementById('d-hr').textContent = totalHM();
+document.getElementById('btn-llamada-ahora').addEventListener('click',function(){document.getElementById('llamada-fecha').value=nowLocal();});
+document.getElementById('btn-anot-ahora').addEventListener('click',function(){document.getElementById('anot-fecha').value=nowLocal();});
+document.getElementById('btn-hf-ahora').addEventListener('click',function(){document.getElementById('hf-fecha').value=nowLocal();});
+document.getElementById('btn-vhf-ahora').addEventListener('click',function(){document.getElementById('vhf-fecha').value=nowLocal();});
+document.getElementById('btn-sec-ahora').addEventListener('click',function(){document.getElementById('sec-fecha').value=nowLocal();});
+document.getElementById('btn-horas-inicio-ahora').addEventListener('click',function(){document.getElementById('horas-inicio').value=nowLocal();});
+document.getElementById('btn-horas-fin-ahora').addEventListener('click',function(){document.getElementById('horas-fin').value=nowLocal();});
 
-  var ult = S.llamadas.slice(-8).reverse();
-  document.querySelector('#tb-dash tbody').innerHTML = ult.map(function(l){
-    return '<tr><td><b>' + esc(l.codigo) + '</b></td><td>' + fmtDT(l.fechaHora) + '</td><td>' + esc(l.clasificacion) + '</td><td>' + esc(l.operador) + '</td><td>' + esc(l.lugar) + '</td></tr>';
-  }).join('');
-  document.getElementById('ep-dash').style.display = ult.length ? 'none' : 'block';
+document.getElementById('btn-llamada-registrar').addEventListener('click',function(){
+  var fecha=document.getElementById('llamada-fecha').value;
+  var clasif=document.getElementById('llamada-clasificacion').value;
+  var operador=document.getElementById('llamada-operador').value;
+  var lugar=document.getElementById('llamada-lugar').value;
+  if(!fecha||!clasif){toast('Complete Fecha/Hora y Clasificación.','err');return;}
+  var codigo=generarCodigo(clasif);
+  D.llamadas.push({codigo:codigo,fecha:fecha,clasificacion:clasif,operador:operador,lugar:lugar});
+  save();actualizarContadores();renderLlamadas();actualizarSelectsCodigo();
+  document.getElementById('btn-llamada-limpiar').click();
+  toast('✔ Llamada registrada: '+codigo,'ok');
+  D.ejercicios[2]=true;save();renderGuia();
+});
+document.getElementById('btn-llamada-limpiar').addEventListener('click',function(){document.getElementById('llamada-fecha').value='';document.getElementById('llamada-clasificacion').value='';document.getElementById('llamada-lugar').value='CITEL-Cartagena';});
 
-  document.querySelector('#tb-ll tbody').innerHTML = S.llamadas.slice().reverse().map(function(l){
-    return '<tr><td><b>' + esc(l.codigo) + '</b></td><td>' + fmtDT(l.fechaHora) + '</td><td>' + esc(l.clasificacion) + '</td><td>' + esc(l.operador) + '</td><td>' + esc(l.lugar) + '</td><td style="text-align:right"><button class="ib" onclick="eliminar(\'llamadas\',\'' + l.id + '\')">✕</button></td></tr>';
-  }).join('') || '<tr><td colspan="6" style="text-align:center;color:#9CA3AF;padding:20px">Sin llamadas registradas aún.</td></tr>';
+function renderLlamadas(){
+  var tbody=document.getElementById('tabla-llamadas');
+  if(D.llamadas.length===0){tbody.innerHTML='<tr><td colspan="6" class="empty"><div class="ei">📞</div>Aún no hay llamadas registradas.</td></tr>';return;}
+  var h='';
+  D.llamadas.forEach(function(ll,i){h+='<tr><td><b>'+esc(ll.codigo)+'</b></td><td>'+formatFecha(ll.fecha)+'</td><td>'+esc(ll.clasificacion)+'</td><td>'+esc(ll.operador)+'</td><td>'+esc(ll.lugar)+'</td><td><button type="button" class="btn btn-s" style="font-size:11px;padding:4px 8px" onclick="eliminarLlamada('+i+')">🗑</button></td></tr>';});
+  tbody.innerHTML=h;
+}
+window.eliminarLlamada=function(i){if(confirm('¿Eliminar esta llamada?')){D.llamadas.splice(i,1);save();actualizarContadores();renderLlamadas();actualizarSelectsCodigo();toast('Llamada eliminada.','ok');}};
 
-  document.querySelector('#tb-an tbody').innerHTML = S.anotaciones.slice().reverse().map(function(a){
-    return '<tr><td><b>' + esc(a.codigoLlamada) + '</b></td><td>' + fmtDT(a.fechaHora) + '</td><td>' + esc(a.tipoEvento) + '</td><td>' + esc(a.paciente) + '</td><td>' + esc(a.municipio) + '</td><td>' + esc(a.localidad) + '</td><td><span class="bg ' + badge(a.estadoCaso) + '">' + esc(a.estadoCaso) + '</span></td><td style="text-align:right;white-space:nowrap"><button class="ib" title="Cambiar estado / cerrar caso" onclick="cerrarCaso(\'' + a.id + '\')">✎</button> <button class="ib" onclick="eliminar(\'anotaciones\',\'' + a.id + '\')">✕</button></td></tr>';
-  }).join('') || '<tr><td colspan="8" style="text-align:center;color:#9CA3AF;padding:20px">Sin anotaciones registradas aún.</td></tr>';
+document.getElementById('llamada-clasificacion').addEventListener('change',function(){
+  var clasif=this.value;var sel=document.getElementById('anot-tipo');
+  sel.innerHTML='<option value="">Seleccione...</option>';
+  if(TIPOS_EVENTO[clasif]){TIPOS_EVENTO[clasif].forEach(function(t){sel.innerHTML+='<option value="'+esc(t)+'">'+esc(t)+'</option>';});}
+});
 
-  document.querySelector('#tb-hf tbody').innerHTML = S.hf.slice().reverse().map(function(h){
-    return '<tr><td>' + fmtDT(h.fechaHora) + '</td><td>' + esc(h.codigoLlamada) + '</td><td><b>' + esc(h.indicativo) + '</b></td><td>' + esc(h.operadorCorresponsal) + '</td><td>' + esc(h.operadorLocal) + '</td><td>' + esc(h.observaciones) + '</td><td style="text-align:right"><button class="ib" onclick="eliminar(\'hf\',\'' + h.id + '\')">✕</button></td></tr>';
-  }).join('') || '<tr><td colspan="7" style="text-align:center;color:#9CA3AF;padding:20px">Sin reportes HF aún.</td></tr>';
+document.getElementById('btn-anot-guardar').addEventListener('click',function(){
+  var codigo=document.getElementById('anot-codigo').value;
+  var fecha=document.getElementById('anot-fecha').value;
+  var tipo=document.getElementById('anot-tipo').value;
+  var estado=document.getElementById('anot-estado').value;
+  if(!codigo||!fecha||!tipo){toast('Complete Código, Fecha/Hora y Tipo de Evento.','err');return;}
+  D.anotaciones.push({codigo:codigo,fecha:fecha,tipo:tipo,entidad:document.getElementById('anot-entidad').value,nombreReporta:document.getElementById('anot-nombre-reporta').value,medio:document.getElementById('anot-medio').value,telefono:document.getElementById('anot-telefono').value,direccion:document.getElementById('anot-direccion').value,municipio:document.getElementById('anot-municipio').value,localidad:document.getElementById('anot-localidad').value,pacTipoId:document.getElementById('anot-pac-tipo-id').value,pacId:document.getElementById('anot-pac-id').value,pacNombre:document.getElementById('anot-pac-nombre').value,pacEdad:document.getElementById('anot-pac-edad').value,estado:estado,fechaFin:document.getElementById('anot-fecha-fin').value,observaciones:document.getElementById('anot-observaciones').value});
+  save();actualizarContadores();renderAnotaciones();
+  document.getElementById('btn-anot-limpiar').click();
+  toast('✔ Anotación guardada.','ok');
+  D.ejercicios[3]=true;if(estado==='Cerrado')D.ejercicios[8]=true;save();renderGuia();
+});
+document.getElementById('btn-anot-limpiar').addEventListener('click',function(){document.getElementById('anot-codigo').value='';document.getElementById('anot-fecha').value='';document.getElementById('anot-tipo').value='';document.getElementById('anot-entidad').value='';document.getElementById('anot-nombre-reporta').value='';document.getElementById('anot-medio').value='Teléfono';document.getElementById('anot-telefono').value='';document.getElementById('anot-direccion').value='';document.getElementById('anot-municipio').value='';document.getElementById('anot-localidad').value='';document.getElementById('anot-pac-tipo-id').value='';document.getElementById('anot-pac-id').value='';document.getElementById('anot-pac-nombre').value='';document.getElementById('anot-pac-edad').value='';document.getElementById('anot-estado').value='Pendiente';document.getElementById('anot-fecha-fin').value='';document.getElementById('anot-observaciones').value='';});
 
-  document.querySelector('#tb-vh tbody').innerHTML = S.vhf.slice().reverse().map(function(h){
-    return '<tr><td>' + fmtDT(h.fechaHora) + '</td><td>' + esc(h.codigoLlamada) + '</td><td><b>' + esc(h.indicativo) + '</b></td><td>' + esc(h.operadorCorresponsal) + '</td><td>' + esc(h.operadorLocal) + '</td><td>' + esc(h.observaciones) + '</td><td style="text-align:right"><button class="ib" onclick="eliminar(\'vhf\',\'' + h.id + '\')">✕</button></td></tr>';
-  }).join('') || '<tr><td colspan="7" style="text-align:center;color:#9CA3AF;padding:20px">Sin reportes VHF aún.</td></tr>';
+function renderAnotaciones(){
+  var tbody=document.getElementById('tabla-anotaciones');
+  if(D.anotaciones.length===0){tbody.innerHTML='<tr><td colspan="8" class="empty"><div class="ei">📝</div>Aún no hay anotaciones registradas.</td></tr>';return;}
+  var h='';
+  D.anotaciones.forEach(function(a,i){
+    var badge='';
+    if(a.estado==='Pendiente')badge='<span class="badge badge-pending">Pendiente</span>';
+    else if(a.estado==='En Proceso')badge='<span class="badge badge-process">En Proceso</span>';
+    else if(a.estado==='Cerrado')badge='<span class="badge badge-closed">Cerrado</span>';
+    else badge='<span class="badge badge-cancel">Anulado</span>';
+    h+='<tr><td><b>'+esc(a.codigo)+'</b></td><td>'+formatFecha(a.fecha)+'</td><td>'+esc(a.tipo)+'</td><td>'+esc(a.pacNombre||'—')+'</td><td>'+esc(a.municipio||'—')+'</td><td>'+esc(a.localidad||'—')+'</td><td>'+badge+'</td><td><button type="button" class="btn btn-s" style="font-size:11px;padding:4px 8px" onclick="eliminarAnotacion('+i+')">🗑</button></td></tr>';
+  });
+  tbody.innerHTML=h;
+}
+window.eliminarAnotacion=function(i){if(confirm('¿Eliminar esta anotación?')){D.anotaciones.splice(i,1);save();actualizarContadores();renderAnotaciones();toast('Anotación eliminada.','ok');}};
 
-  document.querySelector('#tb-sc tbody').innerHTML = S.seccional.slice().reverse().map(function(s){
-    return '<tr><td>' + fmtDT(s.fechaHora) + '</td><td>' + esc(s.codigoLlamada) + '</td><td><b>' + esc(s.indicativoAsignado) + '</b></td><td>' + esc(s.voluntario) + '</td><td>' + esc(s.observaciones) + '</td><td>' + esc(s.operadorAnotacion) + '</td><td style="text-align:right"><button class="ib" onclick="eliminar(\'seccional\',\'' + s.id + '\')">✕</button></td></tr>';
-  }).join('') || '<tr><td colspan="7" style="text-align:center;color:#9CA3AF;padding:20px">Sin reportes seccionales aún.</td></tr>';
+document.getElementById('btn-hf-guardar').addEventListener('click',function(){
+  var fecha=document.getElementById('hf-fecha').value;
+  var indicativo=document.getElementById('hf-indicativo').value;
+  var opLocal=document.getElementById('hf-op-local').value;
+  if(!fecha||!indicativo||!opLocal){toast('Complete Fecha/Hora, Indicativo y Operador Local.','err');return;}
+  D.hf.push({fecha:fecha,codigo:document.getElementById('hf-codigo').value,indicativo:indicativo,opCorresponsal:document.getElementById('hf-op-corresponsal').value,opLocal:opLocal,observaciones:document.getElementById('hf-observaciones').value,anotaciones:document.getElementById('hf-anotaciones').value});
+  save();actualizarContadores();renderHF();
+  document.getElementById('btn-hf-limpiar').click();
+  toast('✔ Reporte HF guardado.','ok');
+  D.ejercicios[4]=true;save();renderGuia();
+});
+document.getElementById('btn-hf-limpiar').addEventListener('click',function(){document.getElementById('hf-fecha').value='';document.getElementById('hf-codigo').value='';document.getElementById('hf-indicativo').value='';document.getElementById('hf-op-corresponsal').value='';document.getElementById('hf-observaciones').value='';document.getElementById('hf-anotaciones').value='';});
 
-  document.querySelector('#tb-hr tbody').innerHTML = S.horas.slice().reverse().map(function(h){
-    return '<tr><td>' + fmtDT(h.fechaInicio) + '</td><td>' + esc(h.voluntario) + '</td><td>' + fmtDT(h.fechaFin) + '</td><td><b>' + esc(h.totalHM) + '</b></td><td style="text-align:right"><button class="ib" onclick="eliminar(\'horas\',\'' + h.id + '\')">✕</button></td></tr>';
-  }).join('') || '<tr><td colspan="5" style="text-align:center;color:#9CA3AF;padding:20px">Sin horas registradas aún.</td></tr>';
-  document.getElementById('tot-hm').textContent = totalHM();
+function renderHF(){
+  var tbody=document.getElementById('tabla-hf');
+  if(D.hf.length===0){tbody.innerHTML='<tr><td colspan="7" class="empty"><div class="ei">📻</div>Aún no hay reportes HF registrados.</td></tr>';return;}
+  var h='';
+  D.hf.forEach(function(r,i){h+='<tr><td>'+formatFecha(r.fecha)+'</td><td>'+esc(r.codigo||'—')+'</td><td><b>'+esc(r.indicativo)+'</b></td><td>'+esc(r.opCorresponsal||'—')+'</td><td>'+esc(r.opLocal)+'</td><td>'+esc(r.observaciones||'—')+'</td><td><button type="button" class="btn btn-s" style="font-size:11px;padding:4px 8px" onclick="eliminarHF('+i+')">🗑</button></td></tr>';});
+  tbody.innerHTML=h;
+}
+window.eliminarHF=function(i){if(confirm('¿Eliminar este reporte HF?')){D.hf.splice(i,1);save();actualizarContadores();renderHF();toast('Reporte HF eliminado.','ok');}};
 
-  renderGuia();
+document.getElementById('btn-vhf-guardar').addEventListener('click',function(){
+  var fecha=document.getElementById('vhf-fecha').value;
+  var indicativo=document.getElementById('vhf-indicativo').value;
+  var opLocal=document.getElementById('vhf-op-local').value;
+  if(!fecha||!indicativo||!opLocal){toast('Complete Fecha/Hora, Indicativo y Operador Local.','err');return;}
+  D.vhf.push({fecha:fecha,codigo:document.getElementById('vhf-codigo').value,indicativo:indicativo,opCorresponsal:document.getElementById('vhf-op-corresponsal').value,opLocal:opLocal,observaciones:document.getElementById('vhf-observaciones').value,anotaciones:document.getElementById('vhf-anotaciones').value});
+  save();actualizarContadores();renderVHF();
+  document.getElementById('btn-vhf-limpiar').click();
+  toast('✔ Reporte VHF guardado.','ok');
+  D.ejercicios[5]=true;save();renderGuia();
+});
+document.getElementById('btn-vhf-limpiar').addEventListener('click',function(){document.getElementById('vhf-fecha').value='';document.getElementById('vhf-codigo').value='';document.getElementById('vhf-indicativo').value='';document.getElementById('vhf-op-corresponsal').value='';document.getElementById('vhf-observaciones').value='';document.getElementById('vhf-anotaciones').value='';});
+
+function renderVHF(){
+  var tbody=document.getElementById('tabla-vhf');
+  if(D.vhf.length===0){tbody.innerHTML='<tr><td colspan="7" class="empty"><div class="ei">📡</div>Aún no hay reportes VHF registrados.</td></tr>';return;}
+  var h='';
+  D.vhf.forEach(function(r,i){h+='<tr><td>'+formatFecha(r.fecha)+'</td><td>'+esc(r.codigo||'—')+'</td><td><b>'+esc(r.indicativo)+'</b></td><td>'+esc(r.opCorresponsal||'—')+'</td><td>'+esc(r.opLocal)+'</td><td>'+esc(r.observaciones||'—')+'</td><td><button type="button" class="btn btn-s" style="font-size:11px;padding:4px 8px" onclick="eliminarVHF('+i+')">🗑</button></td></tr>';});
+  tbody.innerHTML=h;
+}
+window.eliminarVHF=function(i){if(confirm('¿Eliminar este reporte VHF?')){D.vhf.splice(i,1);save();actualizarContadores();renderVHF();toast('Reporte VHF eliminado.','ok');}};
+
+document.getElementById('btn-sec-guardar').addEventListener('click',function(){
+  var fecha=document.getElementById('sec-fecha').value;
+  var indicativo=document.getElementById('sec-indicativo').value;
+  var voluntario=document.getElementById('sec-voluntario').value;
+  var anota=document.getElementById('sec-anota').value;
+  if(!fecha||!indicativo||!voluntario||!anota){toast('Complete Fecha/Hora, Indicativo, Voluntario y Funcionario que Anota.','err');return;}
+  D.seccional.push({fecha:fecha,codigo:document.getElementById('sec-codigo').value,indicativo:indicativo,voluntario:voluntario,observaciones:document.getElementById('sec-observaciones').value,anotaciones:document.getElementById('sec-anotaciones').value,anota:anota});
+  save();actualizarContadores();renderSeccional();
+  document.getElementById('btn-sec-limpiar').click();
+  toast('✔ Reporte Seccional guardado.','ok');
+  D.ejercicios[6]=true;save();renderGuia();
+});
+document.getElementById('btn-sec-limpiar').addEventListener('click',function(){document.getElementById('sec-fecha').value='';document.getElementById('sec-codigo').value='';document.getElementById('sec-indicativo').value='';document.getElementById('sec-observaciones').value='';document.getElementById('sec-anotaciones').value='';});
+
+function renderSeccional(){
+  var tbody=document.getElementById('tabla-seccional');
+  if(D.seccional.length===0){tbody.innerHTML='<tr><td colspan="7" class="empty"><div class="ei">🏢</div>Aún no hay reportes seccionales registrados.</td></tr>';return;}
+  var h='';
+  D.seccional.forEach(function(r,i){h+='<tr><td>'+formatFecha(r.fecha)+'</td><td>'+esc(r.codigo||'—')+'</td><td><b>'+esc(r.indicativo)+'</b></td><td>'+esc(r.voluntario)+'</td><td>'+esc(r.observaciones||'—')+'</td><td>'+esc(r.anota)+'</td><td><button type="button" class="btn btn-s" style="font-size:11px;padding:4px 8px" onclick="eliminarSeccional('+i+')">🗑</button></td></tr>';});
+  tbody.innerHTML=h;
+}
+window.eliminarSeccional=function(i){if(confirm('¿Eliminar este reporte seccional?')){D.seccional.splice(i,1);save();actualizarContadores();renderSeccional();toast('Reporte seccional eliminado.','ok');}};
+
+document.getElementById('btn-horas-guardar').addEventListener('click',function(){
+  var inicio=document.getElementById('horas-inicio').value;
+  var fin=document.getElementById('horas-fin').value;
+  var voluntario=document.getElementById('horas-voluntario').value;
+  if(!inicio||!fin||!voluntario){toast('Complete Fecha/Hora de Inicio, Fecha/Hora de Fin y Voluntario.','err');return;}
+  var total=calcularHoras(inicio,fin);
+  D.horas.push({inicio:inicio,fin:fin,voluntario:voluntario,total:total});
+  save();actualizarContadores();renderHoras();
+  document.getElementById('btn-horas-limpiar').click();
+  toast('✔ Registro de horas guardado: '+total,'ok');
+  D.ejercicios[7]=true;save();renderGuia();
+});
+document.getElementById('btn-horas-limpiar').addEventListener('click',function(){document.getElementById('horas-inicio').value='';document.getElementById('horas-fin').value='';});
+
+function renderHoras(){
+  var tbody=document.getElementById('tabla-horas');
+  if(D.horas.length===0){tbody.innerHTML='<tr><td colspan="5" class="empty"><div class="ei">⏱️</div>Aún no hay horas registradas.</td></tr>';document.getElementById('total-horas').textContent='0:00';return;}
+  var h='';var totalMin=0;
+  D.horas.forEach(function(r,i){h+='<tr><td>'+formatFecha(r.inicio)+'</td><td>'+esc(r.voluntario)+'</td><td>'+formatFecha(r.fin)+'</td><td><b>'+esc(r.total)+'</b></td><td><button type="button" class="btn btn-s" style="font-size:11px;padding:4px 8px" onclick="eliminarHoras('+i+')">🗑</button></td></tr>';var parts=r.total.split(':');totalMin+=parseInt(parts[0])*60+parseInt(parts[1]);});
+  tbody.innerHTML=h;
+  var hTotal=Math.floor(totalMin/60),mTotal=totalMin%60;
+  document.getElementById('total-horas').textContent=hTotal+':'+String(mTotal).padStart(2,'0');
+}
+window.eliminarHoras=function(i){if(confirm('¿Eliminar este registro de horas?')){D.horas.splice(i,1);save();actualizarContadores();renderHoras();toast('Registro de horas eliminado.','ok');}};
+
+function renderGuia(){
+  var cont=document.getElementById('guia-items');var completados=0;var h='';
+  GUIA_EJERCICIOS.forEach(function(ej){
+    var done=!!D.ejercicios[ej.n];if(done)completados++;
+    h+='<div class="guide-item'+(done?' done':'')+'"><div class="gi-num">'+ej.n+'</div><div class="gi-text"><b>'+esc(ej.t)+'</b><br><small style="color:var(--m)">Resultado esperado: '+esc(ej.r)+'</small></div><input type="checkbox"'+(done?' checked':'')+' data-ej="'+ej.n+'"></div>';
+  });
+  cont.innerHTML=h;
+  document.getElementById('nav-guia-count').textContent=completados+'/10';
+  document.getElementById('guia-progress').style.width=(completados*10)+'%';
+  document.getElementById('guia-progress-text').textContent=completados+' de 10 ejercicios completados';
+  cont.querySelectorAll('input[type=checkbox]').forEach(function(cb){cb.addEventListener('change',function(){var ej=parseInt(this.getAttribute('data-ej'));if(this.checked)D.ejercicios[ej]=true;else delete D.ejercicios[ej];save();renderGuia();});});
+}
+document.getElementById('btn-reiniciar').addEventListener('click',function(){if(confirm('¿Reiniciar la práctica? Se borrarán todos los datos de práctica de este navegador.')){localStorage.removeItem(SK);D={user:'',pass:'',nombre:'',llamadas:[],anotaciones:[],hf:[],vhf:[],seccional:[],horas:[],ejercicios:{}};location.reload();}});
+
+function actualizarContadores(){
+  document.getElementById('dash-llamadas').textContent=D.llamadas.length;
+  document.getElementById('dash-anotaciones').textContent=D.anotaciones.length;
+  document.getElementById('dash-hf').textContent=D.hf.length;
+  document.getElementById('dash-vhf').textContent=D.vhf.length;
+  document.getElementById('dash-seccional').textContent=D.seccional.length;
+  var totalMin=0;D.horas.forEach(function(r){var p=r.total.split(':');totalMin+=parseInt(p[0])*60+parseInt(p[1]);});
+  document.getElementById('dash-horas').textContent=Math.floor(totalMin/60)+':'+String(totalMin%60).padStart(2,'0');
+  document.getElementById('nav-llamadas-count').textContent=D.llamadas.length;
+  document.getElementById('nav-anotaciones-count').textContent=D.anotaciones.length;
+  document.getElementById('nav-hf-count').textContent=D.hf.length;
+  document.getElementById('nav-vhf-count').textContent=D.vhf.length;
+  document.getElementById('nav-seccional-count').textContent=D.seccional.length;
+  document.getElementById('nav-horas-count').textContent=D.horas.length;
+  renderDashUltimas();
+}
+function renderDashUltimas(){
+  var tbody=document.getElementById('dash-ultimas-llamadas');
+  if(D.llamadas.length===0){tbody.innerHTML='<tr><td colspan="5" class="empty"><div class="ei">📞</div>Aún no hay llamadas registradas. Abra la hoja «Llamadas» y registre la primera, o vaya a la «Guía de Práctica».</td></tr>';return;}
+  var h='';var ultimas=D.llamadas.slice(-5).reverse();
+  ultimas.forEach(function(ll){h+='<tr><td><b>'+esc(ll.codigo)+'</b></td><td>'+formatFecha(ll.fecha)+'</td><td>'+esc(ll.clasificacion)+'</td><td>'+esc(ll.operador)+'</td><td>'+esc(ll.lugar)+'</td></tr>';});
+  tbody.innerHTML=h;
+}
+function actualizarSelectsCodigo(){
+  var selects=['anot-codigo','hf-codigo','vhf-codigo','sec-codigo'];
+  selects.forEach(function(id){var sel=document.getElementById(id);var val=sel.value;sel.innerHTML='<option value="">'+(id==='anot-codigo'?'Seleccione un código...':'Ninguno')+'</option>';D.llamadas.forEach(function(ll){sel.innerHTML+='<option value="'+esc(ll.codigo)+'">'+esc(ll.codigo)+' ('+esc(ll.clasificacion)+')</option>';});try{sel.value=val;}catch(e){}});
 }
 
-/* ── Reloj ── */
-function tick(){
-  var n = new Date();
-  document.getElementById('td').textContent = n.toLocaleDateString('es-CO', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
-  document.getElementById('tt').textContent = n.toLocaleTimeString('es-CO', {hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false});
+function exportCSV(datos,nombre){
+  if(datos.length===0){toast('No hay datos para exportar.','err');return;}
+  var keys=Object.keys(datos[0]);var csv=keys.join(',')+'\n';
+  datos.forEach(function(row){csv+=keys.map(function(k){return'"'+String(row[k]||'').replace(/"/g,'""')+'"';}).join(',')+'\n';});
+  var blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});var link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=nombre+'_'+new Date().toISOString().slice(0,10)+'.csv';link.click();
+  toast('✔ CSV exportado.','ok');
+  D.ejercicios[9]=true;save();renderGuia();
 }
-setInterval(tick, 1000);
+document.getElementById('btn-llamadas-export').addEventListener('click',function(){exportCSV(D.llamadas,'llamadas');});
+document.getElementById('btn-anotaciones-export').addEventListener('click',function(){exportCSV(D.anotaciones,'anotaciones');});
+document.getElementById('btn-hf-export').addEventListener('click',function(){exportCSV(D.hf,'reporte_hf');});
+document.getElementById('btn-vhf-export').addEventListener('click',function(){exportCSV(D.vhf,'reporte_vhf');});
+document.getElementById('btn-sec-export').addEventListener('click',function(){exportCSV(D.seccional,'reporte_seccional');});
+document.getElementById('btn-horas-export').addEventListener('click',function(){exportCSV(D.horas,'horas_voluntarias');});
 
-/* ── Inicio ── */
 load();
-try{localStorage.setItem('practica_visitada','1');}catch(e){}
-poblarSelects();
-renderAll();
-tick();
-['ll-fh','an-fh','hf-fh','vh-fh','sc-fh','hr-fi','hr-ff'].forEach(function(id){ setNow(id); });
-if(S.sesion){
-  document.getElementById('mo-login').classList.add('oculto');
-  aplicarSesion();
-} else {
-  aplicarSesion();
+if(D.user&&D.pass&&D.nombre){
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('main-system').style.display='block';
+  document.getElementById('chip-user').innerHTML='👤 '+esc(D.nombre);
+  document.getElementById('sidebar-user').innerHTML=esc(D.nombre)+'<small>Modo Práctica</small>';
+  document.getElementById('llamada-operador').value=D.nombre;
+  document.getElementById('anot-registra').value=D.nombre;
+  document.getElementById('hf-op-local').value=D.nombre;
+  document.getElementById('vhf-op-local').value=D.nombre;
+  document.getElementById('sec-voluntario').value=D.nombre;
+  document.getElementById('sec-anota').value=D.nombre;
+  document.getElementById('horas-voluntario').value=D.nombre;
+  actualizarContadores();renderLlamadas();renderAnotaciones();renderHF();renderVHF();renderSeccional();renderHoras();renderGuia();actualizarSelectsCodigo();
 }
 </script>
 </body>
